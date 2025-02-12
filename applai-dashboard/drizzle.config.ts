@@ -1,4 +1,4 @@
-import { env } from "./src/config/env";
+import { env } from "@/config/env";
 
 export default {
   schema: "./src/lib/drizzle/schema.ts",
