@@ -1,4 +1,4 @@
-import { env } from "@/config/env";
+import { env } from "@/config/env"
 
 export default {
   schema: "./src/lib/drizzle/schema.ts",
@@ -7,4 +7,4 @@ export default {
   dbCredentials: {
     connectionString: env.DATABASE_URL,
   },
-};
+}
