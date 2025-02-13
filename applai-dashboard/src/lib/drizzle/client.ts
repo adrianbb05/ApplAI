@@ -1,6 +1,10 @@
-import { env } from "@config/env"
 import { drizzle } from "drizzle-orm/postgres-js"
 import postgres from "postgres"
+import { users } from "./schema"
+import { env } from "@config/env"
 
-const sql = postgres(env.DATABASE_URL, { ssl: "require" })
-export const db = drizzle(sql)
+// Disable prefetch as it is not supported for "Transaction" pool mode
+const client = postgres(env.DATABASE_URL, { prepare: false })
+const db = drizzle(client)
+
+const allUsers = await db.select().from(users)
