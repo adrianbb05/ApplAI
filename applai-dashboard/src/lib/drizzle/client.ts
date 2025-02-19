@@ -1,6 +1,6 @@
 import { drizzle } from "drizzle-orm/postgres-js"
 import postgres from "postgres"
-import { users } from "./schema"
+import { users } from "@lib/drizzle/schema"
 import { env } from "@config/env"
 
 // Disable prefetch as it is not supported for "Transaction" pool mode
