@@ -7,4 +7,4 @@ import { env } from "@config/env"
 const client = postgres(env.DATABASE_URL, { prepare: false })
 const db = drizzle(client)
 
-const allUsers = await db.select().from(users)
+export const allUsers = await db.select().from(users)

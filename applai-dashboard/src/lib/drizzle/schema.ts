@@ -1,7 +1,7 @@
-import { pgTable, serial, text, varchar } from "drizzle-orm/pg-core"
+import {pgTable, serial, timestamp, varchar} from "drizzle-orm/pg-core"
 
-export const users = pgTable("users", {
+export const users = pgTable("test_database", {
   id: serial("id").primaryKey(),
-  fullName: text("full_name"),
-  phone: varchar("phone", { length: 256 }),
+  createdAt: timestamp("created_at"),
+  testValue: varchar("test_value", { length: 256 }),
 })
