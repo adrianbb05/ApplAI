@@ -5,6 +5,6 @@ export default {
   out: "./src/lib/drizzle/migrations",
   driver: "pg",
   dbCredentials: {
-    connectionString: env.DATABASE_URL,
+    connectionString: env.POSTGRES_DATABASE_URL,
   },
 }
