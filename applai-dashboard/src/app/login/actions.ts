@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 
 import { createClient } from "@/lib/supabase/server"
+import { env } from "@/config/env"
 
 export async function signInWithGithub() {
   const supabase = await createClient()
@@ -11,7 +12,7 @@ export async function signInWithGithub() {
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: "github",
     options: {
-      redirectTo: "http://localhost:3000/api/auth/callback",
+      redirectTo: `${env.HOST_URL}/api/auth/callback`,
     },
   })
 
@@ -25,16 +26,4 @@ export async function signInWithGithub() {
 
   revalidatePath("/", "layout")
   redirect("/")
-}
-
-export async function signOut() {
-  const supabase = await createClient()
-
-  const { error } = await supabase.auth.signOut()
-
-  console.log("signOut", error)
-
-  // After signing out, redirect to login page and revalidate paths
-  revalidatePath("/", "layout")
-  redirect("/login")
 }
