@@ -12,8 +12,8 @@ export default function LoginPage() {
         <div className="flex flex-col items-start gap-0">
           <h2 className="text-2xl font-bold">Welcome to ApplAI</h2>
           <p className="text-sm">
-            Sign in with GitHub to instantly generate personalized cover letters
-            with AI.
+            Sign in with GitHub to create custom cover letters, made just for
+            you!
           </p>
         </div>
 
