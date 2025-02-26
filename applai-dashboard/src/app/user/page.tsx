@@ -1,11 +1,13 @@
+"use client"
+
 import React, { useState } from "react"
 import { addUser } from "@services/userService"
 
 export default function UserInputs() {
   const [address, setAddress] = useState({
     street: "",
-    houseNr: "",
-    postalCode: "",
+    houseNr: 0,
+    postalCode: 0,
     city: "",
   })
 
@@ -102,7 +104,9 @@ export default function UserInputs() {
           onChange={handleUserChange}
         />
       </div>
-      <button type="submit" onClick={handleSubmit}>Submit</button>
+      <button type="submit" onClick={handleSubmit}>
+        Submit
+      </button>
     </form>
   )
 }
