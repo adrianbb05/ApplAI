@@ -1,1 +1,27 @@
 @import "tailwindcss";
+
+@theme {
+  --color-white: oklch(0.97 0.0013 286.38);
+
+  --color-monochrome-50: #f7f7f8;
+  --color-monochrome-100: #e0e0e5;
+  --color-monochrome-200: #c6c6ce;
+  --color-monochrome-300: #a8a8b4;
+  --color-monochrome-400: #888899;
+  --color-monochrome-500: #696a7f;
+  --color-monochrome-600: #4f5066;
+  --color-monochrome-700: #37364d;
+  --color-monochrome-800: #212035;
+  --color-monochrome-900: #0e0c1d;
+  --color-monochrome-950: #02000a;
+}
+
+@layer base {
+  html {
+    @apply bg-monochrome-950;
+  }
+
+  body {
+    @apply bg-monochrome-950 text-monochrome-50;
+  }
+}
