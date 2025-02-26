@@ -26,15 +26,3 @@ export async function signInWithGithub() {
   revalidatePath("/", "layout")
   redirect("/")
 }
-
-export async function signOut() {
-  const supabase = await createClient()
-
-  const { error } = await supabase.auth.signOut()
-
-  console.log("signOut", error)
-
-  // After signing out, redirect to login page and revalidate paths
-  revalidatePath("/", "layout")
-  redirect("/login")
-}

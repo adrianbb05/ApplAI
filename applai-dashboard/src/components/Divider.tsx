@@ -14,7 +14,7 @@ export default function Divider({
 
   return (
     <div
-      className={`bg-monochrome-50/10 ${dividerClasses} ${className || ""}`}
+      className={`bg-monochrome-50/15 ${dividerClasses} ${className || ""}`}
     />
   )
 }
