@@ -1,25 +1,26 @@
 "use server"
 
 import { db } from "@lib/drizzle/client"
-import { user, address } from "@lib/drizzle/schema"
-import { InferInsertModel } from "drizzle-orm"
+import { profile, address } from "@lib/drizzle/schema"
+import { eq, InferInsertModel } from "drizzle-orm"
+import { createClient } from "@lib/supabase/server"
 
 export type Address = InferInsertModel<typeof address>
-export type User = InferInsertModel<typeof user>
+export type Profile = InferInsertModel<typeof profile>
 
-export async function addUser(newAddress: Address, newUser: User) {
+export async function addUser(newAddress: Address, newProfile: Profile) {
+  const supabase = await createClient()
+  const { data } = await supabase.auth.getUser()
+
   const addedAddress = await db.insert(address).values(newAddress).returning()
 
-  const insertedUser = await db
-    .insert(user)
-    .values({
-      name: newUser.name,
-      lastName: newUser.lastName,
-      addressId: addedAddress[0].id,
-      email: newUser.email,
-      phoneNumber: newUser.phoneNumber,
-    })
+  newProfile.addressId = addedAddress[0].id
+
+  const updated = await db
+    .update(profile)
+    .set(newProfile)
+    .where(eq(profile.id, data.user.id))
     .returning()
 
-  return insertedUser[0]
+  return updated[0]
 }

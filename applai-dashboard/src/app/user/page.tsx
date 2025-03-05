@@ -9,6 +9,7 @@ export default function UserInputs() {
     houseNr: 0,
     postalCode: 0,
     city: "",
+    country: "",
   })
 
   const [user, setUser] = useState({
@@ -27,6 +28,7 @@ export default function UserInputs() {
   }
 
   const handleUserChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    e.preventDefault()
     const { name, value } = e.target
     setUser((prevUser) => ({
       ...prevUser,
@@ -72,6 +74,13 @@ export default function UserInputs() {
           value={address.city}
           onChange={handleAddressChange}
         />
+        <input
+          type="text"
+          name="country"
+          placeholder="Country"
+          value={address.country}
+          onChange={handleAddressChange}
+        />
       </div>
       <div>
         <h2>User</h2>
@@ -104,7 +113,7 @@ export default function UserInputs() {
           onChange={handleUserChange}
         />
       </div>
-      <button type="submit" onClick={handleSubmit}>
+      <button type="button" onClick={handleSubmit}>
         Submit
       </button>
     </form>
