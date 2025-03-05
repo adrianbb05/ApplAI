@@ -6,8 +6,7 @@ import { addUser } from "@services/userService"
 export default function UserInputs() {
   const [address, setAddress] = useState({
     street: "",
-    houseNr: 0,
-    postalCode: 0,
+    postalCode: "",
     city: "",
     country: "",
   })
@@ -51,13 +50,6 @@ export default function UserInputs() {
           name="street"
           placeholder="Street"
           value={address.street}
-          onChange={handleAddressChange}
-        />
-        <input
-          type="text"
-          name="houseNr"
-          placeholder="House Number"
-          value={address.houseNr}
           onChange={handleAddressChange}
         />
         <input
