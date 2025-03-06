@@ -6,7 +6,6 @@ import {
   integer,
   uuid,
 } from "drizzle-orm/pg-core"
-import { relations } from "drizzle-orm"
 
 export const testData = pgTable("test_database", {
   id: serial("id").primaryKey(),
@@ -26,7 +25,18 @@ export const profile = pgTable("profiles", {
 export const address = pgTable("addresses", {
   id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
   street: varchar("street_and_house_nr", { length: 256 }),
-  postalCode: integer("postal_code"),
+  postalCode: varchar("postal_code"),
   city: varchar("city", { length: 256 }),
   country: varchar("country", { length: 256 }),
+})
+
+export const skills = pgTable("skills", {
+  id: integer("id").primaryKey().unique().generatedAlwaysAsIdentity(),
+  name: varchar("skill", { length: 256 }),
+})
+
+export const userSkillIdRelations = pgTable("user_skill_id_relation", {
+  id: integer("id").primaryKey().unique().generatedAlwaysAsIdentity(),
+  userId: integer("user_id").references(() => profile.id),
+  skillId: integer("skill_id").references(() => skills.id),
 })

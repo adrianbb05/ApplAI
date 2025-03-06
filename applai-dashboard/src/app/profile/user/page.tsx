@@ -2,6 +2,7 @@
 
 import React, { useState } from "react"
 import { addUser } from "@services/userService"
+import { redirect } from "next/navigation"
 
 export default function UserInputs() {
   const [address, setAddress] = useState({
@@ -11,10 +12,11 @@ export default function UserInputs() {
     country: "",
   })
 
-  const [user, setUser] = useState({
+  const [profile, setProfile] = useState({
     name: "",
     lastName: "",
     email: "",
+    addressId: 0,
     phoneNumber: "",
   })
 
@@ -29,15 +31,17 @@ export default function UserInputs() {
   const handleUserChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     e.preventDefault()
     const { name, value } = e.target
-    setUser((prevUser) => ({
+    setProfile((prevUser) => ({
       ...prevUser,
       [name]: value,
     }))
   }
 
   const handleSubmit = () => {
-    addUser(address, user).then((res) => {
-      console.log(res)
+    addUser(address, profile).then((res) => {
+      if (res) {
+        redirect("/profile/skills")
+      }
     })
   }
 
@@ -80,28 +84,28 @@ export default function UserInputs() {
           type="text"
           name="name"
           placeholder="Name"
-          value={user.name}
+          value={profile.name}
           onChange={handleUserChange}
         />
         <input
           type="text"
           name="lastName"
           placeholder="Last Name"
-          value={user.lastName}
+          value={profile.lastName}
           onChange={handleUserChange}
         />
         <input
           type="email"
           name="email"
           placeholder="Email"
-          value={user.email}
+          value={profile.email}
           onChange={handleUserChange}
         />
         <input
           type="text"
           name="phoneNumber"
           placeholder="Phone Number"
-          value={user.phoneNumber}
+          value={profile.phoneNumber}
           onChange={handleUserChange}
         />
       </div>

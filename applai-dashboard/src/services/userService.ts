@@ -10,8 +10,8 @@ export type Profile = InferInsertModel<typeof profile>
 
 export async function addUser(newAddress: Address, newProfile: Profile) {
   const supabase = await createClient()
-  const { data } = await supabase.auth.getUser()
 
+  const { data, error } = await supabase.auth.getUser()
   const addedAddress = await db.insert(address).values(newAddress).returning()
 
   newProfile.addressId = addedAddress[0].id
