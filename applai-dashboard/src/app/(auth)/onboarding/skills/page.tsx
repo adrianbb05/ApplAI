@@ -1,12 +1,12 @@
 "use client"
 
-import { redirect } from "next/navigation"
-import { saveSkills, Skill } from "@services/skillsService"
-import SelectionButton from "@components/SelectionButton"
-import React, { useState } from "react"
 import Button from "@/components/Button"
+import SelectionButton from "@/components/SelectionButton"
+import { useState } from "react"
+import { saveSkills } from "@/services/skillsService"
+import { useSkillsStore } from "@/lib/store"
 
-const defaultSkills: Skill[] = [
+const defaultSkills = [
   { skillName: "java" },
   { skillName: "js" },
   { skillName: "ts" },
@@ -15,31 +15,26 @@ const defaultSkills: Skill[] = [
 ]
 
 export default function Page() {
+  const { selectedSkills, clearSkills } = useSkillsStore()
   const [customSkillInput, setCustomSkillInput] = useState("")
-  const [allSkills, setAllSkills] = useState<Skill[]>(defaultSkills)
-  const [selectedSkillNames, setSelectedSkillNames] = useState<Set<string>>(
-    new Set()
-  )
+  const [allSkills, setAllSkills] = useState(defaultSkills)
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-
-    if (selectedSkillNames.size === 0) {
+    if (selectedSkills.length === 0) {
       alert("Please select at least one skill")
       return
     }
 
     setIsSubmitting(true)
-
-    // Convert selected skill names to Skill objects
-    const selectedSkills = Array.from(selectedSkillNames).map((name) => {
-      return { skillName: name }
-    })
-
     try {
-      await saveSkills(selectedSkills)
-      window.location.href = "/onboarding/interests" // Using window.location instead of redirect for client components
+      // Convert skills from store format to API format
+      const skillsForApi = selectedSkills.map((skill) => ({
+        skillName: skill.name,
+      }))
+      await saveSkills(skillsForApi)
+      window.location.href = "/onboarding/interests"
     } catch (error) {
       console.error("Error saving skills:", error)
       setIsSubmitting(false)
@@ -49,37 +44,24 @@ export default function Page() {
 
   const handleCustomSkillAdd = () => {
     if (customSkillInput.trim()) {
-      const newSkill = { skillName: customSkillInput.trim() }
+      const newSkill = {
+        skillName: customSkillInput.trim(),
+      }
       setAllSkills((prevSkills) => [...prevSkills, newSkill])
-      setSelectedSkillNames((prev) =>
-        new Set(prev).add(customSkillInput.trim())
-      )
       setCustomSkillInput("")
     }
   }
 
-  const handleSkillSelection = (skillName: string, isSelected: boolean) => {
-    setSelectedSkillNames((prev) => {
-      const updatedSet = new Set(prev)
-      if (isSelected) {
-        updatedSet.add(skillName)
-      } else {
-        updatedSet.delete(skillName)
-      }
-      return updatedSet
-    })
-  }
-
   return (
-    <div className="mx-auto max-w-2xl p-6">
+    <form onSubmit={handleSubmit} className="mx-auto max-w-2xl p-6">
       <h1 className="mb-6 text-2xl font-bold">Select Your Skills</h1>
       <p className="mb-6 text-gray-600">
         Choose the skills you have or add custom ones
       </p>
 
-      <form onSubmit={handleSubmit} className="space-y-8">
+      <div className="space-y-6">
         <div className="space-y-4">
-          <div className="flex space-x-2">
+          <div className="flex gap-2">
             <input
               type="text"
               value={customSkillInput}
@@ -96,15 +78,11 @@ export default function Page() {
             </button>
           </div>
 
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2">
             {allSkills.map((skill) => (
               <SelectionButton
                 key={skill.skillName}
-                skillName={skill.skillName as string}
-                initialSelected={selectedSkillNames.has(
-                  skill.skillName as string
-                )}
-                onSelectionChange={handleSkillSelection}
+                skillName={skill.skillName}
               />
             ))}
           </div>
@@ -113,7 +91,7 @@ export default function Page() {
         <Button type="submit" disabled={isSubmitting}>
           {isSubmitting ? "Saving..." : "Next"}
         </Button>
-      </form>
-    </div>
+      </div>
+    </form>
   )
 }
