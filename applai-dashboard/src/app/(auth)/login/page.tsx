@@ -3,7 +3,7 @@ import Button from "@/components/Button"
 import Divider from "@/components/Divider"
 import Image from "next/image"
 
-export default function LoginPage() {
+export default function Page() {
   return (
     <div className="flex h-screen w-full items-center justify-center">
       <div className="w-90 flex max-w-md flex-col items-start gap-8">
