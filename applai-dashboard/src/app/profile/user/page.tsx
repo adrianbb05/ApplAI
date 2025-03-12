@@ -13,7 +13,7 @@ export default function UserInputs() {
   })
 
   const [profile, setProfile] = useState({
-    name: "",
+    firstName: "",
     lastName: "",
     email: "",
     addressId: 0,
@@ -84,7 +84,7 @@ export default function UserInputs() {
           type="text"
           name="name"
           placeholder="Name"
-          value={profile.name}
+          value={profile.firstName}
           onChange={handleUserChange}
         />
         <input
@@ -110,7 +110,7 @@ export default function UserInputs() {
         />
       </div>
       <button type="button" onClick={handleSubmit}>
-        Submit
+        Next
       </button>
     </form>
   )

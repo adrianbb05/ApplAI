@@ -15,7 +15,7 @@ export const testData = pgTable("test_database", {
 
 export const profile = pgTable("profiles", {
   id: uuid("id").primaryKey(),
-  name: varchar("first_name", { length: 256 }),
+  firstName: varchar("first_name", { length: 256 }),
   lastName: varchar("last_name", { length: 256 }),
   addressId: integer("address_id").references(() => address.id),
   email: varchar("email", { length: 256 }),
@@ -32,7 +32,7 @@ export const address = pgTable("addresses", {
 
 export const skills = pgTable("skills", {
   id: integer("id").primaryKey().unique().generatedAlwaysAsIdentity(),
-  name: varchar("skill", { length: 256 }),
+  skillName: varchar("skill", { length: 256 }),
 })
 
 export const userSkillIdRelations = pgTable("user_skill_id_relation", {

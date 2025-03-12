@@ -7,10 +7,10 @@ import { createClient } from "@lib/supabase/server"
 
 export type Skill = InferInsertModel<typeof skills>
 
-export async function addSkills(newSkills: Skill[]) {
+export async function saveSkills(newSkills: Skill[]) {
   const supabase = await createClient()
 
-  const { data, error } = await supabase.auth.getUser()
+  const { data } = await supabase.auth.getUser()
   const savedSkills = await Promise.all(
     newSkills.map(async (newSkill) => {
       const savedSkill = await db.insert(skills).values(newSkill).returning()
