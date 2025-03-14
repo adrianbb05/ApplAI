@@ -1,11 +1,20 @@
 import { create } from "zustand"
 import { persist } from "zustand/middleware"
 
+interface PersonalInfo {
+  firstName: string
+  lastName: string
+  email: string
+  phone: string
+  street: string
+  zipCode: string
+  city: string
+  country: string
+}
+
 interface UserProfile {
   id: string
-  email: string
-  name?: string
-  interests?: string[]
+  information?: PersonalInfo
 }
 
 interface UserStore {
