@@ -2,6 +2,7 @@
 
 @theme {
   --color-white: oklch(0.97 0.0013 286.38);
+  --color-subtitle: #c6c6c8;
 
   --color-monochrome-50: #f7f7f8;
   --color-monochrome-100: #e0e0e5;
@@ -14,6 +15,8 @@
   --color-monochrome-800: #212035;
   --color-monochrome-900: #0e0c1d;
   --color-monochrome-950: #02000a;
+
+  --color-accent: #1e90ff;
 
   --w-90: 90rem;
 }

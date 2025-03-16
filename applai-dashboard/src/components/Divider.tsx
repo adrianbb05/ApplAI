@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils"
 import React from "react"
 
 interface DividerProps {
@@ -13,8 +14,6 @@ export default function Divider({
     direction === "horizontal" ? "h-px w-full" : "w-px h-full"
 
   return (
-    <div
-      className={`bg-monochrome-50/15 ${dividerClasses} ${className || ""}`}
-    />
+    <div className={cn(`bg-monochrome-50/15 ${dividerClasses}`, className)} />
   )
 }

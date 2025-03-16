@@ -12,7 +12,7 @@ export default function DashboardLayout({
         <p className={`${geistMono.className} text-white`}>Steps</p>
         <VerticalStepper />
       </div>
-      <div>{children}</div>
+      <div className="h-full w-full">{children}</div>
     </main>
   )
 }
