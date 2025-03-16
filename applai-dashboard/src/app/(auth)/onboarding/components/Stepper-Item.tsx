@@ -23,12 +23,9 @@ export default function StepperItem({
           viewBox="0 0 17 17"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className={isActive ? "z-20 stroke-white" : "stroke-monochrome-400"}
+          className={`${isActive ? "z-30 stroke-white" : "stroke-monochrome-400"} z-20 -mt-1.5 stroke-2`}
         >
-          <path
-            d="M1 0L1 11.9999C1 14.209 2.79086 15.9999 5 15.9999L17 15.9999"
-            strokeWidth="1.5"
-          />
+          <path d="M1 0L1 11.9999C1 14.209 2.79086 15.9999 5 15.9999L17 15.9999" />
         </svg>
       ) : (
         <svg
@@ -37,21 +34,26 @@ export default function StepperItem({
           viewBox="0 0 17 37"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className={`${isActive ? "z-20 stroke-white" : "stroke-monochrome-400"} -mt-1`}
+          className={`${isActive ? "z-20 stroke-white" : "stroke-monochrome-400"} -mt-1.5 stroke-2`}
         >
-          <path
-            d="M1 0L1 32.4999C1 34.709 2.79086 36.4999 5 36.4999L17 36.4999"
-            strokeWidth="1.5"
-          />
+          <path d="M1 0L1 32.4999C1 34.709 2.79086 36.4999 5 36.4999L17 36.4999" />
         </svg>
       )}
 
-      <Link
-        href={path}
-        className={`-mb-2 text-sm ${geistMono.className} ${isActive ? "text-white" : "text-monochrome-400"}`}
-      >
-        {title}
-      </Link>
+      {isActive ? (
+        <Link
+          href={path}
+          className={`-mb-2 text-sm ${geistMono.className} ${isActive ? "text-white" : "text-monochrome-400"}`}
+        >
+          {title}
+        </Link>
+      ) : (
+        <p
+          className={`-mb-2 text-sm ${geistMono.className} ${isActive ? "text-white" : "text-monochrome-400"}`}
+        >
+          {title}
+        </p>
+      )}
     </>
   )
 }
