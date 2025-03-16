@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/client"
 import { useRouter } from "next/navigation"
 
 export default function UserForm() {
-  const { setUser } = useUserStore()
+  const { user, setUser } = useUserStore()
   const supabase = createClient()
   const router = useRouter()
 
@@ -32,6 +32,8 @@ export default function UserForm() {
       setUser({
         id: data.user.id,
         information: rawFormData,
+        skills: user?.skills || [],
+        interests: user?.interests || [],
       })
       router.push("/onboarding/skills")
     } catch (error) {
@@ -53,6 +55,7 @@ export default function UserForm() {
             name="firstName"
             id="firstName"
             required
+            defaultValue={user?.information?.firstName || ""}
             className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm"
           />
         </div>
@@ -68,6 +71,7 @@ export default function UserForm() {
             name="lastName"
             id="lastName"
             required
+            defaultValue={user?.information?.lastName || ""}
             className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm"
           />
         </div>
@@ -85,6 +89,7 @@ export default function UserForm() {
             name="email"
             id="email"
             required
+            defaultValue={user?.information?.email || ""}
             className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm"
           />
         </div>
@@ -99,6 +104,7 @@ export default function UserForm() {
             type="tel"
             name="phone"
             id="phone"
+            defaultValue={user?.information?.phone || ""}
             className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm
                 "
           />
@@ -116,6 +122,7 @@ export default function UserForm() {
             type="text"
             name="street"
             id="street"
+            defaultValue={user?.information?.street || ""}
             className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm
                 "
           />
@@ -131,6 +138,7 @@ export default function UserForm() {
             type="text"
             name="zipCode"
             id="zipCode"
+            defaultValue={user?.information?.zipCode || ""}
             className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm
                 "
           />
@@ -148,6 +156,7 @@ export default function UserForm() {
             type="text"
             name="city"
             id="city"
+            defaultValue={user?.information?.city || ""}
             className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm
                 "
           />
@@ -163,6 +172,7 @@ export default function UserForm() {
             type="text"
             name="country"
             id="country"
+            defaultValue={user?.information?.country || ""}
             className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm
                 "
           />
