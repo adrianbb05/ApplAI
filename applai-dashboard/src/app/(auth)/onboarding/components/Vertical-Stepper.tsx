@@ -24,7 +24,7 @@ export default function VerticalStepper() {
   const currentStepIndex = steps.findIndex((step) => pathname === step.path)
 
   return (
-    <div className="flex flex-col">
+    <div className="flex h-fit w-max flex-col">
       {steps.map((step, index) => (
         <div
           className="flex h-fit flex-row items-end gap-2"

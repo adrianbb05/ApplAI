@@ -8,7 +8,7 @@ export default function DashboardLayout({
 }) {
   return (
     <main className="flex h-full w-full flex-row gap-12 px-52 py-28">
-      <div className="flex flex-col gap-2.5">
+      <div className="flex h-fit flex-col gap-2.5">
         <p className={`${geistMono.className} text-white`}>Steps</p>
         <VerticalStepper />
       </div>
