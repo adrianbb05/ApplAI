@@ -1,0 +1,18 @@
+import { geistMono } from "@/styles/fonts"
+import VerticalStepper from "./components/Vertical-Stepper"
+
+export default function DashboardLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    <main className="flex h-full w-full flex-row gap-12 px-52 py-28">
+      <div className="flex flex-col gap-2.5">
+        <p className={`${geistMono.className} text-white`}>Steps</p>
+        <VerticalStepper />
+      </div>
+      <div>{children}</div>
+    </main>
+  )
+}
