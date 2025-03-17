@@ -1,6 +1,7 @@
 "use client"
 
 import Button from "@/components/Button"
+import Input from "@/components/Input"
 import { useUserStore } from "@/lib/store"
 import { createClient } from "@/lib/supabase/client"
 import { useRouter } from "next/navigation"
@@ -44,137 +45,84 @@ export default function UserForm() {
     <form action={handleSubmit}>
       <div className="flex w-full flex-row justify-between gap-4">
         <div className="mb-6 w-full">
-          <label
-            htmlFor="firstName"
-            className="block text-sm font-medium text-white"
-          >
-            First Name
-          </label>
-          <input
+          <Input
+            label="First Name"
             type="text"
             name="firstName"
             id="firstName"
             required
             defaultValue={user?.information?.firstName || ""}
-            className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm"
           />
         </div>
         <div className="mb-6 w-full">
-          <label
-            htmlFor="lastName"
-            className="block text-sm font-medium text-white"
-          >
-            Last Name
-          </label>
-          <input
+          <Input
+            label="Last name"
             type="text"
             name="lastName"
             id="lastName"
             required
             defaultValue={user?.information?.lastName || ""}
-            className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm"
           />
         </div>
       </div>
       <div className="flex w-full flex-row justify-between gap-4">
         <div className="mb-6 w-full">
-          <label
-            htmlFor="email"
-            className="block text-sm font-medium text-white"
-          >
-            Email
-          </label>
-          <input
+          <Input
+            label="Email"
             type="email"
             name="email"
             id="email"
             required
             defaultValue={user?.information?.email || ""}
-            className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm"
           />
         </div>
         <div className="mb-6 w-full">
-          <label
-            htmlFor="phone"
-            className="block text-sm font-medium text-white"
-          >
-            Phone
-          </label>
-          <input
+          <Input
+            label="Phone"
             type="tel"
             name="phone"
             id="phone"
             defaultValue={user?.information?.phone || ""}
-            className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm
-                "
           />
         </div>
       </div>
       <div className="flex w-full flex-row justify-between gap-4">
         <div className="mb-6 w-full">
-          <label
-            htmlFor="street"
-            className="block text-sm font-medium text-white"
-          >
-            Street
-          </label>
-          <input
+          <Input
+            label="Street"
             type="text"
             name="street"
             id="street"
             defaultValue={user?.information?.street || ""}
-            className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm
-                "
           />
         </div>
         <div className="mb-6 w-full">
-          <label
-            htmlFor="zipCode"
-            className="block text-sm font-medium text-white"
-          >
-            ZIP Code
-          </label>
-          <input
+          <Input
+            label="ZIP Code"
             type="text"
             name="zipCode"
             id="zipCode"
             defaultValue={user?.information?.zipCode || ""}
-            className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm
-                "
           />
         </div>
       </div>
       <div className="flex w-full flex-row justify-between gap-4">
         <div className="mb-6 w-full">
-          <label
-            htmlFor="city"
-            className="block text-sm font-medium text-white"
-          >
-            City
-          </label>
-          <input
+          <Input
+            label="City"
             type="text"
             name="city"
             id="city"
             defaultValue={user?.information?.city || ""}
-            className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm
-                "
           />
         </div>
         <div className="mb-6 w-full">
-          <label
-            htmlFor="country"
-            className="block text-sm font-medium text-white"
-          >
-            Country
-          </label>
-          <input
+          <Input
+            label="Country"
             type="text"
             name="country"
             id="country"
             defaultValue={user?.information?.country || ""}
-            className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm
-                "
           />
         </div>
       </div>
