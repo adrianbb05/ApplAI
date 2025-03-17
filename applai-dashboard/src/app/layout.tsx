@@ -2,6 +2,7 @@ import { geistSans } from "@/styles/fonts"
 import type { Metadata } from "next"
 
 import "@styles/globals.css"
+import { Toaster } from "@/components/ui/sonner"
 
 export const metadata: Metadata = {
   title: "ApplAI",
@@ -16,7 +17,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans}`}>{children}</body>
+      <body className={`${geistSans}`}>
+        <Toaster />
+        {children}
+      </body>
     </html>
   )
 }
