@@ -1,11 +1,11 @@
 "use client"
 
-import Button from "@/components/Button"
+import { Button } from "@/components/ui/button"
 import { useUserStore } from "@/lib/store"
 import { useRouter } from "next/navigation"
 import { useState, useEffect } from "react"
 
-export default function SkillsContinueButton() {
+export default function SkillsNavigation() {
   const { user } = useUserStore()
   const router = useRouter()
   const [isDisabled, setIsDisabled] = useState(true)
@@ -22,21 +22,25 @@ export default function SkillsContinueButton() {
   }
 
   return (
-    <div className="mt-6">
+    <div className="flex w-full flex-row items-start justify-between">
+      <Button
+        variant="outline"
+        className="w-[200px]"
+        onClick={() => router.push("/onboarding/personal-information")}
+      >
+        Back
+      </Button>
       <Button
         onClick={handleContinue}
         disabled={isDisabled}
-        className={isDisabled ? "cursor-not-allowed opacity-50" : ""}
+        className={
+          isDisabled ? "w-[200px] cursor-not-allowed opacity-50" : "w-[200px]"
+        }
       >
         {isDisabled
           ? `Select ${5 - skillCount} more skill${skillCount === 4 ? "" : "s"}`
-          : "Continue"}
+          : "Next"}
       </Button>
-      {isDisabled && (
-        <p className="mt-2 text-sm text-red-400">
-          Please select at least 5 skills to continue
-        </p>
-      )}
     </div>
   )
 }

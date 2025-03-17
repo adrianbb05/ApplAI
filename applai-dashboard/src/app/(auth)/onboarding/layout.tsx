@@ -7,7 +7,7 @@ export default function DashboardLayout({
   children: React.ReactNode
 }) {
   return (
-    <main className="flex h-full w-full flex-row gap-12 px-52 py-28">
+    <main className="flex h-screen w-screen flex-row gap-12 px-52 py-28">
       <div className="flex h-fit flex-col gap-2.5">
         <p className={`${geistMono.className} text-white`}>Steps</p>
         <VerticalStepper />
