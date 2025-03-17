@@ -1,7 +1,6 @@
 "use client"
 
 import Button from "@/components/Button"
-import { LanguageCombobox } from "@/components/LanguageCombobox"
 import {
   Form,
   FormControl,
@@ -15,41 +14,43 @@ import { useUserStore } from "@/lib/store"
 import { createClient } from "@/lib/supabase/client"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useRouter } from "next/navigation"
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
+import { LanguageCombobox } from "./LanguageCombobox"
 
 const FormSchema = z.object({
-  firstName: z.string().min(2, {
+  firstName: z.string().min(1, {
     message: "Please enter a first name",
   }),
-  lastName: z.string({
+  lastName: z.string().min(1, {
     message: "Please enter a last name",
   }),
-  email: z.string({
+  email: z.string().min(1, {
     message: "Please enter an email",
   }),
-  phone: z.string({
+  phone: z.string().min(1, {
     message: "Please enter a phone number",
   }),
-  street: z.string({
+  street: z.string().min(1, {
     message: "Please enter a street",
   }),
-  zipCode: z.string({
+  zipCode: z.string().min(1, {
     message: "Please enter a zip code",
   }),
-  city: z.string({
+  city: z.string().min(1, {
     message: "Please enter a city",
   }),
-  country: z.string({
+  country: z.string().min(1, {
     message: "Please enter a country",
   }),
 })
 
 export default function UserForm() {
-  const { user } = useUserStore()
+  const { user, setUser } = useUserStore()
   const supabase = createClient()
   const router = useRouter()
+  const [userId, setUserId] = useState<string>("")
 
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
@@ -68,6 +69,11 @@ export default function UserForm() {
   useEffect(() => {
     const getUser = async () => {
       const { data } = await supabase.auth.getUser()
+
+      if (data.user) {
+        setUserId(data.user?.id)
+      }
+
       if (data.user?.email) {
         form.setValue("email", data.user.email)
       }
@@ -79,7 +85,12 @@ export default function UserForm() {
   }, [])
 
   function onSubmit(formData: z.infer<typeof FormSchema>) {
-    console.log(formData)
+    setUser({
+      id: userId,
+      information: formData,
+      skills: user?.skills || [],
+      interests: user?.interests || [],
+    })
     router.push("/onboarding/skills")
   }
 

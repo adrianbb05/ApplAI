@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils"
 
 import { ControllerRenderProps, UseFormReturn } from "react-hook-form"
 import countries from "world-countries"
-import { FormControl } from "./ui/form"
+import { FormControl } from "@/components/ui/form"
 
 const countryList = countries.map((country) => ({
   label: country.name.common,
@@ -39,7 +39,7 @@ export function LanguageCombobox({ field, form }: props) {
           <Button
             role="combobox"
             className={cn(
-              " w-[300px] justify-between active:border-white/10",
+              " h-fit w-[300px] justify-between active:border-white/10",
               !field.value && "text-monochrome-200"
             )}
           >
