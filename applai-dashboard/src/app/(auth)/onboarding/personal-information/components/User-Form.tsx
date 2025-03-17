@@ -1,134 +1,213 @@
 "use client"
 
 import Button from "@/components/Button"
-import Input from "@/components/Input"
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form"
+import { Input } from "@/components/ui/input"
 import { useUserStore } from "@/lib/store"
 import { createClient } from "@/lib/supabase/client"
+import { zodResolver } from "@hookform/resolvers/zod"
 import { useRouter } from "next/navigation"
+import { useEffect } from "react"
+import { useForm } from "react-hook-form"
+import { z } from "zod"
+
+const FormSchema = z.object({
+  firstName: z.string().min(2, {
+    message: "Please enter a first name",
+  }),
+  lastName: z.string({
+    message: "Please enter a last name",
+  }),
+  email: z.string({
+    message: "Please enter an email",
+  }),
+  phone: z.string({
+    message: "Please enter a phone number",
+  }),
+  street: z.string({
+    message: "Please enter a street",
+  }),
+  zipCode: z.string({
+    message: "Please enter a zip code",
+  }),
+  city: z.string({
+    message: "Please enter a city",
+  }),
+  country: z.string({
+    message: "Please enter a country",
+  }),
+})
 
 export default function UserForm() {
-  const { user, setUser } = useUserStore()
+  const { user } = useUserStore()
   const supabase = createClient()
   const router = useRouter()
 
-  async function handleSubmit(formData: FormData) {
-    const rawFormData = {
-      firstName: formData.get("firstName") as string,
-      lastName: formData.get("lastName") as string,
-      email: formData.get("email") as string,
-      phone: formData.get("phone") as string,
-      street: formData.get("street") as string,
-      zipCode: formData.get("zipCode") as string,
-      city: formData.get("city") as string,
-      country: formData.get("country") as string,
-    }
+  const form = useForm<z.infer<typeof FormSchema>>({
+    resolver: zodResolver(FormSchema),
+    defaultValues: {
+      firstName: user?.information?.firstName || "",
+      lastName: user?.information?.lastName || "",
+      email: user?.information?.email || "",
+      phone: user?.information?.phone || "",
+      street: user?.information?.street || "",
+      zipCode: user?.information?.zipCode || "",
+      city: user?.information?.city || "",
+      country: user?.information?.country || "",
+    },
+  })
 
-    const { data } = await supabase.auth.getUser()
-
-    if (!data.user?.id) {
-      throw new Error("No user found")
+  useEffect(() => {
+    const getUser = async () => {
+      const { data } = await supabase.auth.getUser()
+      if (data.user?.email) {
+        form.setValue("email", data.user.email)
+      }
+      if (data.user?.phone) {
+        form.setValue("phone", data.user.phone)
+      }
     }
+    getUser()
+  }, [])
 
-    try {
-      setUser({
-        id: data.user.id,
-        information: rawFormData,
-        skills: user?.skills || [],
-        interests: user?.interests || [],
-      })
-      router.push("/onboarding/skills")
-    } catch (error) {
-      console.error("Failed to save user data:", error)
-    }
+  function onSubmit(formData: z.infer<typeof FormSchema>) {
+    console.log(formData)
+    router.push("/onboarding/skills")
   }
+
   return (
-    <form action={handleSubmit}>
-      <div className="flex w-full flex-row justify-between gap-4">
-        <div className="mb-6 w-full">
-          <Input
-            label="First Name"
-            type="text"
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)} className="w-full space-y-4">
+        <div className="flex w-full flex-row justify-between gap-4">
+          <FormField
+            control={form.control}
             name="firstName"
-            id="firstName"
-            required
-            defaultValue={user?.information?.firstName || ""}
+            render={({ field }) => (
+              <FormItem className="w-full">
+                <FormLabel>First Name</FormLabel>
+                <FormControl>
+                  <Input placeholder="John" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
           />
-        </div>
-        <div className="mb-6 w-full">
-          <Input
-            label="Last name"
-            type="text"
+          <FormField
+            control={form.control}
             name="lastName"
-            id="lastName"
-            required
-            defaultValue={user?.information?.lastName || ""}
+            render={({ field }) => (
+              <FormItem className="w-full">
+                <FormLabel>Last Name</FormLabel>
+                <FormControl>
+                  <Input placeholder="Doe" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
           />
         </div>
-      </div>
-      <div className="flex w-full flex-row justify-between gap-4">
-        <div className="mb-6 w-full">
-          <Input
-            label="Email"
-            type="email"
+        <div className="flex w-full flex-row justify-between gap-4">
+          <FormField
+            control={form.control}
             name="email"
-            id="email"
-            required
-            defaultValue={user?.information?.email || ""}
+            render={({ field }) => (
+              <FormItem className="w-full">
+                <FormLabel>Email</FormLabel>
+                <FormControl>
+                  <Input
+                    type="email"
+                    placeholder="john.doe@example.com"
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
           />
-        </div>
-        <div className="mb-6 w-full">
-          <Input
-            label="Phone"
-            type="tel"
+          <FormField
+            control={form.control}
             name="phone"
-            id="phone"
-            defaultValue={user?.information?.phone || ""}
+            render={({ field }) => (
+              <FormItem className="w-full">
+                <FormLabel>Phone</FormLabel>
+                <FormControl>
+                  <Input placeholder="0283729" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
           />
         </div>
-      </div>
-      <div className="flex w-full flex-row justify-between gap-4">
-        <div className="mb-6 w-full">
-          <Input
-            label="Street"
-            type="text"
+        <div className="flex w-full flex-row justify-between gap-4">
+          <FormField
+            control={form.control}
             name="street"
-            id="street"
-            defaultValue={user?.information?.street || ""}
+            render={({ field }) => (
+              <FormItem className="w-[600px]">
+                <FormLabel>Street</FormLabel>
+                <FormControl>
+                  <Input
+                    className="w-[600px]"
+                    placeholder="Main St. 35A"
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
           />
-        </div>
-        <div className="mb-6 w-full">
-          <Input
-            label="ZIP Code"
-            type="text"
+          <FormField
+            control={form.control}
             name="zipCode"
-            id="zipCode"
-            defaultValue={user?.information?.zipCode || ""}
+            render={({ field }) => (
+              <FormItem className="w-full">
+                <FormLabel>ZIP Code</FormLabel>
+                <FormControl>
+                  <Input placeholder="10001" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
           />
         </div>
-      </div>
-      <div className="flex w-full flex-row justify-between gap-4">
-        <div className="mb-6 w-full">
-          <Input
-            label="City"
-            type="text"
+        <div className="flex w-full flex-row justify-between gap-4">
+          <FormField
+            control={form.control}
             name="city"
-            id="city"
-            defaultValue={user?.information?.city || ""}
+            render={({ field }) => (
+              <FormItem className="w-full">
+                <FormLabel>City</FormLabel>
+                <FormControl>
+                  <Input placeholder="New York" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
           />
-        </div>
-        <div className="mb-6 w-full">
-          <Input
-            label="Country"
-            type="text"
+          <FormField
+            control={form.control}
             name="country"
-            id="country"
-            defaultValue={user?.information?.country || ""}
+            render={({ field }) => (
+              <FormItem className="w-full">
+                <FormLabel>Country</FormLabel>
+                <FormControl>
+                  <Input placeholder="Select Country" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
           />
         </div>
-      </div>
-      <div className="mt-6">
-        <Button type="submit">Continue</Button>
-      </div>
-    </form>
+
+        <Button type="submit">Submit</Button>
+      </form>
+    </Form>
   )
 }
