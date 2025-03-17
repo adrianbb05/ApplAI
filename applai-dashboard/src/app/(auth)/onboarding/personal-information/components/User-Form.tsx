@@ -1,6 +1,7 @@
 "use client"
 
 import Button from "@/components/Button"
+import { LanguageCombobox } from "@/components/LanguageCombobox"
 import {
   Form,
   FormControl,
@@ -195,10 +196,10 @@ export default function UserForm() {
             control={form.control}
             name="country"
             render={({ field }) => (
-              <FormItem className="w-full">
+              <FormItem>
                 <FormLabel>Country</FormLabel>
                 <FormControl>
-                  <Input placeholder="Select Country" {...field} />
+                  <LanguageCombobox field={field} form={form} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
