@@ -20,6 +20,7 @@ export const profile = pgTable("profiles", {
   addressId: integer("address_id").references(() => address.id),
   email: varchar("email", { length: 256 }),
   phoneNumber: varchar("phone_number", { length: 256 }),
+  onboardingCompleted: timestamp("onboarding_completed"),
 })
 
 export const address = pgTable("addresses", {
@@ -32,11 +33,22 @@ export const address = pgTable("addresses", {
 
 export const skills = pgTable("skills", {
   id: integer("id").primaryKey().unique().generatedAlwaysAsIdentity(),
-  skillName: varchar("skill", { length: 256 }),
+  skillName: varchar("skill", { length: 256 }).unique(),
 })
 
 export const userSkillIdRelations = pgTable("user_skill_id_relation", {
   id: integer("id").primaryKey().unique().generatedAlwaysAsIdentity(),
-  userId: integer("user_id").references(() => profile.id),
+  userId: uuid("user_id").references(() => profile.id),
   skillId: integer("skill_id").references(() => skills.id),
+})
+
+export const interests = pgTable("interests", {
+  id: integer("id").primaryKey().unique().generatedAlwaysAsIdentity(),
+  interestName: varchar("interest", { length: 256 }).unique(),
+})
+
+export const userInterestIdRelations = pgTable("user_interest_id_relation", {
+  id: integer("id").primaryKey().unique().generatedAlwaysAsIdentity(),
+  userId: uuid("user_id").references(() => profile.id),
+  interestId: integer("interest_id").references(() => interests.id),
 })

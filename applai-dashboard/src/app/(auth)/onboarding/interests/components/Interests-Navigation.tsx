@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button"
 import { useUserStore } from "@/lib/store"
+import { finishUserOnboarding } from "@/services/onboardingService"
 import { useRouter } from "next/navigation"
 import { useState, useEffect } from "react"
 import { toast } from "sonner"
@@ -18,8 +19,15 @@ export default function InterestsNavigation() {
 
   const handleContinue = () => {
     if (interestCount >= 5) {
-      toast("User has been saved.")
-      router.push("/private")
+      try {
+        if (user) {
+          finishUserOnboarding(user)
+          toast.success("User has been saved.")
+        }
+      } catch (error) {
+        toast("User not saved")
+      }
+      // router.push("/private")
     }
   }
 

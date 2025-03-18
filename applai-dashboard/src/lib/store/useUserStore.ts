@@ -12,7 +12,7 @@ interface PersonalInfo {
   country: string
 }
 
-interface UserProfile {
+export interface UserProfile {
   id: string
   information?: PersonalInfo
   skills?: string[]
