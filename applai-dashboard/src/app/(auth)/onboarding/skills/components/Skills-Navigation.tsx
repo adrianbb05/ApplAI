@@ -33,8 +33,9 @@ export default function SkillsNavigation() {
       <Button
         onClick={handleContinue}
         disabled={isDisabled}
+        variant="primary"
         className={
-          isDisabled ? "w-[200px] cursor-not-allowed opacity-50" : "w-[200px]"
+          isDisabled ? "w-[200px] cursor-not-allowed opacity-50 " : "w-[200px]"
         }
       >
         {isDisabled

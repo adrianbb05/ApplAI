@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
+import { Plus } from "lucide-react"
 
 const FormSchema = z.object({
   customSkill: z.string(),
@@ -78,7 +79,8 @@ export default function CustomSkillInput() {
           className="border-l-1 w-fit rounded-l-none border-l-white/10"
           type="submit"
         >
-          + Add
+          <Plus size={18} />
+          Add
         </Button>
       </form>
     </Form>

@@ -218,7 +218,7 @@ export default function UserForm() {
             />
           </div>
         </div>
-        <Button className="w-[200px]" type="submit">
+        <Button className="w-[200px]  " type="submit" variant="primary">
           Next
         </Button>
       </form>
