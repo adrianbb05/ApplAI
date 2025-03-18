@@ -10,67 +10,106 @@ import {
   userInterestIdRelations,
   userSkillIdRelations,
 } from "@lib/drizzle/schema"
-import { eq } from "drizzle-orm"
+import { eq, inArray } from "drizzle-orm"
 
 export async function finishUserOnboarding(user: UserProfile) {
   if (!user.id || !user.information || !user.skills || !user.interests) {
     throw new Error("Missing Required Fields")
   }
 
-  const savedAddress = await db
-    .insert(address)
-    .values({
-      street: user.information.street,
-      postalCode: user.information.zipCode,
-      city: user.information.city,
-      country: user.information.country,
-    })
-    .returning()
+  const userInfo = user.information
+  const userSkills = user.skills
+  const userInterests = user.interests
 
-  await db
-    .update(profile)
-    .set({
-      firstName: user.information.firstName,
-      lastName: user.information.lastName,
-      addressId: savedAddress[0].id,
-      email: user.information.email,
-      phoneNumber: user.information.phone,
-      onboardingCompleted: new Date(),
-    })
-    .where(eq(profile.id, user.id))
-    .returning()
+  await db.transaction(async (tx) => {
+    // Insert address
+    const savedAddress = await tx
+      .insert(address)
+      .values({
+        street: userInfo.street,
+        postalCode: userInfo.zipCode,
+        city: userInfo.city,
+        country: userInfo.country,
+      })
+      .returning()
 
-  await Promise.all(
-    user.interests.map(async (interestName) => {
-      const savedInterest = await db
-        .insert(interests)
-        .values({ interestName })
-        .returning()
+    // Update profile
+    await tx
+      .update(profile)
+      .set({
+        firstName: userInfo.firstName,
+        lastName: userInfo.lastName,
+        addressId: savedAddress[0].id,
+        email: userInfo.email,
+        phoneNumber: userInfo.phone,
+        onboardingCompleted: new Date(),
+      })
+      .where(eq(profile.id, user.id))
 
-      return await db
-        .insert(userInterestIdRelations)
-        .values({
-          userId: user.id,
-          interestId: savedInterest[0].id,
-        })
-        .returning()
-    })
-  )
+    // Handle interests
+    const existingInterests = await tx
+      .select()
+      .from(interests)
+      .where(inArray(interests.interestName, userInterests))
 
-  await Promise.all(
-    user.skills.map(async (skillName) => {
-      const savedSkill = await db
-        .insert(skills)
-        .values({ skillName })
-        .returning()
+    const interestMap = new Map(
+      existingInterests.map((interest) => [interest.interestName, interest.id])
+    )
 
-      return await db
-        .insert(userSkillIdRelations)
-        .values({
-          userId: user.id,
-          skillId: savedSkill[0].id,
-        })
-        .returning()
-    })
-  )
+    await Promise.all(
+      userInterests.map(async (interestName) => {
+        let interestId = interestMap.get(interestName)
+
+        if (!interestId) {
+          const newInterest = await tx
+            .insert(interests)
+            .values({ interestName })
+            .returning()
+          interestId = newInterest[0].id
+          interestMap.set(interestName, interestId)
+        }
+
+        await tx
+          .insert(userInterestIdRelations)
+          .values({
+            userId: user.id,
+            interestId,
+          })
+          .onConflictDoNothing()
+      })
+    )
+
+    // Handle skills
+    const existingSkills = await tx
+      .select()
+      .from(skills)
+      .where(inArray(skills.skillName, userSkills))
+
+    const skillMap = new Map(
+      existingSkills.map((skill) => [skill.skillName, skill.id])
+    )
+
+    await Promise.all(
+      userSkills.map(async (skillName) => {
+        let skillId = skillMap.get(skillName)
+
+        if (!skillId) {
+          const newSkill = await tx
+            .insert(skills)
+            .values({ skillName })
+            .returning()
+          skillId = newSkill[0].id
+          skillMap.set(skillName, skillId)
+        }
+
+        await tx
+          .insert(userSkillIdRelations)
+          .values({
+            userId: user.id,
+            skillId,
+          })
+          .onConflictDoNothing()
+      })
+    )
+  })
 }
