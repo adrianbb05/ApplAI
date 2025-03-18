@@ -39,7 +39,7 @@ export function LanguageCombobox({ field, form }: props) {
           <Button
             role="combobox"
             className={cn(
-              " h-fit w-[300px] justify-between active:border-white/10",
+              " h-fit w-full justify-between active:border-white/10",
               !field.value && "text-monochrome-200"
             )}
           >
@@ -51,9 +51,9 @@ export function LanguageCombobox({ field, form }: props) {
           </Button>
         </FormControl>
       </PopoverTrigger>
-      <PopoverContent className="w-[300px] rounded border-white/10 bg-[#1b1922] p-0">
-        <Command>
-          <CommandInput placeholder="Search Country" />
+      <PopoverContent className="w-full rounded border-white/10 bg-[#1b1922] p-0">
+        <Command className="w-[615px]">
+          <CommandInput placeholder="Search Country" className="w-full" />
           <CommandList>
             <CommandEmpty>No Country found.</CommandEmpty>
             <CommandGroup>

@@ -3,17 +3,35 @@
 import { useUserStore } from "@/lib/store"
 import { predefinedSkills } from "@/lib/constants/skills"
 import { useState } from "react"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useForm } from "react-hook-form"
+import { z } from "zod"
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form"
+import { Input } from "@/components/ui/input"
+import { Button } from "@/components/ui/button"
+
+const FormSchema = z.object({
+  customSkill: z.string(),
+})
 
 export default function CustomSkillInput() {
-  const [newSkill, setNewSkill] = useState("")
   const { user, addSkill } = useUserStore()
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
+  const form = useForm<z.infer<typeof FormSchema>>({
+    resolver: zodResolver(FormSchema),
+  })
 
-    if (!newSkill.trim()) return
+  function onSubmit(formData: z.infer<typeof FormSchema>) {
+    if (!formData.customSkill.trim()) return
 
-    const normalizedSkill = newSkill.trim()
+    const normalizedSkill = formData.customSkill.trim()
     const existsInPredefined = predefinedSkills.some(
       (skill) => skill.toLowerCase() === normalizedSkill.toLowerCase()
     )
@@ -32,25 +50,37 @@ export default function CustomSkillInput() {
         addSkill(normalizedSkill)
       }
     }
-
-    setNewSkill("")
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mb-4 mt-4 flex w-full max-w-md">
-      <input
-        type="text"
-        value={newSkill}
-        onChange={(e) => setNewSkill(e.target.value)}
-        placeholder="Add your own skill..."
-        className="mr-2 flex-grow rounded-md border border-gray-300 bg-transparent px-4 py-2 text-sm text-white placeholder-gray-400 focus:border-indigo-500 focus:outline-none"
-      />
-      <button
-        type="submit"
-        className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+    <Form {...form}>
+      <form
+        onSubmit={form.handleSubmit(onSubmit)}
+        className="flex flex-row items-end"
       >
-        Add
-      </button>
-    </form>
+        <FormField
+          control={form.control}
+          name="customSkill"
+          render={({ field }) => (
+            <FormItem className="w-full">
+              <FormLabel>Add Custom Skill</FormLabel>
+              <FormControl>
+                <Input
+                  placeholder="Custom Skill"
+                  className="rounded-r-none"
+                  {...field}
+                />
+              </FormControl>
+            </FormItem>
+          )}
+        />
+        <Button
+          className="border-l-1 w-fit rounded-l-none border-l-white/10"
+          type="submit"
+        >
+          + Add
+        </Button>
+      </form>
+    </Form>
   )
 }

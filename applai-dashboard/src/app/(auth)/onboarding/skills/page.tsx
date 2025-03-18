@@ -17,7 +17,7 @@ export default function Page() {
 
         <CustomSkillInput />
 
-        <div className="mt-4 flex h-fit w-[800px] flex-row flex-wrap gap-2">
+        <div className="mt-4 flex h-fit w-full flex-row flex-wrap gap-2">
           {predefinedSkills.map((skillTitle) => (
             <SkillSelectionBadge key={`${skillTitle}_predefined_skill`}>
               {skillTitle}

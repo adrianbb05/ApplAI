@@ -13,11 +13,11 @@ export default function InterestsNavigation() {
   const interestCount = user?.interests?.length || 0
 
   useEffect(() => {
-    setIsDisabled(interestCount < 3)
+    setIsDisabled(interestCount < 5)
   }, [interestCount])
 
   const handleContinue = () => {
-    if (interestCount >= 3) {
+    if (interestCount >= 5) {
       toast("User has been saved.")
       router.push("/private")
     }
@@ -40,7 +40,7 @@ export default function InterestsNavigation() {
         }
       >
         {isDisabled
-          ? `Select ${3 - interestCount} more interest${interestCount === 2 ? "" : "s"}`
+          ? `Select ${5 - interestCount} more interest${interestCount === 4 ? "" : "s"}`
           : "Finish Setup"}
       </Button>
     </div>

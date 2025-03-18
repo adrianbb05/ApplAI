@@ -100,7 +100,7 @@ export default function UserForm() {
         onSubmit={form.handleSubmit(onSubmit)}
         className="flex h-full w-full flex-col items-end justify-between"
       >
-        <div className="flex flex-col gap-4 ">
+        <div className="flex w-full flex-col gap-4">
           <div className="flex w-full flex-row items-start justify-between gap-4">
             <FormField
               control={form.control}
@@ -166,14 +166,10 @@ export default function UserForm() {
               control={form.control}
               name="street"
               render={({ field }) => (
-                <FormItem className="w-[600px]">
+                <FormItem className="w-full">
                   <FormLabel>Street</FormLabel>
                   <FormControl>
-                    <Input
-                      className="w-[600px]"
-                      placeholder="Main St. 35A"
-                      {...field}
-                    />
+                    <Input placeholder="Main St. 35A" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -211,7 +207,7 @@ export default function UserForm() {
               control={form.control}
               name="country"
               render={({ field }) => (
-                <FormItem>
+                <FormItem className="w-full">
                   <FormLabel>Country</FormLabel>
                   <FormControl>
                     <LanguageCombobox field={field} form={form} />

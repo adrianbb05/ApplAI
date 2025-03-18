@@ -17,7 +17,7 @@ export default function Page() {
 
         <CustomInterestInput />
 
-        <div className="mt-4 flex h-fit w-[800px] flex-row flex-wrap gap-2">
+        <div className="mt-4 flex h-fit w-full flex-row flex-wrap gap-2">
           {predefinedInterests.map((interestTitle) => (
             <InterestSelectionBadge
               key={`${interestTitle}_predefined_interest`}

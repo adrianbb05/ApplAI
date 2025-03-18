@@ -1,19 +1,37 @@
 "use client"
 
-import { useUserStore } from "@/lib/store"
+import { Button } from "@/components/ui/button"
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form"
+import { Input } from "@/components/ui/input"
 import { predefinedInterests } from "@/lib/constants/interests"
+import { useUserStore } from "@/lib/store"
+import { zodResolver } from "@hookform/resolvers/zod"
 import { useState } from "react"
+import { useForm } from "react-hook-form"
+import { z } from "zod"
+
+const FormSchema = z.object({
+  customInterest: z.string(),
+})
 
 export default function CustomInterestInput() {
-  const [newInterest, setNewInterest] = useState("")
   const { user, addInterest } = useUserStore()
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
+  const form = useForm<z.infer<typeof FormSchema>>({
+    resolver: zodResolver(FormSchema),
+  })
 
-    if (!newInterest.trim()) return
+  function onSubmit(formData: z.infer<typeof FormSchema>) {
+    if (!formData.customInterest.trim()) return
 
-    const normalizedInterest = newInterest.trim()
+    const normalizedInterest = formData.customInterest.trim()
     const existsInPredefined = predefinedInterests.some(
       (interest) => interest.toLowerCase() === normalizedInterest.toLowerCase()
     )
@@ -33,25 +51,37 @@ export default function CustomInterestInput() {
         addInterest(normalizedInterest)
       }
     }
-
-    setNewInterest("")
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mb-4 mt-4 flex w-full max-w-md">
-      <input
-        type="text"
-        value={newInterest}
-        onChange={(e) => setNewInterest(e.target.value)}
-        placeholder="Add your own interest..."
-        className="mr-2 flex-grow rounded-md border border-gray-300 bg-transparent px-4 py-2 text-sm text-white placeholder-gray-400 focus:border-indigo-500 focus:outline-none"
-      />
-      <button
-        type="submit"
-        className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+    <Form {...form}>
+      <form
+        onSubmit={form.handleSubmit(onSubmit)}
+        className="flex flex-row items-end"
       >
-        Add
-      </button>
-    </form>
+        <FormField
+          control={form.control}
+          name="customInterest"
+          render={({ field }) => (
+            <FormItem className="w-full">
+              <FormLabel>Add Custom Interest</FormLabel>
+              <FormControl>
+                <Input
+                  placeholder="Custom Interest"
+                  className="rounded-r-none"
+                  {...field}
+                />
+              </FormControl>
+            </FormItem>
+          )}
+        />
+        <Button
+          className="border-l-1 w-fit rounded-l-none border-l-white/10"
+          type="submit"
+        >
+          + Add
+        </Button>
+      </form>
+    </Form>
   )
 }
