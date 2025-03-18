@@ -27,6 +27,9 @@ export default function CustomSkillInput() {
 
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
+    defaultValues: {
+      customSkill: "",
+    },
   })
 
   function onSubmit(formData: z.infer<typeof FormSchema>) {

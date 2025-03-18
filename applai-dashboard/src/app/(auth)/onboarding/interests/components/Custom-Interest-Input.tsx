@@ -27,6 +27,9 @@ export default function CustomInterestInput() {
 
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
+    defaultValues: {
+      customInterest: "",
+    },
   })
 
   function onSubmit(formData: z.infer<typeof FormSchema>) {
