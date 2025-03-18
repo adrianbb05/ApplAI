@@ -26,12 +26,12 @@ const countryList = countries.map((country) => ({
   label: country.name.common,
 }))
 
-interface props {
+interface CountryComboboxProps {
   field: ControllerRenderProps<any>
   form: UseFormReturn<any>
 }
 
-export function LanguageCombobox({ field, form }: props) {
+export function CountryCombobox({ field, form }: CountryComboboxProps) {
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -46,7 +46,7 @@ export function LanguageCombobox({ field, form }: props) {
             {field.value
               ? countryList.find((language) => language.label === field.value)
                   ?.label
-              : "Select language"}
+              : "Select country"}
             <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
           </Button>
         </FormControl>

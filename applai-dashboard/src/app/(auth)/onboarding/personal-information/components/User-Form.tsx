@@ -16,7 +16,7 @@ import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
-import { LanguageCombobox } from "./LanguageCombobox"
+import { CountryCombobox } from "./CountryCombobox"
 import { Button } from "@/components/ui/button"
 
 const FormSchema = z.object({
@@ -210,7 +210,7 @@ export default function UserForm() {
                 <FormItem className="w-full">
                   <FormLabel>Country</FormLabel>
                   <FormControl>
-                    <LanguageCombobox field={field} form={form} />
+                    <CountryCombobox field={field} form={form} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>

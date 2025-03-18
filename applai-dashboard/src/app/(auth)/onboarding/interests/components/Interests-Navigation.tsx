@@ -17,17 +17,17 @@ export default function InterestsNavigation() {
     setIsDisabled(interestCount < 5)
   }, [interestCount])
 
-  const handleContinue = () => {
+  const handleContinue = async () => {
     if (interestCount >= 5) {
       try {
         if (user) {
-          finishUserOnboarding(user)
-          toast.success("User has been saved.")
+          await finishUserOnboarding(user)
+          toast.success("Profile setup completed.")
+          router.push("/private")
         }
       } catch (error) {
-        toast("User not saved")
+        toast.error("Information could not be saved.")
       }
-      // router.push("/private")
     }
   }
 

@@ -10,6 +10,7 @@ import {
   userInterestIdRelations,
   userSkillIdRelations,
 } from "@lib/drizzle/schema"
+import { eq } from "drizzle-orm"
 
 export async function finishUserOnboarding(user: UserProfile) {
   if (!user.id || !user.information || !user.skills || !user.interests) {
@@ -27,9 +28,8 @@ export async function finishUserOnboarding(user: UserProfile) {
     .returning()
 
   await db
-    .insert(profile)
-    .values({
-      id: user.id,
+    .update(profile)
+    .set({
       firstName: user.information.firstName,
       lastName: user.information.lastName,
       addressId: savedAddress[0].id,
@@ -37,6 +37,7 @@ export async function finishUserOnboarding(user: UserProfile) {
       phoneNumber: user.information.phone,
       onboardingCompleted: new Date(),
     })
+    .where(eq(profile.id, user.id))
     .returning()
 
   await Promise.all(

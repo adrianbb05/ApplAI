@@ -1,6 +1,11 @@
+"use server"
+
 import { NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 import { env } from "@/config/env"
+import { db } from "@/lib/drizzle/client"
+import { profile } from "@/lib/drizzle/schema"
+import { eq, lt, gte, ne } from "drizzle-orm"
 
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url)
@@ -11,18 +16,22 @@ export async function GET(request: Request) {
     const supabase = await createClient()
     const { error, data } = await supabase.auth.exchangeCodeForSession(code)
 
-    if (!error) {
-      // Check if this is a new user by looking up their profile
-      const { data: profileData } = await supabase
-        .from("profile")
-        .select("firstName")
-        .eq("id", data?.user?.id)
-        .single()
+    let redirectPath = "/"
 
-      // If they have profile data, they've completed onboarding
-      const redirectPath = profileData?.firstName
-        ? "/"
-        : "/onboarding/personal-information"
+    if (!error) {
+      const result = await db
+        .select()
+        .from(profile)
+        .where(eq(profile.id, data.user.id))
+        .limit(1)
+
+      const userProfile = result[0] || null
+
+      if (!userProfile || !userProfile.onboardingCompleted) {
+        redirectPath = "/onboarding/personal-information"
+      } else {
+        redirectPath = "/private"
+      }
 
       const forwardedHost = request.headers.get("x-forwarded-host")
       const isLocalEnv = env.NODE_ENV === "development"
