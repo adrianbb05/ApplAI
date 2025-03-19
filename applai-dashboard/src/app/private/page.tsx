@@ -7,7 +7,7 @@ export default async function Page() {
 
   const { data, error } = await supabase.auth.getUser()
   if (error || !data?.user) {
-    redirect("/login")
+    redirect("/settings/profile")
   }
 
   return <p>Hello {data.user.email}</p>
