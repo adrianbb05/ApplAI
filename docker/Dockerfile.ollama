@@ -1,11 +1,11 @@
 FROM ollama/ollama:latest
 
-# Install curl for healthchecks and any other utilities
-RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*
+# Install required utilities
+RUN apt-get update && apt-get install -y curl dos2unix && rm -rf /var/lib/apt/lists/*
 
 # Add a custom entrypoint script to pull the model on startup
 COPY ollama-entrypoint.sh /ollama-entrypoint.sh
-RUN chmod +x /ollama-entrypoint.sh
+RUN dos2unix /ollama-entrypoint.sh && chmod +x /ollama-entrypoint.sh
 
 EXPOSE 11434
 
