@@ -48,9 +48,7 @@ const FormSchema = z.object({
 
 export default function UserForm() {
   const { user, setUser } = useUserStore()
-  const supabase = createClient()
   const router = useRouter()
-  const [userId, setUserId] = useState<string>("")
 
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
@@ -66,27 +64,8 @@ export default function UserForm() {
     },
   })
 
-  useEffect(() => {
-    const getUser = async () => {
-      const { data } = await supabase.auth.getUser()
-
-      if (data.user) {
-        setUserId(data.user?.id)
-      }
-
-      if (data.user?.email) {
-        form.setValue("email", data.user.email)
-      }
-      if (data.user?.phone) {
-        form.setValue("phone", data.user.phone)
-      }
-    }
-    getUser()
-  }, [])
-
   function onSubmit(formData: z.infer<typeof FormSchema>) {
     setUser({
-      id: userId,
       information: formData,
       skills: user?.skills || [],
       interests: user?.interests || [],

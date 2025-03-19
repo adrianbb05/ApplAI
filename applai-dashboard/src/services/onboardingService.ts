@@ -1,6 +1,7 @@
 "use server"
 
 import { UserProfile } from "@/lib/store"
+import { createClient } from "@/lib/supabase/server"
 import { db } from "@lib/drizzle/client"
 import {
   address,
@@ -10,11 +11,29 @@ import {
   userInterestIdRelations,
   userSkillIdRelations,
 } from "@lib/drizzle/schema"
+import { cookies } from "next/headers"
 import { eq, inArray } from "drizzle-orm"
 
 export async function finishUserOnboarding(user: UserProfile) {
-  if (!user.id || !user.information || !user.skills || !user.interests) {
-    throw new Error("Missing Required Fields")
+  const supabase = await createClient()
+  const {
+    data: { user: userData },
+    error,
+  } = await supabase.auth.getUser()
+
+  if (error || !userData) {
+    throw new Error("Unauthorized")
+  }
+
+  if (!user.skills) {
+    throw new Error("Missing Skills")
+  }
+
+  if (!user.interests) {
+    throw new Error("Missing Interests")
+  }
+  if (!user.information) {
+    throw new Error("Missing Information")
   }
 
   const userInfo = user.information
@@ -44,7 +63,7 @@ export async function finishUserOnboarding(user: UserProfile) {
         phoneNumber: userInfo.phone,
         onboardingCompleted: new Date(),
       })
-      .where(eq(profile.id, user.id))
+      .where(eq(profile.id, userData.id))
 
     // Handle interests
     const existingInterests = await tx
@@ -72,7 +91,7 @@ export async function finishUserOnboarding(user: UserProfile) {
         await tx
           .insert(userInterestIdRelations)
           .values({
-            userId: user.id,
+            userId: userData.id,
             interestId,
           })
           .onConflictDoNothing()
@@ -105,7 +124,7 @@ export async function finishUserOnboarding(user: UserProfile) {
         await tx
           .insert(userSkillIdRelations)
           .values({
-            userId: user.id,
+            userId: userData.id,
             skillId,
           })
           .onConflictDoNothing()

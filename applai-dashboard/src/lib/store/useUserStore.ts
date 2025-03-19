@@ -13,7 +13,6 @@ interface PersonalInfo {
 }
 
 export interface UserProfile {
-  id: string
   information?: PersonalInfo
   skills?: string[]
   interests?: string[]
