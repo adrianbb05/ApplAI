@@ -1,31 +1,50 @@
+"use server"
+
 import { NextResponse } from "next/server"
-// The client you created from the Server-Side Auth instructions
 import { createClient } from "@/lib/supabase/server"
 import { env } from "@/config/env"
+import { db } from "@/lib/drizzle/client"
+import { profile } from "@/lib/drizzle/schema"
+import { eq, lt, gte, ne } from "drizzle-orm"
 
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url)
   const code = searchParams.get("code")
-  // if "next" is in param, use it as the redirect URL
-  const next = searchParams.get("next") ?? "/"
+  const next = searchParams.get("next") ?? "/onboarding/personal-information"
 
   if (code) {
     const supabase = await createClient()
-    const { error } = await supabase.auth.exchangeCodeForSession(code)
+    const { error, data } = await supabase.auth.exchangeCodeForSession(code)
+
+    let redirectPath = "/"
+
     if (!error) {
-      const forwardedHost = request.headers.get("x-forwarded-host") // original origin before load balancer
-      const isLocalEnv = env.NODE_ENV === "development"
-      if (isLocalEnv) {
-        // we can be sure that there is no load balancer in between, so no need to watch for X-Forwarded-Host
-        return NextResponse.redirect(`${origin}${next}`)
-      } else if (forwardedHost) {
-        return NextResponse.redirect(`https://${forwardedHost}${next}`)
+      const result = await db
+        .select()
+        .from(profile)
+        .where(eq(profile.id, data.user.id))
+        .limit(1)
+
+      const userProfile = result[0] || null
+
+      if (!userProfile || !userProfile.onboardingCompleted) {
+        redirectPath = "/onboarding/personal-information"
       } else {
-        return NextResponse.redirect(`${origin}${next}`)
+        redirectPath = "/private"
+      }
+
+      const forwardedHost = request.headers.get("x-forwarded-host")
+      const isLocalEnv = env.NODE_ENV === "development"
+
+      if (isLocalEnv) {
+        return NextResponse.redirect(`${origin}${redirectPath}`)
+      } else if (forwardedHost) {
+        return NextResponse.redirect(`https://${forwardedHost}${redirectPath}`)
+      } else {
+        return NextResponse.redirect(`${origin}${redirectPath}`)
       }
     }
   }
 
-  // return the user to an error page with instructions
   return NextResponse.redirect(`${origin}/error`)
 }

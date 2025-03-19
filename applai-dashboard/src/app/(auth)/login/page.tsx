@@ -1,9 +1,9 @@
 import { signInWithGithub } from "./actions"
-import Button from "@/components/Button"
 import Divider from "@/components/Divider"
+import { Button } from "@/components/ui/button"
 import Image from "next/image"
 
-export default function LoginPage() {
+export default function Page() {
   return (
     <div className="flex h-screen w-full items-center justify-center">
       <div className="w-90 flex max-w-md flex-col items-start gap-8">
@@ -17,7 +17,7 @@ export default function LoginPage() {
           </p>
         </div>
 
-        <Button onClick={signInWithGithub}>
+        <Button variant="default" className="w-full" onClick={signInWithGithub}>
           <Image
             src="/github.svg"
             alt="GitHub Logo"
