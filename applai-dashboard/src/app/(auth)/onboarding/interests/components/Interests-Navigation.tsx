@@ -14,6 +14,7 @@ export default function InterestsNavigation() {
   const interestCount = user?.interests?.length || 0
 
   useEffect(() => {
+    // interestCount does not work
     setIsDisabled(interestCount < 5)
   }, [interestCount])
 

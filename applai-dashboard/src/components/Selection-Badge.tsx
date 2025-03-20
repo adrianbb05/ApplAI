@@ -1,5 +1,5 @@
-import Badge from "@/components/Badge"
-import Divider from "@/components/Divider"
+import Badge from "@components/Badge"
+import Divider from "@components/Divider"
 import { Minus, Plus } from "lucide-react"
 import React from "react"
 

@@ -1,6 +1,6 @@
 import Header from "../components/Header"
 import SkillsNavigation from "./components/Skills-Navigation"
-import DefaultSkillSelection from "@components/ui/skillSelection"
+import SkillSelection from "@components/SkillSelection"
 
 export default function Page() {
   return (
@@ -12,7 +12,7 @@ export default function Page() {
           understand your strengths.
         </Header>
 
-        <DefaultSkillSelection />
+        <SkillSelection />
       </div>
 
       <SkillsNavigation />

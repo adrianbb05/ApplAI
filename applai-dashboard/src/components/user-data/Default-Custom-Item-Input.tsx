@@ -9,7 +9,6 @@ import {
   FormLabel,
 } from "@components/ui/form"
 import { Input } from "@components/ui/input"
-import { predefinedInterests } from "@lib/constants/interests"
 import { useUserStore } from "@lib/store"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Plus } from "lucide-react"
@@ -17,40 +16,53 @@ import { useForm } from "react-hook-form"
 import { z } from "zod"
 
 const FormSchema = z.object({
-  customInterest: z.string(),
+  customItem: z.string(),
 })
 
-export default function CustomInterestInput() {
-  const { user, addInterest } = useUserStore()
+interface CustomInputProps {
+  placeholder: string
+  userItemsKey: "skills" | "interests"
+  predefinedItems: string[]
+}
+
+export default function CustomInput({
+  placeholder,
+  userItemsKey,
+  predefinedItems,
+}: CustomInputProps) {
+  const { user, addSkill, addInterest } = useUserStore()
 
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
     defaultValues: {
-      customInterest: "",
+      customItem: "",
     },
   })
 
   function onSubmit(formData: z.infer<typeof FormSchema>) {
-    if (!formData.customInterest.trim()) return
+    if (!formData.customItem.trim()) return
 
-    const normalizedInterest = formData.customInterest.trim()
-    const existsInPredefined = predefinedInterests.some(
-      (interest) => interest.toLowerCase() === normalizedInterest.toLowerCase()
+    const normalizedItem = formData.customItem.trim()
+    const existsInPredefined = predefinedItems.some(
+      (item) => item.toLowerCase() === normalizedItem.toLowerCase()
     )
 
-    const alreadyAdded = user?.interests?.some(
-      (interest) => interest.toLowerCase() === normalizedInterest.toLowerCase()
+    const alreadyAdded = user?.[userItemsKey]?.some(
+      (item) => item.toLowerCase() === normalizedItem.toLowerCase()
     )
 
     if (!alreadyAdded) {
       if (existsInPredefined) {
-        const predefinedInterest = predefinedInterests.find(
-          (interest) =>
-            interest.toLowerCase() === normalizedInterest.toLowerCase()
+        const predefinedItem = predefinedItems.find(
+          (item) => item.toLowerCase() === normalizedItem.toLowerCase()
         )
-        addInterest(predefinedInterest || normalizedInterest)
+        userItemsKey === "skills"
+          ? addSkill(predefinedItem || normalizedItem)
+          : addInterest(predefinedItem || normalizedItem)
       } else {
-        addInterest(normalizedInterest)
+        userItemsKey === "skills"
+          ? addSkill(normalizedItem)
+          : addInterest(normalizedItem)
       }
     }
   }
@@ -63,13 +75,13 @@ export default function CustomInterestInput() {
       >
         <FormField
           control={form.control}
-          name="customInterest"
+          name="customItem"
           render={({ field }) => (
             <FormItem className="w-full">
-              <FormLabel>Add Custom Interest</FormLabel>
+              <FormLabel>Add {placeholder}</FormLabel>
               <FormControl>
                 <Input
-                  placeholder="Custom Interest"
+                  placeholder={placeholder}
                   className="rounded-r-none"
                   {...field}
                 />

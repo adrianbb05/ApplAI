@@ -1,6 +1,6 @@
 import Header from "../components/Header"
 import InterestsNavigation from "./components/Interests-Navigation"
-import DefaultInterestSelection from "@components/ui/interestSelection"
+import InterestSelection from "@components/InterestSelection"
 
 export default function Page() {
   return (
@@ -12,7 +12,7 @@ export default function Page() {
           your expertise.
         </Header>
 
-        <DefaultInterestSelection />
+        <InterestSelection />
       </div>
 
       <InterestsNavigation />
