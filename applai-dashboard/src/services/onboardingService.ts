@@ -11,7 +11,6 @@ import {
   userInterestIdRelations,
   userSkillIdRelations,
 } from "@lib/drizzle/schema"
-import { cookies } from "next/headers"
 import { eq, inArray } from "drizzle-orm"
 
 export async function finishUserOnboarding(user: UserProfile) {
