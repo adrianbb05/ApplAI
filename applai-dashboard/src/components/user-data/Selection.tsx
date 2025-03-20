@@ -1,6 +1,6 @@
-import CustomInput from "@components/user-data/Default-Custom-Item-Input"
-import DefaultSelectionBadge from "@components/user-data/Default-Selection-Badge"
-import DefaultAllCustomItems from "@components/user-data/Default-All-Custom-Items"
+import CustomInput from "@components/user-data/Custom-Item-Input"
+import SelectionBadge from "@components/user-data/Selection-Badge"
+import AllCustomItems from "@components/user-data/All-Custom-Items"
 
 interface Props {
   inputPlaceholder: string
@@ -23,14 +23,14 @@ export default function DefaultItemSelection({
 
       <div className="mt-4 flex h-fit w-full flex-row flex-wrap gap-2">
         {predefinedItems.map((skillTitle) => (
-          <DefaultSelectionBadge
+          <SelectionBadge
             userItemsKey={userItemsKey}
             key={`${skillTitle}_predefined_${userItemsKey}`}
           >
             {skillTitle}
-          </DefaultSelectionBadge>
+          </SelectionBadge>
         ))}
-        <DefaultAllCustomItems
+        <AllCustomItems
           predefinedItems={predefinedItems}
           userItemsKey={userItemsKey}
         />

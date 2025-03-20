@@ -8,7 +8,7 @@ export interface SelectionBadgeProps {
   children: React.ReactNode
 }
 
-export default function SelectionBadge({
+export default function DefaultSelectionBadge({
   isSelected,
   children,
 }: SelectionBadgeProps) {

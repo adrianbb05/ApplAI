@@ -2,14 +2,14 @@
 
 import { useUserStore } from "@lib/store"
 import React from "react"
-import SelectionBadge from "../Selection-Badge"
+import DefaultSelectionBadge from "@components/Default-Selection-Badge";
 
 interface DefaultSelectionBadgeProps {
   children: React.ReactNode
   userItemsKey: "skills" | "interests"
 }
 
-export default function DefaultSelectionBadge({
+export default function SelectionBadge({
   children,
   userItemsKey,
 }: DefaultSelectionBadgeProps) {
@@ -34,9 +34,9 @@ export default function DefaultSelectionBadge({
 
   return (
     <div onClick={handleSelection} className="cursor-pointer">
-      <SelectionBadge isSelected={isSelected || false}>
+      <DefaultSelectionBadge isSelected={isSelected || false}>
         {children}
-      </SelectionBadge>
+      </DefaultSelectionBadge>
     </div>
   )
 }
