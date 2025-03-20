@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react"
 import { useUserStore } from "@lib/store"
-import SelectionBadge from "../Selection-Badge"
+import DefaultSelectionBadge from "@components/user-data/Default-Selection-Badge"
 
 interface AllCustomItemsProps {
   predefinedItems: string[]
@@ -29,12 +29,12 @@ export default function DefaultAllCustomItems({
   return (
     <>
       {customItems.map((itemTitle) => (
-        <SelectionBadge
+        <DefaultSelectionBadge
           key={`${itemTitle}_custom_${userItemsKey}`}
-          isSelected={false}
+          userItemsKey={userItemsKey}
         >
           {itemTitle}
-        </SelectionBadge>
+        </DefaultSelectionBadge>
       ))}
     </>
   )

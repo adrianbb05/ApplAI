@@ -5,7 +5,7 @@ export default function SkillSelection() {
   return (
     <DefaultItemSelection
       inputPlaceholder={"custom skills"}
-      userItemsKey={"interests"}
+      userItemsKey={"skills"}
       predefinedItems={predefinedSkills}
     />
   )
