@@ -1,7 +1,7 @@
 "use client"
 
-import { useUserStore } from "@/lib/store"
-import { predefinedInterests } from "@/lib/constants/interests"
+import { useUserStore } from "@lib/store"
+import { predefinedInterests } from "@lib/constants/interests"
 import { useEffect, useState } from "react"
 import InterestSelectionBadge from "./Interest-Selection-Badge"
 

@@ -1,12 +1,14 @@
 import Header from "@/app/(auth)/onboarding/components/Header"
-import { DefaultUserForm, DefaultUserFormSchema } from "@components/ui/userForm";
-import { z } from "zod";
-import { useUserStore } from "@lib/store";
+import { DefaultUserForm, DefaultUserFormSchema } from "@components/ui/userForm"
+import { z } from "zod"
+import { useUserStore } from "@lib/store"
 
 export default function PersonalInformation() {
   const { user, setUser } = useUserStore()
 
-  function onPersonalInformationSubmit(formData: z.infer<typeof DefaultUserFormSchema>) {
+  const onPersonalInformationSubmit = (
+    formData: z.infer<typeof DefaultUserFormSchema>
+  ) => {
     setUser({
       information: formData,
       skills: user?.skills || [],

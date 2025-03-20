@@ -1,8 +1,7 @@
 "use client"
 
-import { useUserStore } from "@/lib/store"
-import { predefinedSkills } from "@/lib/constants/skills"
-import { useState } from "react"
+import { useUserStore } from "@lib/store"
+import { predefinedSkills } from "@lib/constants/skills"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
@@ -12,10 +11,9 @@ import {
   FormField,
   FormItem,
   FormLabel,
-  FormMessage,
-} from "@/components/ui/form"
-import { Input } from "@/components/ui/input"
-import { Button } from "@/components/ui/button"
+} from "@components/ui/form"
+import { Input } from "@components/ui/input"
+import { Button } from "@components/ui/button"
 import { Plus } from "lucide-react"
 
 const FormSchema = z.object({

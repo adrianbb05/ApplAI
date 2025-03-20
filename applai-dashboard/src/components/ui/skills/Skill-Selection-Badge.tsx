@@ -1,8 +1,8 @@
 "use client"
 
-import { useUserStore } from "@/lib/store"
+import { useUserStore } from "@lib/store"
 import React from "react"
-import SelectionBadge from "../../components/Selection-Badge"
+import SelectionBadge from "../../../app/(auth)/onboarding/components/Selection-Badge"
 
 interface SkillSelectionBadgeProps {
   children: React.ReactNode

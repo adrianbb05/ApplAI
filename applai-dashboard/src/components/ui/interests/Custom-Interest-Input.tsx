@@ -1,20 +1,18 @@
 "use client"
 
-import { Button } from "@/components/ui/button"
+import { Button } from "@components/ui/button"
 import {
   Form,
   FormControl,
   FormField,
   FormItem,
   FormLabel,
-  FormMessage,
-} from "@/components/ui/form"
-import { Input } from "@/components/ui/input"
-import { predefinedInterests } from "@/lib/constants/interests"
-import { useUserStore } from "@/lib/store"
+} from "@components/ui/form"
+import { Input } from "@components/ui/input"
+import { predefinedInterests } from "@lib/constants/interests"
+import { useUserStore } from "@lib/store"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Plus } from "lucide-react"
-import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
 

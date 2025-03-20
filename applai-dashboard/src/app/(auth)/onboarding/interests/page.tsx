@@ -1,9 +1,6 @@
-import { predefinedInterests } from "@/lib/constants/interests"
 import Header from "../components/Header"
-import AllCustomInterests from "./components/All-Custom-Interests"
-import CustomInterestInput from "./components/Custom-Interest-Input"
-import InterestSelectionBadge from "./components/Interest-Selection-Badge"
 import InterestsNavigation from "./components/Interests-Navigation"
+import DefaultInterestSelection from "@components/ui/interestSelection"
 
 export default function Page() {
   return (
@@ -15,18 +12,7 @@ export default function Page() {
           your expertise.
         </Header>
 
-        <CustomInterestInput />
-
-        <div className="mt-4 flex h-fit w-full flex-row flex-wrap gap-2">
-          {predefinedInterests.map((interestTitle) => (
-            <InterestSelectionBadge
-              key={`${interestTitle}_predefined_interest`}
-            >
-              {interestTitle}
-            </InterestSelectionBadge>
-          ))}
-          <AllCustomInterests />
-        </div>
+        <DefaultInterestSelection />
       </div>
 
       <InterestsNavigation />

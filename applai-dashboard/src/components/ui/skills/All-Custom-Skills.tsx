@@ -1,9 +1,9 @@
 "use client"
 
-import { useUserStore } from "@/lib/store"
-import { predefinedSkills } from "@/lib/constants/skills"
+import { useUserStore } from "@lib/store"
+import { predefinedSkills } from "@lib/constants/skills"
 import { useEffect, useState } from "react"
-import SkillSelectionBadge from "./Skill-Selection-Badge"
+import SkillSelectionBadge from "@components/ui/skills/Skill-Selection-Badge"
 
 export default function AllCustomSkills() {
   const { user } = useUserStore()
