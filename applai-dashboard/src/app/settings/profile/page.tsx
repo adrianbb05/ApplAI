@@ -1,5 +1,3 @@
-"use client"
-
 import PersonalInformation from "@/app/settings/profile/components/PersonalInformation"
 import Skills from "@/app/settings/profile/components/Skills"
 import Interests from "@/app/settings/profile/components/Interests"
