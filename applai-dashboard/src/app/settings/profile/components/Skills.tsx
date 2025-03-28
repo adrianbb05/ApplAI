@@ -9,10 +9,11 @@ import { updateSkills } from "@services/profileSettingsService"
 export default function Skills() {
   const { user, setUser } = useUserStore()
 
-
   const onClick = async () => {
     setUser({
       skills: user?.skills || [],
+      interests: user?.interests || [],
+      information: user?.information,
     })
     if (user) {
       await updateSkills(user)
@@ -20,12 +21,14 @@ export default function Skills() {
   }
 
   return (
-    <div>
+    <div className="flex flex-col gap-4">
       <Header title={"Update Skills"}>Update the User Skills</Header>
       <SkillSelection />
-      <Button variant="primary" onClick={onClick}>
-        Submit
-      </Button>
+      <div className="flex justify-end">
+        <Button variant="primary" onClick={onClick}>
+          Submit
+        </Button>
+      </div>
     </div>
   )
 }

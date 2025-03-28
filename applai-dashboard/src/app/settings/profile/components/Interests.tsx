@@ -9,8 +9,10 @@ import { updateInterests } from "@services/profileSettingsService"
 export default function Interests() {
   const { user, setUser } = useUserStore()
 
-  const onSubmit = async () => {
+  const onClick = async () => {
     setUser({
+      information: user?.information,
+      skills: user?.skills || [],
       interests: user?.interests || [],
     })
     if (user) {
@@ -22,9 +24,11 @@ export default function Interests() {
     <div>
       <Header title={"Update Interests"}>Update the User Interests</Header>
       <InterestSelection />
-      <Button variant="primary" onSubmit={onSubmit}>
-        Submit
-      </Button>
+      <div className="flex justify-end">
+        <Button variant="primary" onClick={onClick}>
+          Submit
+        </Button>
+      </div>
     </div>
   )
 }

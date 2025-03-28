@@ -4,12 +4,14 @@ import { UserProfile } from "@lib/store"
 import { createClient } from "@lib/supabase/server"
 import { db } from "@lib/drizzle/client"
 import {
+  address,
   interests,
+  profile,
   skills,
   userInterestIdRelations,
-  userSkillIdRelations
-} from "@lib/drizzle/schema";
-import { and, eq, inArray } from "drizzle-orm"
+  userSkillIdRelations,
+} from "@lib/drizzle/schema"
+import { eq } from "drizzle-orm"
 
 export async function updateSkills(user: UserProfile) {
   const supabase = await createClient()
@@ -22,77 +24,46 @@ export async function updateSkills(user: UserProfile) {
     throw new Error("Unauthorized")
   }
 
-  if (!user.skills) {
-    throw new Error("Missing Skills")
+  if (!user.skills || !Array.isArray(user.skills)) {
+    throw new Error("Invalid skills data")
   }
 
   const userSkills = user.skills
 
   await db.transaction(async (tx) => {
-    // Get existing skills
-    const existingSkills = await tx
-      .select()
-      .from(skills)
-      .where(inArray(skills.skillName, userSkills))
+    // First, delete all existing relations for this user
+    await tx
+      .delete(userSkillIdRelations)
+      .where(eq(userSkillIdRelations.userId, userData.id))
 
-    const skillMap = new Map(
-      existingSkills.map((skill) => [skill.skillName, skill.id])
-    )
-
-    // Add new skills to the skills table
-    await Promise.all(
+    // Get or create skills and their IDs
+    const skillIds = await Promise.all(
       userSkills.map(async (skillName) => {
-        let skillId = skillMap.get(skillName)
+        const existingSkill = await tx
+          .select()
+          .from(skills)
+          .where(eq(skills.skillName, skillName))
+          .limit(1)
 
-        if (!skillId) {
-          const newSkill = await tx
-            .insert(skills)
-            .values({ skillName })
-            .returning()
-          skillId = newSkill[0].id
-          skillMap.set(skillName, skillId)
+        if (existingSkill.length > 0) {
+          return existingSkill[0].id
         }
 
-        await tx
-          .insert(userSkillIdRelations)
-          .values({
-            userId: userData.id,
-            skillId,
-          })
-          .onConflictDoNothing()
+        const [newSkill] = await tx
+          .insert(skills)
+          .values({ skillName })
+          .returning()
+        return newSkill.id
       })
     )
 
-    // Remove deselected skills from user_skill_id_relations table
-    const existingUserSkills = await tx
-      .select()
-      .from(userSkillIdRelations)
-      .where(eq(userSkillIdRelations.userId, userData.id))
-
-    const existingUserSkillIds = existingUserSkills
-      .map((relation) => relation.skillId)
-      .filter((skillId): skillId is number => skillId !== null)
-
-    const newSkillIds = Array.from(skillMap.values())
-
-    const skillsToRemove = existingUserSkillIds.filter(
-      (skillId) => !newSkillIds.includes(skillId)
+    // Create new relations
+    await tx.insert(userSkillIdRelations).values(
+      skillIds.map((skillId) => ({
+        userId: userData.id,
+        skillId,
+      }))
     )
-
-    if (skillsToRemove.length > 0) {
-      await Promise.all(
-        skillsToRemove.map(async (skillId) => {
-          await tx
-            .delete(userSkillIdRelations)
-            .where(
-              and(
-                eq(userSkillIdRelations.skillId, skillId),
-                eq(userSkillIdRelations.userId, userData.id)
-              )
-            )
-        })
-      )
-    }
   })
 }
 
@@ -107,76 +78,98 @@ export async function updateInterests(user: UserProfile) {
     throw new Error("Unauthorized")
   }
 
-  if (!user.interests) {
-    throw new Error("Missing Interests")
+  if (!user.interests || !Array.isArray(user.interests)) {
+    throw new Error("Invalid interests data")
   }
 
   const userInterests = user.interests
 
   await db.transaction(async (tx) => {
-    // Get existing interests
-    const existingInterests = await tx
-      .select()
-      .from(interests)
-      .where(inArray(interests.interestName, userInterests))
+    // First, delete all existing relations for this user
+    await tx
+      .delete(userInterestIdRelations)
+      .where(eq(userInterestIdRelations.userId, userData.id))
 
-    const interestMap = new Map(
-      existingInterests.map((interest) => [interest.interestName, interest.id])
-    )
-
-    // Add new interests to the interests table
-    await Promise.all(
+    // Get or create interests and their IDs
+    const interestIds = await Promise.all(
       userInterests.map(async (interestName) => {
-        let interestId = interestMap.get(interestName)
+        const existingInterest = await tx
+          .select()
+          .from(interests)
+          .where(eq(interests.interestName, interestName))
+          .limit(1)
 
-        if (!interestId) {
-          const newInterest = await tx
-            .insert(interests)
-            .values({ interestName })
-            .returning()
-          interestId = newInterest[0].id
-          interestMap.set(interestName, interestId)
+        if (existingInterest.length > 0) {
+          return existingInterest[0].id
         }
 
-        await tx
-          .insert(userInterestIdRelations)
-          .values({
-            userId: userData.id,
-            interestId,
-          })
-          .onConflictDoNothing()
+        const [newInterest] = await tx
+          .insert(interests)
+          .values({ interestName })
+          .returning()
+        return newInterest.id
       })
     )
 
-    // Remove deselected interests from user_interest_id_relations table
-    const existingUserInterests = await tx
-      .select()
-      .from(userInterestIdRelations)
-      .where(eq(userInterestIdRelations.userId, userData.id))
-
-    const existingUserInterestIds = existingUserInterests
-      .map((relation) => relation.interestId)
-      .filter((interestId): interestId is number => interestId !== null)
-
-    const newInterestIds = Array.from(interestMap.values())
-
-    const interestsToRemove = existingUserInterestIds.filter(
-      (interestId) => !newInterestIds.includes(interestId)
+    // Create new relations
+    await tx.insert(userInterestIdRelations).values(
+      interestIds.map((interestId) => ({
+        userId: userData.id,
+        interestId,
+      }))
     )
+  })
+}
 
-    if (interestsToRemove.length > 0) {
-      await Promise.all(
-        interestsToRemove.map(async (interestId) => {
-          await tx
-            .delete(userInterestIdRelations)
-            .where(
-              and(
-                eq(userInterestIdRelations.interestId, interestId),
-                eq(userInterestIdRelations.userId, userData.id)
-              )
-            )
+export async function updatePersonalInformation(user: UserProfile) {
+  const supabase = await createClient()
+  const {
+    data: { user: currentUser },
+    error: authError,
+  } = await supabase.auth.getUser()
+
+  if (authError || !currentUser) {
+    throw new Error("Unauthorized")
+  }
+
+  await db.transaction(async (tx) => {
+    // Get current profile with address ID
+    const currentProfile = await tx
+      .select()
+      .from(profile)
+      .where(eq(profile.id, currentUser.id))
+      .limit(1)
+
+    if (!currentProfile[0]?.addressId) {
+      throw new Error("Profile address not found")
+    }
+
+    const userInformation = user.information
+
+    if (userInformation) {
+      // Update existing address
+      await tx
+        .update(address)
+        .set({
+          street: userInformation.street,
+          postalCode: userInformation.zipCode,
+          city: userInformation.city,
+          country: userInformation.country,
         })
-      )
+        .where(eq(address.id, currentProfile[0].addressId))
+
+      // Update profile
+      await tx
+        .update(profile)
+        .set({
+          firstName: userInformation.firstName,
+          lastName: userInformation.lastName,
+          email: userInformation.email,
+          phoneNumber: userInformation.phone,
+        })
+        .where(eq(profile.id, currentUser.id))
+    } else {
+      throw new Error("User Information not found")
     }
   })
 }
