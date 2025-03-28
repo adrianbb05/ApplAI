@@ -5,7 +5,7 @@ import Interests from "@/app/settings/profile/components/Interests"
 export default function UpdateProfile() {
   return (
     <>
-      <div className={"flex w-[1000px] flex-col gap-12"}>
+      <div className={"gap-15 m-20 flex w-[1000px] flex-col"}>
         <PersonalInformation />
         <Skills />
         <Interests />
