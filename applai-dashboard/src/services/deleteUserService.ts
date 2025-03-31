@@ -18,11 +18,18 @@ export async function deleteUserService() {
 
   await db.transaction(async (tx) => {
     // Delete user profile
-     await tx.delete(profile).where(eq(profile.id, userData.id))
+    await tx.delete(profile).where(eq(profile.id, userData.id))
 
     // Delete user from authentication
     // TODO: make this work
-    // console.log(userData.id)
-    // const { data, error } = await supabase.auth.admin.deleteUser(userData.id)
+    const { error: deleteError } = await supabase.auth.admin.deleteUser(
+      userData.id
+    )
+    if (deleteError) {
+      console.error("Error details:", deleteError)
+      throw new Error(
+        `Failed to delete user from authentication: ${deleteError.message}`
+      )
+    }
   })
 }
