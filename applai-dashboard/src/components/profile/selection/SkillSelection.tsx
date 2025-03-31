@@ -1,5 +1,5 @@
 import { predefinedSkills } from "@lib/constants/skills"
-import DefaultItemSelection from "@components/user-data/Selection"
+import DefaultItemSelection from "@components/profile/selection/DefaultItemSelection"
 
 export default function SkillSelection() {
   return (

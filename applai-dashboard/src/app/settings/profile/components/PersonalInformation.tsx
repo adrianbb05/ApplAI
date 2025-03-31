@@ -4,7 +4,7 @@ import Header from "@/app/(auth)/onboarding/components/Header"
 import {
   DefaultUserForm,
   DefaultUserFormSchema,
-} from "@components/user-data/DefaultUserForm"
+} from "@components/profile/DefaultUserForm"
 import { z } from "zod"
 import { ProfileSettingsProps } from "@/app/settings/profile/components/ProfileSettings"
 

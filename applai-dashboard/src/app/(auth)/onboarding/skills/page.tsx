@@ -1,6 +1,6 @@
 import Header from "../components/Header"
 import SkillsNavigation from "./components/Skills-Navigation"
-import SkillSelection from "@components/SkillSelection"
+import SkillSelection from "@components/profile/selection/SkillSelection"
 
 export default function Page() {
   return (

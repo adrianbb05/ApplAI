@@ -1,6 +1,6 @@
 import Header from "../components/Header"
 import InterestsNavigation from "./components/Interests-Navigation"
-import InterestSelection from "@components/InterestSelection"
+import InterestSelection from "@components/profile/selection/InterestSelection"
 
 export default function Page() {
   return (

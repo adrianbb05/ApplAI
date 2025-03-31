@@ -1,6 +1,6 @@
-import CustomInput from "@components/user-data/Custom-Item-Input"
-import SelectionBadge from "@components/user-data/Selection-Badge"
-import AllCustomItems from "@components/user-data/All-Custom-Items"
+import CustomInput from "@components/profile/Custom-Item-Input"
+import SelectionBadge from "@components/profile/selection/Selection-Badge"
+import AllCustomItems from "@components/profile/All-Custom-Items"
 
 interface Props {
   inputPlaceholder: string

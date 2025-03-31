@@ -1,5 +1,5 @@
 import { predefinedInterests } from "@lib/constants/interests"
-import DefaultItemSelection from "@components/user-data/Selection"
+import DefaultItemSelection from "@components/profile/selection/DefaultItemSelection"
 
 export default function InterestSelection() {
   return (

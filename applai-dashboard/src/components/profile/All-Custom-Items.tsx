@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react"
 import { useUserStore } from "@lib/store"
-import SelectionBadge from "@components/user-data/Selection-Badge"
+import SelectionBadge from "@components/profile/selection/Selection-Badge"
 
 interface AllCustomItemsProps {
   predefinedItems: string[]

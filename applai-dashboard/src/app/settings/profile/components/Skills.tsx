@@ -1,7 +1,7 @@
 "use client"
 
 import Header from "@/app/(auth)/onboarding/components/Header"
-import SkillSelection from "@components/SkillSelection"
+import SkillSelection from "@components/profile/selection/SkillSelection"
 
 export default function Skills() {
   return (

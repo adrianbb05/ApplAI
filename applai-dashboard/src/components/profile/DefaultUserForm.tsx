@@ -9,7 +9,7 @@ import {
   FormMessage,
 } from "@components/ui/form"
 import { Input } from "@components/ui/input"
-import { CountryCombobox } from "@components/user-data/CountryCombobox"
+import { CountryCombobox } from "@components/profile/CountryCombobox"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
 import { zodResolver } from "@hookform/resolvers/zod"

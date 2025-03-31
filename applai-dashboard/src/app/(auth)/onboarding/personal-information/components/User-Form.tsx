@@ -6,7 +6,7 @@ import { z } from "zod"
 import {
   DefaultUserForm,
   DefaultUserFormSchema,
-} from "@components/user-data/DefaultUserForm"
+} from "@components/profile/DefaultUserForm"
 import { Button } from "@components/ui/button"
 
 export default function UserForm() {
