@@ -1,4 +1,4 @@
-import CustomInput from "@components/profile/Custom-Item-Input"
+import CustomInput from "@components/profile/Custom-Input"
 import SelectionBadge from "@components/profile/selection/Selection-Badge"
 import AllCustomItems from "@components/profile/All-Custom-Items"
 

@@ -2,7 +2,7 @@
 
 import { useUserStore } from "@lib/store"
 import React from "react"
-import DefaultSelectionBadge from "@components/Default-Selection-Badge"
+import DefaultSelectionBadge from "@components/profile/selection/badge/Default-Selection-Badge"
 
 interface DefaultSelectionBadgeProps {
   children: React.ReactNode
