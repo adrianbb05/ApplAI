@@ -2,7 +2,7 @@
 
 import { db } from "@lib/drizzle/client"
 import { createClient } from "@lib/supabase/server"
-import { profile } from "@lib/drizzle/schema"
+import { address, profile } from "@lib/drizzle/schema"
 import { eq } from "drizzle-orm"
 
 export async function deleteUserService() {
@@ -17,7 +17,15 @@ export async function deleteUserService() {
   }
 
   await db.transaction(async (tx) => {
-    // Delete user profile
+    const userProfile = await tx
+      .select({ addressId: profile.addressId })
+      .from(profile)
+      .where(eq(profile.id, userData.id))
+      .then((rows) => rows[0])
+
     await tx.delete(profile).where(eq(profile.id, userData.id))
+    if (userProfile?.addressId) {
+      await tx.delete(address).where(eq(address.id, userProfile.addressId))
+    }
   })
 }

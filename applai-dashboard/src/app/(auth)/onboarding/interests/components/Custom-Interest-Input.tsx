@@ -55,6 +55,8 @@ export default function CustomInterestInput() {
         addInterest(normalizedInterest)
       }
     }
+
+    form.reset()
   }
 
   return (

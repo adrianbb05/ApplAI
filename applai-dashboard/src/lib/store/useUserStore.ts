@@ -21,7 +21,7 @@ export interface UserProfile {
 interface UserStore {
   user: UserProfile | null
   setUser: (user: UserProfile | null) => void
-  deleteUser: (user: UserProfile) => void
+  clearUser: () => void
   updateProfile: (updates: Partial<UserProfile>) => void
   addSkill: (skill: string) => void
   removeSkill: (skill: string) => void
@@ -34,7 +34,7 @@ export const useUserStore = create<UserStore>()(
     (set) => ({
       user: null,
       setUser: (user) => set({ user }),
-      deleteUser: () => set({ user: null }),
+      clearUser: () => set({ user: null }),
       updateProfile: (updates) =>
         set((state) => ({
           user: state.user ? { ...state.user, ...updates } : null,
