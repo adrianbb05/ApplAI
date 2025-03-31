@@ -22,7 +22,7 @@ export default function PersonalInformation({
 
   return (
     <div>
-      <Header title={"Update Personal Information"}>
+      <Header title="Update Personal Information">
         Update the User Information
       </Header>
       <DefaultUserForm user={user} onChange={onSubmit} />

@@ -4,7 +4,7 @@ import InterestSelection from "@components/profile/selection/InterestSelection"
 export default function Interests() {
   return (
     <div>
-      <Header title={"Update Interests"}>Update the User Interests</Header>
+      <Header title="Update Interests">Update the User Interests</Header>
       <InterestSelection />
     </div>
   )

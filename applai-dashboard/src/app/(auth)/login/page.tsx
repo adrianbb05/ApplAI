@@ -1,5 +1,5 @@
 import { signInWithGithub } from "./actions"
-import Divider from "@components/Divider"
+import Divider from "@/components/Divider"
 import { Button } from "@/components/ui/button"
 import Image from "next/image"
 

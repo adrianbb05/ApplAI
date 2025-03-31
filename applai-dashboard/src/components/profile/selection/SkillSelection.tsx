@@ -4,8 +4,8 @@ import DefaultItemSelection from "@components/profile/selection/DefaultItemSelec
 export default function SkillSelection() {
   return (
     <DefaultItemSelection
-      inputPlaceholder={"custom skills"}
-      userItemsKey={"skills"}
+      inputPlaceholder="custom skills"
+      userItemsKey="skills"
       predefinedItems={predefinedSkills}
     />
   )
