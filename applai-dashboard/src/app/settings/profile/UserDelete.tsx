@@ -7,7 +7,12 @@ import { Button } from "@components/ui/button"
 export default function UserDelete() {
   const handleDelete = async () => {
     try {
-      await deleteUserService()
+      await deleteUserService().then(() => {
+        toast.success("User was successfully deleted.")
+        setTimeout(() => {
+          window.location.reload()
+        }, 3000) // 3000 milliseconds = 3 seconds delay
+      })
     } catch (error) {
       toast.error("User could not be deleted.")
     }
