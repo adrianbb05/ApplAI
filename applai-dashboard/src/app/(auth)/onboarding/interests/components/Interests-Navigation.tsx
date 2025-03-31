@@ -8,7 +8,7 @@ import { useState, useEffect } from "react"
 import { toast } from "sonner"
 
 export default function InterestsNavigation() {
-  const { user } = useUserStore()
+  const { user, clearUser } = useUserStore()
   const router = useRouter()
   const [isDisabled, setIsDisabled] = useState(true)
   const interestCount = user?.interests?.length || 0
@@ -21,9 +21,11 @@ export default function InterestsNavigation() {
     if (interestCount >= 5) {
       try {
         if (user) {
-          await finishUserOnboarding(user)
-          toast.success("Profile setup completed.")
-          router.push("/private")
+          await finishUserOnboarding(user).then(() => {
+            clearUser()
+            toast.success("Profile setup completed.")
+            router.push("/private")
+          })
         }
       } catch (error) {
         toast.error("Information could not be saved.")
