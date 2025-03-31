@@ -1,5 +1,6 @@
 "use client"
 
+import { Button } from "@/components/ui/button"
 import {
   Form,
   FormControl,
@@ -10,14 +11,11 @@ import {
 } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
 import { useUserStore } from "@/lib/store"
-import { createClient } from "@/lib/supabase/client"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useRouter } from "next/navigation"
-import { useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
 import { CountryCombobox } from "./CountryCombobox"
-import { Button } from "@/components/ui/button"
 
 const FormSchema = z.object({
   firstName: z.string().min(1, {

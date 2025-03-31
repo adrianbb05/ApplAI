@@ -2,7 +2,6 @@
 
 import { useUserStore } from "@/lib/store"
 import { predefinedSkills } from "@/lib/constants/skills"
-import { useState } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
@@ -12,7 +11,6 @@ import {
   FormField,
   FormItem,
   FormLabel,
-  FormMessage,
 } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
@@ -54,6 +52,7 @@ export default function CustomSkillInput() {
         addSkill(normalizedSkill)
       }
     }
+    form.reset()
   }
 
   return (
