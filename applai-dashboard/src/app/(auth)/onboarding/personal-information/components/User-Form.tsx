@@ -13,7 +13,6 @@ export default function UserForm() {
   const router = useRouter()
 
   function onSubmit(formData: z.infer<typeof DefaultUserFormSchema>) {
-    console.log("started submit")
     setUser({
       information: formData,
       skills: user?.skills || [],
