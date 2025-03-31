@@ -3,7 +3,11 @@
 import { useUserStore } from "@/lib/store"
 import { useRouter } from "next/navigation"
 import { z } from "zod"
-import { DefaultUserForm, DefaultUserFormSchema } from "@components/ui/userForm"
+import {
+  DefaultUserForm,
+  DefaultUserFormSchema,
+} from "@components/user-data/DefaultUserForm"
+import { Button } from "@components/ui/button"
 
 export default function UserForm() {
   const { user, setUser } = useUserStore()
@@ -20,7 +24,10 @@ export default function UserForm() {
 
   return (
     <>
-      <DefaultUserForm onSubmit={onSubmit} user={user} buttonText={"Next"} />
+      <DefaultUserForm onSubmit={onSubmit} user={user} />
+      <Button type="submit" variant="primary">
+        {"Next"}
+      </Button>
     </>
   )
 }

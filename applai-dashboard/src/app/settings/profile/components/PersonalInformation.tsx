@@ -1,24 +1,23 @@
 "use client"
 
 import Header from "@/app/(auth)/onboarding/components/Header"
-import { DefaultUserForm, DefaultUserFormSchema } from "@components/ui/userForm"
+import {
+  DefaultUserForm,
+  DefaultUserFormSchema,
+} from "@components/user-data/DefaultUserForm"
 import { z } from "zod"
-import { useUserStore } from "@lib/store"
-import { updatePersonalInformation } from "@services/profileSettingsService"
+import { ProfileSettingsProps } from "@/app/settings/profile/components/ProfileSettings"
 
-export default function PersonalInformation() {
-  const { user, setUser } = useUserStore()
-
-  // FIXME: store is not updated properly after submitting the form
+export default function PersonalInformation({
+  user,
+  setUser,
+}: ProfileSettingsProps) {
   const onSubmit = async (formData: z.infer<typeof DefaultUserFormSchema>) => {
     setUser({
       information: formData,
       interests: user?.interests || [],
       skills: user?.skills || [],
     })
-    if (user) {
-      await updatePersonalInformation(user)
-    }
   }
 
   return (
@@ -26,7 +25,7 @@ export default function PersonalInformation() {
       <Header title={"Update Personal Information"}>
         Update the User Information
       </Header>
-      <DefaultUserForm onSubmit={onSubmit} user={user} buttonText={"Submit"} />
+      <DefaultUserForm user={user} onChange={onSubmit} />
     </div>
   )
 }

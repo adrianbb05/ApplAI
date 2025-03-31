@@ -9,12 +9,11 @@ import {
   FormMessage,
 } from "@components/ui/form"
 import { Input } from "@components/ui/input"
-import { CountryCombobox } from "@components/ui/countryCombobox"
+import { CountryCombobox } from "@components/user-data/CountryCombobox"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { UserProfile } from "@lib/store"
-import { Button } from "@components/ui/button"
 
 export const DefaultUserFormSchema = z.object({
   firstName: z.string().min(1, {
@@ -44,12 +43,12 @@ export const DefaultUserFormSchema = z.object({
 })
 
 interface Props {
-  onSubmit: (formData: z.infer<typeof DefaultUserFormSchema>) => void
+  onChange?: (formData: z.infer<typeof DefaultUserFormSchema>) => void
+  onSubmit?: (formData: z.infer<typeof DefaultUserFormSchema>) => void
   user: UserProfile | null
-  buttonText: string
 }
 
-function DefaultUserForm({ onSubmit, user, buttonText }: Props) {
+function DefaultUserForm({ onSubmit, user, onChange }: Props) {
   const form = useForm<z.infer<typeof DefaultUserFormSchema>>({
     resolver: zodResolver(DefaultUserFormSchema),
     defaultValues: {
@@ -64,10 +63,17 @@ function DefaultUserForm({ onSubmit, user, buttonText }: Props) {
     },
   })
 
+  const handleChange = (formData: z.infer<typeof DefaultUserFormSchema>) => {
+    if (onChange) {
+      onChange(formData)
+    }
+  }
+
   return (
     <Form {...form}>
       <form
-        onSubmit={form.handleSubmit(onSubmit)}
+        onChange={() => handleChange(form.getValues())}
+        onSubmit={onSubmit ? form.handleSubmit(onSubmit) : undefined}
         className="flex h-full w-full flex-col items-end justify-between"
       >
         <div className="flex w-full flex-col gap-4">
@@ -188,9 +194,6 @@ function DefaultUserForm({ onSubmit, user, buttonText }: Props) {
             />
           </div>
         </div>
-        <Button type="submit" variant="primary">
-          {buttonText}
-        </Button>
       </form>
     </Form>
   )
