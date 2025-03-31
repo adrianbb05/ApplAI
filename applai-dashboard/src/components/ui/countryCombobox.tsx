@@ -36,7 +36,7 @@ export function CountryCombobox({ field, form }: CountryComboboxProps) {
             role="combobox"
             className={cn(
               " h-fit w-full justify-between active:border-white/10",
-              !field.value && "text-monochrome-200"
+              !field.value && "text-placeholder"
             )}
           >
             {field.value

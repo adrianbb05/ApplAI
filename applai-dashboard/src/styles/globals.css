@@ -6,6 +6,7 @@
 @theme {
   --color-white: oklch(0.97 0.0013 286.38);
   --color-subtitle: #c6c6c8;
+  --color-placeholder: #8d8d93;
 
   --color-monochrome-50: #f7f7f8;
   --color-monochrome-100: #e0e0e5;
