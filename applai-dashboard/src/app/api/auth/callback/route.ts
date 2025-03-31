@@ -1,16 +1,15 @@
 "use server"
 
-import { NextResponse } from "next/server"
-import { createClient } from "@/lib/supabase/server"
 import { env } from "@/config/env"
 import { db } from "@/lib/drizzle/client"
 import { profile } from "@/lib/drizzle/schema"
-import { eq, lt, gte, ne } from "drizzle-orm"
+import { createClient } from "@/lib/supabase/server"
+import { eq } from "drizzle-orm"
+import { NextResponse } from "next/server"
 
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url)
   const code = searchParams.get("code")
-  const next = searchParams.get("next") ?? "/onboarding/personal-information"
 
   if (code) {
     const supabase = await createClient()
