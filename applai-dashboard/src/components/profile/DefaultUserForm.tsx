@@ -14,6 +14,7 @@ import { useForm } from "react-hook-form"
 import { z } from "zod"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { UserProfile } from "@lib/store"
+import { Button } from "@components/ui/button"
 
 export const DefaultUserFormSchema = z.object({
   firstName: z.string().min(1, {
@@ -194,6 +195,11 @@ function DefaultUserForm({ onSubmit, user, onChange }: Props) {
             />
           </div>
         </div>
+        {onSubmit ? (
+          <Button type="submit" variant="primary">
+            {"Next"}
+          </Button>
+        ) : null}
       </form>
     </Form>
   )
