@@ -1,5 +1,5 @@
-import Badge from "@/components/Badge"
-import Divider from "@/components/Divider"
+import Badge from "@components/profile/selection/badge/Badge"
+import Divider from "@components/Divider"
 import { Minus, Plus } from "lucide-react"
 import React from "react"
 
@@ -8,7 +8,7 @@ export interface SelectionBadgeProps {
   children: React.ReactNode
 }
 
-export default function SelectionBadge({
+export default function DefaultSelectionBadge({
   isSelected,
   children,
 }: SelectionBadgeProps) {

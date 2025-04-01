@@ -2,7 +2,7 @@
 
 import { Check, ChevronsUpDown } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { Button } from "@components/ui/button"
 import {
   Command,
   CommandEmpty,
@@ -10,17 +10,13 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from "@/components/ui/command"
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover"
-import { cn } from "@/lib/utils"
+} from "@components/ui/command"
+import { Popover, PopoverContent, PopoverTrigger } from "@components/ui/popover"
+import { cn } from "@lib/utils"
 
 import { ControllerRenderProps, UseFormReturn } from "react-hook-form"
 import countries from "world-countries"
-import { FormControl } from "@/components/ui/form"
+import { FormControl } from "@components/ui/form"
 
 const countryList = countries.map((country) => ({
   label: country.name.common,
@@ -40,7 +36,7 @@ export function CountryCombobox({ field, form }: CountryComboboxProps) {
             role="combobox"
             className={cn(
               " h-fit w-full justify-between active:border-white/10",
-              !field.value && "text-monochrome-200"
+              !field.value && "text-placeholder"
             )}
           >
             {field.value
