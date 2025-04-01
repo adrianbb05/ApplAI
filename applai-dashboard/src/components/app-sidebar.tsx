@@ -14,11 +14,13 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
+import { useUserStore } from "@/lib/store"
+import { toast } from "sonner"
 
 const data = {
   user: {
-    name: "shadcn",
-    email: "m@example.com",
+    name: "ApplAI",
+    email: "gmail.com",
   },
   projects: [
     {
@@ -35,6 +37,15 @@ const data = {
 }
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const { user } = useUserStore()
+
+  if (!user) {
+    toast.error("Error loading user!")
+  } else {
+    data.user.email = user.information!.email
+    data.user.name = `${user.information!.firstName} ${user.information!.lastName}`
+  }
+
   return (
     <Sidebar variant="inset" {...props}>
       <SidebarHeader>
@@ -42,9 +53,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
               <a href="#">
-                <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
-                  <Command className="size-4" />
-                </div>
+                <img width={20} src="/logo.svg" />
                 <div className="grid flex-1 text-left text-sm leading-tight">
                   <span className="truncate font-medium">ApplAI</span>
                   <span className="truncate text-xs">SZUT II</span>
