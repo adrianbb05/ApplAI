@@ -23,12 +23,12 @@ const data = {
   projects: [
     {
       name: "New Cover Letter",
-      url: "generate",
+      url: "/dashboard/generate",
       icon: Frame,
     },
     {
       name: "Overview",
-      url: "overview",
+      url: "/dashboard/overview",
       icon: Map,
     },
   ],

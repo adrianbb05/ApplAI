@@ -30,7 +30,7 @@ export function NavGeneration({
         {tabs.map((item) => (
           <SidebarMenuItem key={item.name}>
             <SidebarMenuButton asChild>
-              <Link href={item.url}>
+              <Link href={item.url} prefetch>
                 <item.icon />
                 <span>{item.name}</span>
               </Link>

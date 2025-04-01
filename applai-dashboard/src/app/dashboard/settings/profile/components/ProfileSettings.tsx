@@ -1,8 +1,6 @@
 "use client"
 
-import PersonalInformation from "@/app/settings/profile/components/PersonalInformation"
-import Skills from "@/app/settings/profile/components/Skills"
-import Interests from "@/app/settings/profile/components/Interests"
+import { Button } from "@components/ui/button"
 import { useUserStore } from "@lib/store"
 import {
   getUserDataFromDB,
@@ -11,8 +9,9 @@ import {
   updateSkills,
 } from "@services/profileSettingsService"
 import { useEffect, useState } from "react"
-import { Button } from "@components/ui/button"
 import { toast } from "sonner"
+import PersonalInformation from "./PersonalInformation"
+import Skills from "../../skills/components/Skills"
 
 export interface ProfileSettingsProps {
   user: any
@@ -58,8 +57,6 @@ export default function ProfileSettings() {
   return (
     <>
       <PersonalInformation user={user} setUser={setUser} />
-      <Skills />
-      <Interests />
       <Button variant="primary" onClick={onClick}>
         Submit
       </Button>

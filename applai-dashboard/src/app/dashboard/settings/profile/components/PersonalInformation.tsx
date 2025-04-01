@@ -6,7 +6,7 @@ import {
   DefaultUserFormSchema,
 } from "@components/profile/DefaultUserForm"
 import { z } from "zod"
-import { ProfileSettingsProps } from "@/app/settings/profile/components/ProfileSettings"
+import { ProfileSettingsProps } from "./ProfileSettings"
 
 export default function PersonalInformation({
   user,
