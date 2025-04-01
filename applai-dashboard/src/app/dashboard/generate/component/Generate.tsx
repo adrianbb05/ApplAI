@@ -1,6 +1,6 @@
 "use client"
 
-import { ollamaBaseCall } from "@/services/llmInteraction"
+import { generateCoverLetter } from "@services/llmService"
 import { useState } from "react"
 import { Button } from "@components/ui/button"
 
@@ -10,7 +10,7 @@ export default function Generate() {
 
   async function handleClick() {
     setLoading(true)
-    const text = await ollamaBaseCall()
+    const text = await generateCoverLetter()
     setResult(text)
     setLoading(false)
   }
