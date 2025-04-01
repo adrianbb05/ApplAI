@@ -39,7 +39,7 @@ export default function Navigation() {
   return (
     <div
       className={cn(
-        "bg-linear-to-t border-b-subtitle/20 shadow-2xs sticky top-0 box-border flex h-auto w-full flex-col justify-start gap-2 border-b from-black/50 to-black/10 px-20 pt-2  backdrop-blur-xl",
+        "bg-linear-to-t border-b-subtitle/20 shadow-2xs sticky top-0 mb-4 box-border flex h-auto w-full flex-col justify-start gap-2 border-b from-black/50 to-black/10 px-20 pt-2  backdrop-blur-xl",
         isScrolled && "top-0"
       )}
     >
