@@ -24,7 +24,7 @@ export default function DeleteUserSection() {
     try {
       await deleteUserService().then(() => {
         toast.success("User was successfully deleted.")
-        router.push("/login")
+        router.push("/deleted")
       })
     } catch (error) {
       toast.error("User could not be deleted.")
