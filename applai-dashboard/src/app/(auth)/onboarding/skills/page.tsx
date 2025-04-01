@@ -1,9 +1,6 @@
-import { predefinedSkills } from "@/lib/constants/skills"
 import Header from "../components/Header"
-import AllCustomSkills from "./components/All-Custom-Skills"
-import CustomSkillInput from "./components/Custom-Skill-Input"
-import SkillSelectionBadge from "./components/Skill-Selection-Badge"
 import SkillsNavigation from "./components/Skills-Navigation"
+import SkillSelection from "@components/profile/selection/SkillSelection"
 
 export default function Page() {
   return (
@@ -15,16 +12,7 @@ export default function Page() {
           understand your strengths.
         </Header>
 
-        <CustomSkillInput />
-
-        <div className="mt-4 flex h-fit w-full flex-row flex-wrap gap-2">
-          {predefinedSkills.map((skillTitle) => (
-            <SkillSelectionBadge key={`${skillTitle}_predefined_skill`}>
-              {skillTitle}
-            </SkillSelectionBadge>
-          ))}
-          <AllCustomSkills />
-        </div>
+        <SkillSelection />
       </div>
 
       <SkillsNavigation />
