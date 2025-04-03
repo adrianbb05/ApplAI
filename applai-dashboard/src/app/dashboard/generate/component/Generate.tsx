@@ -33,7 +33,7 @@ export default function Generate() {
           variant={"primary"}
           disabled={!inputValue}
         >
-          Generate Cover Letter
+          {!inputValue ? "Enter job description" : "Generate Cover Letter"}
         </Button>
       </>
     )
