@@ -22,20 +22,16 @@ export default function Generate() {
     setLoading(true)
     const generatedCoverLetter = await generateCoverLetter(inputValue)
     setLoading(false)
-    await saveGeneratedDocument(generatedCoverLetter).then(() =>
-      toast.success("Cover letter was saved on the Database")
+    const generatedDocumentId = await saveGeneratedDocument(
+      generatedCoverLetter
     )
-    redirect("/dashboard/generate/overview")
+    toast.success("Cover letter was saved on the Database")
+    redirect(`/dashboard/generate/overview?coverLetterId=${generatedDocumentId}`)
   }
 
   return (
     <>
-      {loading && (
-        <LoadingScreen
-          textToDisplay="Generating cover letter"
-          loading={loading}
-        />
-      )}
+      {loading && <LoadingScreen textToDisplay="Generating cover letter" />}
       <div className="m-20 flex flex-col gap-4 ">
         <div>
           <h1 className={`text-3xl font-bold ${geistMono.className}`}>

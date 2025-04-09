@@ -3,9 +3,8 @@
 import { db } from "@lib/drizzle/client"
 import { generatedDocuments } from "@lib/drizzle/schema"
 import { createClient } from "@lib/supabase/server"
-import { desc, eq } from "drizzle-orm"
+import { and, eq } from "drizzle-orm"
 
-export type GeneratedDocument = typeof generatedDocuments.$inferSelect
 
 export async function saveGeneratedDocument(text: string) {
   const supabase = await createClient()
@@ -18,13 +17,17 @@ export async function saveGeneratedDocument(text: string) {
     throw new Error("Unauthorized")
   }
 
-  await db.insert(generatedDocuments).values({
-    userId: userData.id,
-    generatedDocument: JSON.stringify({ content: text }),
-  })
+  const createdDocument = await db
+    .insert(generatedDocuments)
+    .values({
+      userId: userData.id,
+      generatedDocument: JSON.stringify({ content: text }),
+    })
+    .returning({ id: generatedDocuments.id })
+  return createdDocument[0].id
 }
 
-export async function getLastUserGeneratedDocument() {
+export async function getCoverLetterById(id: string) {
   const supabase = await createClient()
   const {
     data: { user: userData },
@@ -35,10 +38,14 @@ export async function getLastUserGeneratedDocument() {
     throw new Error("Unauthorized")
   }
 
-  return db
-    .select()
-    .from(generatedDocuments)
-    .where(eq(generatedDocuments.userId, userData.id))
-    .orderBy(desc(generatedDocuments.creationDate))
-    .limit(1)
+   return db
+       .select()
+       .from(generatedDocuments)
+       .where(
+           and(
+               eq(generatedDocuments.userId, userData.id),
+               eq(generatedDocuments.id, id)
+           )
+       )
+       .limit(1);
 }
