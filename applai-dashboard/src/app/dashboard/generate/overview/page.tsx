@@ -1,7 +1,11 @@
 import { geistMono } from "@styles/fonts"
 import { GeneratedCoverLetter } from "@/app/dashboard/generate/overview/component/GeneratedCoverLetter"
 
-export default function Page({ searchParams }: { searchParams: { coverLetterId?: string } }) {
+export default function Page({
+  searchParams,
+}: {
+  searchParams: { coverLetterId?: string }
+}) {
   const coverLetterId = searchParams.coverLetterId
 
   return (

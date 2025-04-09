@@ -22,11 +22,12 @@ export default function Generate() {
     setLoading(true)
     const generatedCoverLetter = await generateCoverLetter(inputValue)
     setLoading(false)
-    const generatedDocumentId = await saveGeneratedDocument(
-      generatedCoverLetter
-    )
+    const generatedDocumentId =
+      await saveGeneratedDocument(generatedCoverLetter)
     toast.success("Cover letter was saved on the Database")
-    redirect(`/dashboard/generate/overview?coverLetterId=${generatedDocumentId}`)
+    redirect(
+      `/dashboard/generate/overview?coverLetterId=${generatedDocumentId}`
+    )
   }
 
   return (

@@ -5,7 +5,6 @@ import { generatedDocuments } from "@lib/drizzle/schema"
 import { createClient } from "@lib/supabase/server"
 import { and, eq } from "drizzle-orm"
 
-
 export async function saveGeneratedDocument(text: string) {
   const supabase = await createClient()
   const {
@@ -38,14 +37,14 @@ export async function getCoverLetterById(id: string) {
     throw new Error("Unauthorized")
   }
 
-   return db
-       .select()
-       .from(generatedDocuments)
-       .where(
-           and(
-               eq(generatedDocuments.userId, userData.id),
-               eq(generatedDocuments.id, id)
-           )
-       )
-       .limit(1);
+  return db
+    .select()
+    .from(generatedDocuments)
+    .where(
+      and(
+        eq(generatedDocuments.userId, userData.id),
+        eq(generatedDocuments.id, id)
+      )
+    )
+    .limit(1)
 }
