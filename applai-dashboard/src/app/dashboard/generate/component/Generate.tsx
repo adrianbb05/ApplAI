@@ -7,7 +7,8 @@ import { Textarea } from "@components/ui/textarea"
 import { geistMono } from "@styles/fonts"
 import { redirect } from "next/navigation"
 import { saveGeneratedDocument } from "@services/documentGenerationService"
-import {toast} from "sonner";
+import { toast } from "sonner"
+import { LoadingScreen } from "@components/LoadingScreen"
 
 export default function Generate() {
   const [loading, setLoading] = useState(false)
@@ -21,14 +22,19 @@ export default function Generate() {
     setLoading(true)
     const generatedCoverLetter = await generateCoverLetter(inputValue)
     setLoading(false)
-    await saveGeneratedDocument(generatedCoverLetter).then(() => toast.success("Cover letter was saved on the Database"))
+    await saveGeneratedDocument(generatedCoverLetter).then(() =>
+      toast.success("Cover letter was saved on the Database")
+    )
     redirect("/dashboard/generate/overview")
   }
 
   return (
     <>
       {loading && (
-        <div className="absolute bottom-20 h-full w-full bg-black/40"></div>
+        <LoadingScreen
+          textToDisplay="Generating cover letter"
+          loading={loading}
+        />
       )}
       <div className="m-20 flex flex-col gap-4 ">
         <div>

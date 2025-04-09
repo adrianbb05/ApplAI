@@ -1,5 +1,5 @@
 import { geistMono } from "@styles/fonts"
-import {GeneratedCoverLetter} from "@/app/dashboard/generate/overview/component/GeneratedCoverLetter";
+import { GeneratedCoverLetter } from "@/app/dashboard/generate/overview/component/GeneratedCoverLetter"
 
 export default function Page() {
   return (

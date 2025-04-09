@@ -3,11 +3,10 @@
 import { geistMono } from "@styles/fonts"
 
 type Props = {
-  loading: boolean
   textToDisplay: string
 }
 
-export function LoadingScreen({ loading, textToDisplay }: Props) {
+export function LoadingScreen({ textToDisplay }: Props) {
   return (
     <div className="absolute bottom-20 flex h-full w-full  flex-col items-center justify-center gap-4 bg-black/40">
       <svg
