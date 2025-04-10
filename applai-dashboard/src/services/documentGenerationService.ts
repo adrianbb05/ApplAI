@@ -26,7 +26,16 @@ export async function saveGeneratedDocument(text: string) {
   return createdDocument[0].id
 }
 
-export async function getCoverLetterById(id: string) {
+export type CoverLetterResponse = {
+  creationDate: Date | null
+  generatedDocument: unknown
+  id: string
+  userId: string | null
+}
+
+export async function getCoverLetterById(
+  id: string
+): Promise<CoverLetterResponse[]> {
   const supabase = await createClient()
   const {
     data: { user: userData },

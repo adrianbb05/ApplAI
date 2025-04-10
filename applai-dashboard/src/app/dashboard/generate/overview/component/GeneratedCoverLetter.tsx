@@ -1,12 +1,13 @@
-import { getCoverLetterById } from "@services/documentGenerationService"
+"use client"
+
 import { geistMono } from "@styles/fonts"
 
 type Props = {
-  coverLetterId: string
+  content: string
 }
 
-export async function GeneratedCoverLetter({ coverLetterId }: Props) {
-  if (!coverLetterId) {
+export function GeneratedCoverLetter({ content }: Props) {
+  if (!content) {
     return (
       <>
         <p>No Cover Letter Found</p>
@@ -14,10 +15,5 @@ export async function GeneratedCoverLetter({ coverLetterId }: Props) {
     )
   }
 
-  const generatedDocumentResponse: any = await getCoverLetterById(coverLetterId)
-  return (
-    <div className={`${geistMono.className}`}>
-      {generatedDocumentResponse[0].generatedDocument.content}
-    </div>
-  )
+  return <div className={`${geistMono.className}`}>{content}</div>
 }
