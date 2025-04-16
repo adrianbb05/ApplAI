@@ -1,33 +1,61 @@
 "use client"
 
-import { generateCoverLetter } from "@services/llmService"
 import { useState } from "react"
 import { Button } from "@components/ui/button"
+import { generateCoverLetter } from "@services/llmService"
+import { Textarea } from "@components/ui/textarea"
+import { geistMono } from "@styles/fonts"
+import { redirect } from "next/navigation"
+import { saveGeneratedDocument } from "@services/documentGenerationService"
+import { toast } from "sonner"
+import { LoadingScreen } from "@components/LoadingScreen"
 
 export default function Generate() {
-  const [loading, setLoading] = useState<boolean | undefined>(undefined)
-  const [result, setResult] = useState("")
+  const [loading, setLoading] = useState(false)
+  const [inputValue, setInputValue] = useState("")
+
+  const handleInputChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
+    setInputValue(event.target.value)
+  }
 
   async function handleClick() {
     setLoading(true)
-    const text = await generateCoverLetter()
-    setResult(text)
+    const generatedCoverLetter = await generateCoverLetter(inputValue)
     setLoading(false)
-  }
-
-  if (loading === undefined) {
-    return (
-      <>
-        <Button onClick={handleClick} disabled={loading} variant={"primary"}>
-          Generate Cover Letter
-        </Button>
-      </>
+    const generatedDocumentId =
+      await saveGeneratedDocument(generatedCoverLetter)
+    toast.success("Cover letter was saved on the Database")
+    redirect(
+      `/dashboard/generate/overview?coverLetterId=${generatedDocumentId}`
     )
   }
 
-  if (loading) {
-    return <>Loading...</>
-  }
-
-  return <>{result}</>
+  return (
+    <>
+      {loading && <LoadingScreen textToDisplay="Generating cover letter" />}
+      <div className="m-20 flex flex-col gap-4 ">
+        <div>
+          <h1 className={`text-3xl font-bold ${geistMono.className}`}>
+            Generate your Cover Letter
+          </h1>
+          <p>Enter Job description</p>
+        </div>
+        <div className="flex flex-col gap-40">
+          <Textarea onChange={handleInputChange} />
+          <div className="flex justify-end">
+            <Button
+              onClick={handleClick}
+              variant="primary"
+              disabled={!inputValue}
+              className="w-fit"
+            >
+              {!inputValue
+                ? "Job description missing"
+                : "Generate Cover Letter"}
+            </Button>
+          </div>
+        </div>
+      </div>
+    </>
+  )
 }
