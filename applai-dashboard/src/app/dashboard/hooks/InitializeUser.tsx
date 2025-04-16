@@ -2,19 +2,12 @@
 
 import { useEffect } from "react"
 import { useUserStore } from "@/lib/store"
-import { getUserDataFromDB } from "@/services/profileSettingsService"
+import { getUserDataFromDB } from "@/services/personalInformationService"
 
 export function InitializeUser() {
   const { setUser } = useUserStore()
 
   useEffect(() => {
-    async function fetchUserData() {
-      const userData = await getUserDataFromDB()
-      setUser(userData)
-    }
-
-    fetchUserData()
+    getUserDataFromDB().then((user) => setUser(user))
   }, [setUser])
-
-  return null
 }

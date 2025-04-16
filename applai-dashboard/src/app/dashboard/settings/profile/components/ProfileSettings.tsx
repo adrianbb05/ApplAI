@@ -7,7 +7,7 @@ import {
   updateInterests,
   updatePersonalInformation,
   updateSkills,
-} from "@services/profileSettingsService"
+} from "@services/personalInformationService"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
 import PersonalInformation from "./PersonalInformation"

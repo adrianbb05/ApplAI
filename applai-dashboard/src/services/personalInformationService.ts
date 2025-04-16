@@ -1,6 +1,6 @@
 "use server"
 
-import { PersonalInfo } from "@lib/store"
+import { PersonalInfo, UserProfile } from "@lib/store"
 import { createClient } from "@lib/supabase/server"
 import { db } from "@lib/drizzle/client"
 import {
@@ -36,6 +36,62 @@ export async function updatePersonalInformationField(
     return true
   } catch (error) {
     console.error("Error updating personal information field:", error)
+    return false
+  }
+}
+
+export async function updatePersonalInformation(user: PersonalInfo) {
+  try {
+    const supabase = await createClient()
+    const {
+      data: { user: currentUser },
+      error: authError,
+    } = await supabase.auth.getUser()
+
+    if (authError || !currentUser) {
+      throw new Error("Unauthorized")
+    }
+
+    await db.transaction(async (tx) => {
+      // Get current profile with address ID
+      const currentProfile = await tx
+        .select()
+        .from(profile)
+        .where(eq(profile.id, currentUser.id))
+        .limit(1)
+
+      if (!currentProfile[0]?.addressId) {
+        throw new Error("Profile address not found")
+      }
+
+      if (user) {
+        // Update existing address
+        await tx
+          .update(address)
+          .set({
+            street: user.street,
+            postalCode: user.zipCode,
+            city: user.city,
+            country: user.country,
+          })
+          .where(eq(address.id, currentProfile[0].addressId))
+
+        // Update profile
+        await tx
+          .update(profile)
+          .set({
+            firstName: user.firstName,
+            lastName: user.lastName,
+            email: user.email,
+            phoneNumber: user.phone,
+          })
+          .where(eq(profile.id, currentUser.id))
+      } else {
+        throw new Error("User Information not found")
+      }
+    })
+    return true
+  } catch (error) {
     return false
   }
 }
