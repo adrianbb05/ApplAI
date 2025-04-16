@@ -1,5 +1,3 @@
-"use client"
-
 import { geistMono } from "@styles/fonts"
 
 type Props = {
