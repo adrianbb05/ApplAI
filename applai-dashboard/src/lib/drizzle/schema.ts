@@ -1,10 +1,11 @@
 import {
+  integer,
+  json,
   pgTable,
   serial,
   timestamp,
-  varchar,
-  integer,
   uuid,
+  varchar,
 } from "drizzle-orm/pg-core"
 
 export const testData = pgTable("test_database", {
@@ -51,4 +52,11 @@ export const userInterestIdRelations = pgTable("user_interest_id_relation", {
   id: integer("id").primaryKey().unique().generatedAlwaysAsIdentity(),
   userId: uuid("user_id").references(() => profile.id),
   interestId: integer("interest_id").references(() => interests.id),
+})
+
+export const generatedDocuments = pgTable("generated_documents", {
+  id: uuid("id").primaryKey().unique().defaultRandom(),
+  userId: uuid("user_id").references(() => profile.id),
+  generatedDocument: json("generated_document"),
+  creationDate: timestamp("creation_date").defaultNow(),
 })

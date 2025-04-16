@@ -2,12 +2,22 @@
 
 import { ollama } from "ollama-ai-provider"
 import { generateText } from "ai"
-import { CoverLetterPrompt } from "@lib/prompt/prompt"
+import { getCoverLetterPrompt } from "@lib/prompt/prompt"
+import { getUserDataFromDB } from "@services/profileSettingsService"
 
-export async function generateCoverLetter() {
+export async function generateCoverLetter(jobDescription: string) {
+  const userData = await getUserDataFromDB()
+
+  const { information, skills, interests } = userData
+
   const { text } = await generateText({
     model: ollama("llama3.2:1b"),
-    prompt: CoverLetterPrompt,
+    prompt: getCoverLetterPrompt(
+      interests,
+      skills,
+      information,
+      jobDescription
+    ),
   })
 
   return text
