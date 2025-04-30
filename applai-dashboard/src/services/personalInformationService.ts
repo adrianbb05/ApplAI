@@ -1,6 +1,6 @@
 "use server"
 
-import { PersonalInfo, UserProfile } from "@lib/store"
+import { PersonalInfo } from "@lib/store"
 import { createClient } from "@lib/supabase/server"
 import { db } from "@lib/drizzle/client"
 import {

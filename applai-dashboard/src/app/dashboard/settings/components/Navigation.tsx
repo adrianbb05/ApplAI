@@ -3,7 +3,6 @@ import { cn } from "@/lib/utils"
 import { geistMono } from "@/styles/fonts"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import path from "path"
 import { useEffect, useState } from "react"
 
 const links = [

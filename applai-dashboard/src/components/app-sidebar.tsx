@@ -1,6 +1,6 @@
 "use client"
 
-import { Command, Frame, Map } from "lucide-react"
+import { Frame, Map } from "lucide-react"
 import * as React from "react"
 
 import { NavGeneration } from "@/components/nav-projects"
