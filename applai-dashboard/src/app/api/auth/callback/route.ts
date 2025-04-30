@@ -29,7 +29,7 @@ export async function GET(request: Request) {
       if (!userProfile || !userProfile.onboardingCompleted) {
         redirectPath = "/onboarding/personal-information"
       } else {
-        redirectPath = "/private"
+        redirectPath = "/dashboard"
       }
 
       const forwardedHost = request.headers.get("x-forwarded-host")

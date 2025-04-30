@@ -24,7 +24,7 @@ export default function InterestsNavigation() {
           await finishUserOnboarding(user).then(() => {
             clearUser()
             toast.success("Profile setup completed.")
-            router.push("/private")
+            router.push("/dashboard")
           })
         }
       } catch (error) {
