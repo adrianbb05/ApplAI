@@ -26,16 +26,49 @@ export async function saveGeneratedDocument(text: string) {
   return createdDocument[0].id
 }
 
+export async function updateCoverLetterById(
+  id: string | undefined,
+  content: string
+): Promise<CoverLetterResponse[] | null> {
+  if (!id) {
+    return null
+  }
+  const supabase = await createClient()
+  const {
+    data: { user: userData },
+    error,
+  } = await supabase.auth.getUser()
+
+  if (error || !userData) {
+    throw new Error("Unauthorized")
+  }
+
+  return db
+    .update(generatedDocuments)
+    .set({
+      generatedDocument: content,
+    })
+    .where(
+      and(
+        eq(generatedDocuments.userId, userData.id),
+        eq(generatedDocuments.id, id)
+      )
+    )
+}
+
 export type CoverLetterResponse = {
   creationDate: Date | null
-  generatedDocument: unknown
+  generatedDocument: any
   id: string
   userId: string | null
 }
 
 export async function getCoverLetterById(
-  id: string
-): Promise<CoverLetterResponse[]> {
+  id: string | undefined
+): Promise<CoverLetterResponse[] | null> {
+  if (!id) {
+    return null
+  }
   const supabase = await createClient()
   const {
     data: { user: userData },
