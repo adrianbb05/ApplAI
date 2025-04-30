@@ -1,10 +1,10 @@
 "use client"
 
-import {EditorContent, useEditor} from "@tiptap/react"
+import { EditorContent, useEditor } from "@tiptap/react"
 import Document from "@tiptap/extension-document"
 import Paragraph from "@tiptap/extension-paragraph"
 import Text from "@tiptap/extension-text"
-import React, {useEffect} from "react"
+import React from "react"
 
 type Prop = {
   content: string
@@ -16,9 +16,9 @@ export function TextEditor({ content, setContentAction }: Prop) {
     extensions: [Document, Paragraph, Text],
     content: content,
     immediatelyRender: false, // needed to avoid tiptap trying to render the content before it is set
-    onUpdate: ({editor}) => {
+    onUpdate: ({ editor }) => {
       setContentAction(editor.getText())
-    }
+    },
   })
 
   return (

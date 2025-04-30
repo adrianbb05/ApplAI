@@ -1,6 +1,5 @@
 "use client"
 
-import { GeneratedCoverLetter } from "@/app/dashboard/generate/overview/component/GeneratedCoverLetter"
 import { Button } from "@components/ui/button"
 import { useEffect, useState } from "react"
 import { TextEditor } from "@/app/dashboard/generate/overview/component/TextEditor"
@@ -17,40 +16,37 @@ type Prop = {
 }
 
 export function Content({ coverLetterId }: Prop) {
-  const [editCoverLetter, setEditCoverLetter] = useState(false)
   const [content, setContent] = useState("")
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    generatedDocumentResponse()
-    setLoading(false)
-  }, [])
-
-  const generatedDocumentResponse: any = async () => {
-    const generatedCoverLetter: CoverLetterResponse[] | null =
-      await getCoverLetterById(coverLetterId)
-    if (generatedCoverLetter) {
-      setContent(generatedCoverLetter[0].generatedDocument.content)
+    const fetchData = async () => {
+      const generatedCoverLetter: CoverLetterResponse[] | null =
+        await getCoverLetterById(coverLetterId)
+      if (generatedCoverLetter) {
+        setContent(generatedCoverLetter[0].generatedDocument)
+      }
+      setLoading(false) // Set loading to false only after data is fetched
     }
-  }
+
+    fetchData()
+  }, [coverLetterId])
+
   const saveEditedCoverLetter = async () => {
     await updateCoverLetterById(coverLetterId, content)
   }
 
   const onClick = () => {
-    setEditCoverLetter(!editCoverLetter)
-    if (editCoverLetter) {
-      saveEditedCoverLetter().then(() =>
-        toast.success("Cover Letter updated successfully")
-      )
-    }
+    saveEditedCoverLetter()
+      .then(() => toast.success("Cover Letter updated successfully"))
+      .catch(() => toast.error("Cover Letter updated failed"))
   }
 
   if (loading) {
     return <LoadingScreen textToDisplay="Loading Cover Letter" />
   }
 
-  if (editCoverLetter) {
+  if (content) {
     return (
       <>
         <TextEditor content={content} setContentAction={setContent} />
@@ -62,15 +58,4 @@ export function Content({ coverLetterId }: Prop) {
       </>
     )
   }
-
-  return (
-    <>
-      <GeneratedCoverLetter content={content} />
-      <div className="flex justify-end">
-        <Button onClick={onClick} variant={"secondary"}>
-          Edit
-        </Button>
-      </div>
-    </>
-  )
 }
