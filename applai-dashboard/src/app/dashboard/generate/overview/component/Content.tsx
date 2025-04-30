@@ -29,9 +29,8 @@ export function Content({ coverLetterId }: Prop) {
   const generatedDocumentResponse: any = async () => {
     const generatedCoverLetter: CoverLetterResponse[] | null =
       await getCoverLetterById(coverLetterId)
-    console.log(generatedCoverLetter)
     if (generatedCoverLetter) {
-      setContent(generatedCoverLetter[0].generatedDocument)
+      setContent(generatedCoverLetter[0].generatedDocument.content)
     }
   }
   const saveEditedCoverLetter = async () => {
