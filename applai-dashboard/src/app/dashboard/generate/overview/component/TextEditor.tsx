@@ -23,7 +23,10 @@ export function TextEditor({ content, setContentAction }: Prop) {
 
   return (
     <>
-      <EditorContent editor={editor} />
+      <EditorContent
+        editor={editor}
+        className="h-100 overflow-y-scroll rounded border border-gray-300 p-2"
+      />
     </>
   )
 }

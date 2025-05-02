@@ -6,7 +6,7 @@ import { generateCoverLetter } from "@services/llmService"
 import { Textarea } from "@components/ui/textarea"
 import { geistMono } from "@styles/fonts"
 import { redirect } from "next/navigation"
-import { saveGeneratedDocument } from "@services/documentGenerationService"
+import { saveGeneratedDocument } from "@services/coverLetterService"
 import { toast } from "sonner"
 import { LoadingScreen } from "@components/LoadingScreen"
 

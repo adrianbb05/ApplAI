@@ -7,7 +7,7 @@ import {
   CoverLetterResponse,
   getCoverLetterById,
   updateCoverLetterById,
-} from "@services/documentGenerationService"
+} from "@services/coverLetterService"
 import { LoadingScreen } from "@components/LoadingScreen"
 import { toast } from "sonner"
 
@@ -53,7 +53,7 @@ export function Content({ coverLetterId }: Prop) {
         <TextEditor content={content} setContentAction={setContent} />
         <div className="flex justify-end">
           <Button onClick={onClick} variant={"secondary"}>
-            Confirm
+            Save
           </Button>
         </div>
       </>

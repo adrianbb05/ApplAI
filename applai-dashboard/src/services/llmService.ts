@@ -16,13 +16,18 @@ export async function generateCoverLetter(jobDescription: string) {
 
   const { text } = await generateText({
     model: ollama("llama3.2:3b"),
+    system:
+      "You are an AI language model specialized in generating professional cover letters. " +
+      "Your task is to create a personalized cover letter based on the user's provided information. " +
+      "The cover letter should be well-structured, engaging, and tailored to the job description. " +
+      "Make sure the tone is professional yet approachable, and the content is concise and relevant to the job description." +
+      "Output only the cover letter itself, without any introductory text.",
     prompt: getCoverLetterPrompt(
       interests,
       skills,
       information,
       jobDescription
     ),
-    // FIXME: fix output format (try to make the llm always return the same JSON Format)
   })
 
   return text
