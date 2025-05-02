@@ -24,7 +24,8 @@ export function Content({ coverLetterId }: Prop) {
       const generatedCoverLetter: CoverLetterResponse[] | null =
         await getCoverLetterById(coverLetterId)
       if (generatedCoverLetter) {
-        setContent(generatedCoverLetter[0].generatedDocument)
+        const contentJSON = generatedCoverLetter[0].generatedDocument.content
+        setContent(contentJSON)
       }
       setLoading(false) // Set loading to false only after data is fetched
     }

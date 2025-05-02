@@ -14,7 +14,7 @@ Please follow these guidelines while generating the cover letter:
 2. **Body**: Highlight the applicant's relevant skills and experiences, aligning them with the job requirements. Emphasize how their interests and skills make them a suitable candidate for the position.
 3. **Conclusion**: Conclude with a strong closing statement, expressing enthusiasm for the opportunity and a willingness to discuss further in an interview.
 
-Make sure the tone is professional yet approachable, and the content is concise and relevant to the job description. Output only the cover letter itself, without any introductory text
+Make sure the tone is professional yet approachable, and the content is concise and relevant to the job description. Output only the cover letter itself, without any introductory text.
 
 Here is the information provided by the user:
 
