@@ -1,13 +1,5 @@
 import { AppSidebar } from "@/components/app-sidebar"
 import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
-import {
   SidebarInset,
   SidebarProvider,
   SidebarTrigger,
@@ -15,7 +7,6 @@ import {
 import { createClient } from "@/lib/supabase/server"
 import { redirect } from "next/navigation"
 import { InitializeUser } from "./hooks/InitializeUser"
-import Divider from "@/components/Divider"
 
 export default async function Layout({
   children,
