@@ -24,8 +24,8 @@ export function Content({ coverLetterId }: Prop) {
       const generatedCoverLetter: CoverLetterResponse[] | null =
         await getCoverLetterById(coverLetterId)
       if (generatedCoverLetter) {
-        const contentJSON = generatedCoverLetter[0].generatedDocument.content
-        setContent(contentJSON)
+        const coverLetter = generatedCoverLetter[0].generatedDocument.content
+        setContent(coverLetter)
       }
       setLoading(false) // Set loading to false only after data is fetched
     }
@@ -34,13 +34,18 @@ export function Content({ coverLetterId }: Prop) {
   }, [coverLetterId])
 
   const saveEditedCoverLetter = async () => {
-    await updateCoverLetterById(coverLetterId, content)
+    const update = await updateCoverLetterById(coverLetterId, content)
+    if (typeof update === "string") {
+      toast.info(update)
+    } else {
+      toast.success("Cover letter updated successfully")
+    }
   }
-
   const onClick = () => {
-    saveEditedCoverLetter()
-      .then(() => toast.success("Cover Letter updated successfully"))
-      .catch(() => toast.error("Cover Letter updated failed"))
+    saveEditedCoverLetter().catch(() =>
+      toast.error("Error saving the cover letter")
+    )
+
   }
 
   if (loading) {

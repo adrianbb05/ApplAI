@@ -20,7 +20,7 @@ export async function saveGeneratedDocument(text: string) {
     .insert(generatedDocuments)
     .values({
       userId: userData.id,
-      generatedDocument: JSON.stringify({ content: text }),
+      generatedDocument: { content: text },
     })
     .returning({ id: generatedDocuments.id })
   return createdDocument[0].id
@@ -29,10 +29,20 @@ export async function saveGeneratedDocument(text: string) {
 export async function updateCoverLetterById(
   id: string | undefined,
   content: string
-): Promise<CoverLetterResponse[] | null> {
+): Promise<CoverLetterResponse[] | null | string> {
   if (!id) {
     return null
   }
+
+  let dbCoverLetter = await getCoverLetterById(id)
+
+  if (
+    !dbCoverLetter ||
+    dbCoverLetter[0].generatedDocument.content === content
+  ) {
+    return "No changes detected"
+  }
+
   const supabase = await createClient()
   const {
     data: { user: userData },
@@ -40,13 +50,13 @@ export async function updateCoverLetterById(
   } = await supabase.auth.getUser()
 
   if (error || !userData) {
-    throw new Error("Unauthorized")
+    return "Unauthorized"
   }
 
   return db
     .update(generatedDocuments)
     .set({
-      generatedDocument: content,
+      generatedDocument: { content: content },
     })
     .where(
       and(

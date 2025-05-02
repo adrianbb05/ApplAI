@@ -25,9 +25,12 @@ export default function Generate() {
     const generatedDocumentId =
       await saveGeneratedDocument(generatedCoverLetter)
     toast.success("Cover letter was saved on the Database")
-    redirect(
-      `/dashboard/generate/overview?coverLetterId=${generatedDocumentId}`
-    )
+    if (generatedDocumentId) {
+      redirect(
+        `/dashboard/generate/overview?coverLetterId=${generatedDocumentId}`
+      )
+    }
+    toast.error("Error saving the cover letter")
   }
 
   return (
