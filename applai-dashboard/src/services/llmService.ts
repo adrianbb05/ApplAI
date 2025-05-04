@@ -25,7 +25,7 @@ export async function generateCoverLetter(jobDescription: string) {
       "Output only the cover letter itself, without any introductory text." +
       "Output the result in the following strict JSON format only:\n" +
       `{
-      "title": string,
+      "coverLetterTitle": string,
       "coverLetterContent": string
       }`,
     prompt: getCoverLetterPrompt(

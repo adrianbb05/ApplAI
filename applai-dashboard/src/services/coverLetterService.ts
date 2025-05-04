@@ -16,14 +16,23 @@ export async function saveGeneratedDocument(text: string) {
     throw new Error("Unauthorized")
   }
 
-  const createdDocument = await db
-    .insert(generatedDocuments)
-    .values({
-      userId: userData.id,
-      generatedDocument: { content: text },
-    })
-    .returning({ id: generatedDocuments.id })
-  return createdDocument[0].id
+  try {
+    console.log(text);
+    const generatedContentJson = JSON.parse(text)
+    console.log(generatedContentJson);
+    const savedCoverLetter = await db
+      .insert(generatedDocuments)
+      .values({
+        userId: userData.id,
+        coverLetter: generatedContentJson.coverLetterContent,
+        coverLetterTitle: generatedContentJson.coverLetterTitle,
+
+      })
+      .returning({ id: generatedDocuments.id })
+
+  } catch (SyntaxError) {
+    throw new Error("Error parsing generated text")
+  }
 }
 
 export async function updateCoverLetterById(
@@ -38,7 +47,7 @@ export async function updateCoverLetterById(
 
   if (
     !dbCoverLetter ||
-    dbCoverLetter[0].generatedDocument.content === content
+    dbCoverLetter[0].coverLetter.content === content
   ) {
     return "No changes detected"
   }
@@ -56,7 +65,7 @@ export async function updateCoverLetterById(
   return db
     .update(generatedDocuments)
     .set({
-      generatedDocument: { content: content },
+      coverLetter: content,
     })
     .where(
       and(
@@ -67,10 +76,11 @@ export async function updateCoverLetterById(
 }
 
 export type CoverLetterResponse = {
-  creationDate: Date | null
-  generatedDocument: any
   id: string
+  creationDate: Date | null
+  coverLetter: any
   userId: string | null
+  coverLetterTitle: string | null
 }
 
 export async function getCoverLetterById(
