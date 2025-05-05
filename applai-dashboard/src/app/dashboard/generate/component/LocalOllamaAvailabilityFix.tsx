@@ -3,6 +3,7 @@ import { RetryConnectionButton } from "@/app/dashboard/generate/component/RetryC
 import { ExternalLink } from "@components/ExternalLink"
 import { SecondTitle } from "@components/SecondTitle"
 import { StepList } from "@components/StepList"
+import { LLM } from "@lib/ai/model"
 
 export function LocalOllamaAvailabilityFix() {
   return (
@@ -36,10 +37,10 @@ export function LocalOllamaAvailabilityFix() {
           <>
             Use the following command to install the{" "}
             <code>
-              <strong>llama3.2:1b</strong>
+              <strong>{LLM}</strong>
             </code>{" "}
             model:
-            <CopyBlock textToCopy="ollama pull llama3.2:1b" />
+            <CopyBlock textToCopy={`ollama pull ${LLM}`} />
           </>,
         ]}
       />

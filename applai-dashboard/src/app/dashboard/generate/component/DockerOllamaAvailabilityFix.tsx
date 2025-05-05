@@ -3,12 +3,13 @@ import { RetryConnectionButton } from "@/app/dashboard/generate/component/RetryC
 import { ExternalLink } from "@components/ExternalLink"
 import { SecondTitle } from "@components/SecondTitle"
 import { StepList } from "@components/StepList"
+import { LLM } from "@lib/ai/model"
 
 export function DockerLLMAvailabilityFix() {
   return (
     <div className="mx-auto max-w-3xl p-6">
       <h1 className="mb-4 text-2xl font-bold">
-        Fixing LLM Connection Issues (Docker)
+        Fixing LLM Connection Issues in Docker (DEVS)
       </h1>
       <p className="mb-4">
         If you are experiencing issues connecting to the LLM running in Docker,
@@ -21,9 +22,9 @@ export function DockerLLMAvailabilityFix() {
         steps={[
           <>
             Ensure the `.env` file in the `docker` directory is configured
-            correctly. For example:
+            correctly:
             <CopyBlock textToCopy="OLLAMA_PORT=11434" />
-            <CopyBlock textToCopy="OLLAMA_MODEL=llama3.2:1b" />
+            <CopyBlock textToCopy={`OLLAMA_MODEL=${LLM}`} />
           </>,
         ]}
       />
