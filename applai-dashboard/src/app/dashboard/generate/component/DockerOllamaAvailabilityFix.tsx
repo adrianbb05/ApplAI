@@ -48,7 +48,7 @@ export function DockerLLMConnectionGuide() {
       <SecondTitle>Step 3: Verify LLM Availability</SecondTitle>
       <StepList
         steps={[
-          "To verify that the LLM is running, press the \"Retry connection\" button",
+          'To verify that the LLM is running, press the "Retry connection" button',
         ]}
       />
 

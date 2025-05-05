@@ -51,9 +51,7 @@ export async function checkLLMConnection() {
     if (!response.ok) {
       throw new Error("LLM is not running or unavailable")
     }
-
   } catch (error) {
     throw new Error("LLM connection check failed")
   }
 }
-

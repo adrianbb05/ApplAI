@@ -9,7 +9,7 @@ import { DockerLLMConnectionGuide } from "@/app/dashboard/generate/component/Doc
 
 export function OllamaAvailabilityHelper() {
   return (
-   <div className="flex justify-center items-center">
+    <div className="flex items-center justify-center">
       <div className="w-full max-w-3xl p-4">
         <Accordion type="single" collapsible>
           <AccordionItem value="local-fix">
