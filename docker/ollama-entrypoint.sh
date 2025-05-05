@@ -12,7 +12,7 @@ until curl -s -f http://localhost:11434/api/tags > /dev/null 2>&1; do
 done
 
 # Use environment variable with default fallback if not set
-MODEL=${OLLAMA_MODEL:-gemma3:1b}
+MODEL=${OLLAMA_MODEL:-llama3.2:1b}
 echo "Pulling model: $MODEL..."
 curl -X POST http://localhost:11434/api/pull -d "{\"model\": \"$MODEL\"}"
 echo "Model $MODEL pulled successfully!"
