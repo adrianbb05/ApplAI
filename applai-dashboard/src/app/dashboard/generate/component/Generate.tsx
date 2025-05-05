@@ -9,7 +9,6 @@ import { redirect } from "next/navigation"
 import { saveGeneratedDocument } from "@services/coverLetterService"
 import { toast } from "sonner"
 import { LoadingScreen } from "@components/LoadingScreen"
-import { OllamaAvailabilityHelper } from "@/app/dashboard/generate/component/OllamaAvailabilityHelper"
 
 export default function Generate() {
   const [isLLMAvailable, setIsLLMAvailable] = useState<boolean | undefined>(
@@ -35,7 +34,7 @@ export default function Generate() {
       <LoadingScreen textToDisplay="Checking LLM Availability"></LoadingScreen>
     )
   } else if (!isLLMAvailable) {
-    return <OllamaAvailabilityHelper />
+    redirect(`/dashboard/generate/connectionFailed`)
   }
 
   const handleInputChange = (event: ChangeEvent<HTMLTextAreaElement>) => {

@@ -3,11 +3,11 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/components/ui/accordion"
-import { LocalLLMConnectionGuide } from "@/app/dashboard/generate/component/LocalLLMConnectionGuide"
-import { DockerLLMConnectionGuide } from "@/app/dashboard/generate/component/DockerOllamaAvailabilityFix"
+} from "@components/ui/accordion"
+import { LocalLLMConnectionGuide } from "@/app/dashboard/generate/connectionFailed/components/LocalLLMConnectionGuide"
+import { DockerLLMConnectionGuide } from "@/app/dashboard/generate/connectionFailed/components/DockerOllamaAvailabilityFix"
 
-export function OllamaAvailabilityHelper() {
+export default function Page() {
   return (
     <div className="flex items-center justify-center">
       <div className="w-full max-w-3xl p-4">
