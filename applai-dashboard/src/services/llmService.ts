@@ -1,9 +1,9 @@
 "use server"
 
-import {ollama} from "ollama-ai-provider"
-import {generateText} from "ai"
-import {getCoverLetterPrompt} from "@lib/prompt/prompt"
-import {getUserDataFromDB} from "@services/personalInformationService"
+import { ollama } from "ollama-ai-provider"
+import { generateText } from "ai"
+import { getCoverLetterPrompt } from "@lib/prompt/prompt"
+import { getUserDataFromDB } from "@services/personalInformationService"
 import { LLM } from "@config/env"
 
 /**
