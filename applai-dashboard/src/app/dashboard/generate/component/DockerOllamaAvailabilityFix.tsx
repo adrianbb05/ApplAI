@@ -1,5 +1,8 @@
 import { CopyBlock } from "@components/CopyBlock"
 import { RetryConnectionButton } from "@/app/dashboard/generate/component/RetryConnectionButton"
+import { ExternalLink } from "@components/ExternalLink"
+import { SecondTitle } from "@components/SecondTitle"
+import { StepList } from "@components/StepList"
 
 export function DockerLLMAvailabilityFix() {
   return (
@@ -13,54 +16,50 @@ export function DockerLLMAvailabilityFix() {
         correctly:
       </p>
 
-      <h2 className="mb-2 mt-6 text-xl font-semibold">
-        Step 1: Set Up the Environment
-      </h2>
-      <ol className="mb-4 list-inside list-decimal">
-        <li>
-          Ensure the `.env` file in the `docker` directory is configured
-          correctly. For example:
-          <CopyBlock textToCopy="OLLAMA_PORT=11434" />
-          <CopyBlock textToCopy="OLLAMA_MODEL=llama3.2:1b" />
-        </li>
-      </ol>
+      <SecondTitle>Step 1: Set Up the Environment</SecondTitle>
+      <StepList
+        steps={[
+          <>
+            Ensure the `.env` file in the `docker` directory is configured
+            correctly. For example:
+            <CopyBlock textToCopy="OLLAMA_PORT=11434" />
+            <CopyBlock textToCopy="OLLAMA_MODEL=llama3.2:1b" />
+          </>,
+        ]}
+      />
 
-      <h2 className="mb-2 mt-6 text-xl font-semibold">
-        Step 2: Build and Start the Docker Container
-      </h2>
-      <ol className="mb-4 list-inside list-decimal">
-        <li>Navigate to the `docker` directory in your terminal.</li>
-        <li>
-          Run the following command to build and start the container:
-          <CopyBlock textToCopy="docker-compose up --build -d" />
-        </li>
-        <li>
-          Verify the container is running by checking the Docker container list:
-          <CopyBlock textToCopy="docker ps" />
-        </li>
-      </ol>
+      <SecondTitle>Step 2: Build and Start the Docker Container</SecondTitle>
+      <StepList
+        steps={[
+          "Navigate to the `docker` directory in your terminal.",
+          <>
+            Run the following command to build and start the container:
+            <CopyBlock textToCopy="docker-compose up --build -d" />
+          </>,
+          <>
+            Verify the container is running by checking the Docker container
+            list:
+            <CopyBlock textToCopy="docker ps" />
+          </>,
+        ]}
+      />
 
-      <h2 className="mb-2 mt-6 text-xl font-semibold">
-        Step 3: Verify LLM Availability
-      </h2>
-      <ol className="mb-4 list-inside list-decimal">
-        <li>
-          To verify that the LLM is running, press the "Retry connection" button
-        </li>
-      </ol>
+      <SecondTitle>Step 3: Verify LLM Availability</SecondTitle>
+      <StepList
+        steps={[
+          "To verify that the LLM is running, press the \"Retry connection\" button",
+        ]}
+      />
 
       <p className="mt-6">
         For more information, visit the{" "}
-        <a href="https://ollama.com/docs" className="text-blue-500 underline">
+        <ExternalLink href="https://ollama.com/docs">
           Ollama Documentation
-        </a>{" "}
+        </ExternalLink>{" "}
         or the{" "}
-        <a
-          href="https://github.com/ollama/ollama"
-          className="text-blue-500 underline"
-        >
+        <ExternalLink href="https://github.com/ollama/ollama">
           Ollama GitHub Repository
-        </a>
+        </ExternalLink>
         .
       </p>
       <RetryConnectionButton />
