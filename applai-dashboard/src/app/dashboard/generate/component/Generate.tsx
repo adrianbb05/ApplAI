@@ -9,16 +9,34 @@ import { redirect } from "next/navigation"
 import { saveGeneratedDocument } from "@services/coverLetterService"
 import { toast } from "sonner"
 import { LoadingScreen } from "@components/LoadingScreen"
+import { OllamaAvailabilityHelper } from "@/app/dashboard/generate/component/OllamaAvailabilityHelper"
 
 export default function Generate() {
+  const [isLLMAvailable, setIsLLMAvailable] = useState<boolean | undefined>(
+    undefined
+  )
   const [loading, setLoading] = useState(false)
   const [inputValue, setInputValue] = useState("")
 
   useEffect(() => {
     checkLLMConnection()
-      .then(() => toast.info("LLM is available"))
-      .catch(() => toast.error("LLM is not available"))
+      .then(() => {
+        setIsLLMAvailable(true)
+        toast.info("LLM is available")
+      })
+      .catch(() => {
+        setIsLLMAvailable(false)
+        toast.error("LLM is not available")
+      })
   }, [])
+
+  if (isLLMAvailable === undefined) {
+    return (
+      <LoadingScreen textToDisplay="Checking LLM Availability"></LoadingScreen>
+    )
+  } else if (!isLLMAvailable) {
+    return <OllamaAvailabilityHelper />
+  }
 
   const handleInputChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
     setInputValue(event.target.value)
