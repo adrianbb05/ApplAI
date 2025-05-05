@@ -24,7 +24,7 @@ export function Content({ coverLetterId }: Prop) {
       const generatedCoverLetter: CoverLetterResponse[] | null =
         await getCoverLetterById(coverLetterId)
       if (generatedCoverLetter) {
-        const coverLetter = generatedCoverLetter[0].generatedDocument.content
+        const coverLetter = generatedCoverLetter[0].coverLetter
         setContent(coverLetter)
       }
       setLoading(false) // Set loading to false only after data is fetched
@@ -41,11 +41,11 @@ export function Content({ coverLetterId }: Prop) {
       toast.success("Cover letter updated successfully")
     }
   }
-  const onClick = () => {
-    saveEditedCoverLetter().catch(() =>
-      toast.error("Error saving the cover letter")
-    )
 
+  const onClick = () => {
+    saveEditedCoverLetter().catch(() => {
+      toast.error("Error saving the cover letter")
+    })
   }
 
   if (loading) {
