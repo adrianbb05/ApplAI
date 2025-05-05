@@ -2,12 +2,15 @@
 
 import { ollama } from "ollama-ai-provider"
 import { generateText } from "ai"
-import { getCoverLetterPrompt } from "@lib/prompt/prompt"
+import { getCoverLetterPrompt } from "@lib/ai/prompt"
 import { getUserDataFromDB } from "@services/personalInformationService"
-import { LLM } from "@config/env"
+import { SYSTEM } from "@lib/ai/system"
+import { LLM } from "@lib/ai/model"
 
 /**
- * Generates a cover letter interacting with the llama3.2:3b LLM based on the provided job description and user data.
+ * Generates a cover letter interacting with the {@link LLM} based on the provided job description and user data.
+ * @remarks
+ * The LLM model used is llama3.2:1b
  * @param jobDescription - The job description for which the cover letter is to be generated.
  */
 export async function generateCoverLetter(jobDescription: string) {
@@ -17,17 +20,7 @@ export async function generateCoverLetter(jobDescription: string) {
 
   const { text } = await generateText({
     model: ollama(LLM),
-    system:
-      "You are an AI language model specialized in generating professional cover letters. " +
-      "Your task is to create a personalized cover letter based on the user's provided information. " +
-      "The cover letter should be well-structured, engaging, and tailored to the job description. " +
-      "Make sure the tone is professional yet approachable, and the content is concise and relevant to the job description." +
-      "Output only the cover letter itself, without any introductory text, and replace the line breaks with (\\n)." +
-      "Output the result in the following strict JSON format only :\n" +
-      `{
-      "coverLetterTitle": string,
-      "coverLetterContent": string
-      }`,
+    system: SYSTEM,
     prompt: getCoverLetterPrompt(
       interests,
       skills,
@@ -39,13 +32,28 @@ export async function generateCoverLetter(jobDescription: string) {
   return text
 }
 
+/**
+ * Makes a call against the {@link LLM} to check if it's available.
+ */
 export async function checkLLMConnection() {
   try {
-    await generateText({
-      model: ollama(LLM),
-      prompt: "ping",
+    const response = await fetch("http://localhost:11434/api/generate", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model: LLM,
+        prompt: "",
+      }),
     })
+
+    if (!response.ok) {
+      throw new Error("LLM is not running or unavailable")
+    }
+
   } catch (error) {
-    throw new Error("Not Available LLM connection")
+    throw new Error("LLM connection check failed")
   }
 }
+

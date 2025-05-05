@@ -12,4 +12,3 @@ const envSchema = z.object({
 
 export const env = envSchema.parse(process.env)
 
-export const LLM = "llama3.2:1b"
