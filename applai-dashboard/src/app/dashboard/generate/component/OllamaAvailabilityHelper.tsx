@@ -4,8 +4,8 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
-import { LocalOllamaAvailabilityFix } from "@/app/dashboard/generate/component/LocalOllamaAvailabilityFix"
-import { DockerLLMAvailabilityFix } from "@/app/dashboard/generate/component/DockerOllamaAvailabilityFix"
+import { LocalLLMConnectionGuide } from "@/app/dashboard/generate/component/LocalLLMConnectionGuide"
+import { DockerLLMConnectionGuide } from "@/app/dashboard/generate/component/DockerOllamaAvailabilityFix"
 
 export function OllamaAvailabilityHelper() {
   return (
@@ -15,13 +15,13 @@ export function OllamaAvailabilityHelper() {
           <AccordionItem value="local-fix">
             <AccordionTrigger>Local LLM Connection Fix</AccordionTrigger>
             <AccordionContent>
-              <LocalOllamaAvailabilityFix />
+              <LocalLLMConnectionGuide />
             </AccordionContent>
           </AccordionItem>
           <AccordionItem value="docker-fix">
             <AccordionTrigger>Docker LLM Connection Fix</AccordionTrigger>
             <AccordionContent>
-              <DockerLLMAvailabilityFix />
+              <DockerLLMConnectionGuide />
             </AccordionContent>
           </AccordionItem>
         </Accordion>

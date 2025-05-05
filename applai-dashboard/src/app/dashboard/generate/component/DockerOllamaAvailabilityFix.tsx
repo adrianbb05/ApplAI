@@ -5,7 +5,7 @@ import { SecondTitle } from "@components/SecondTitle"
 import { StepList } from "@components/StepList"
 import { LLM } from "@lib/ai/model"
 
-export function DockerLLMAvailabilityFix() {
+export function DockerLLMConnectionGuide() {
   return (
     <div className="mx-auto max-w-3xl p-6">
       <h1 className="mb-4 text-2xl font-bold">
