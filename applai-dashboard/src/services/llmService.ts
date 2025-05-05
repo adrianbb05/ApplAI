@@ -1,9 +1,10 @@
 "use server"
 
-import { ollama } from "ollama-ai-provider"
-import { generateText } from "ai"
-import { getCoverLetterPrompt } from "@lib/prompt/prompt"
-import { getUserDataFromDB } from "@services/personalInformationService"
+import {ollama} from "ollama-ai-provider"
+import {generateText} from "ai"
+import {getCoverLetterPrompt} from "@lib/prompt/prompt"
+import {getUserDataFromDB} from "@services/personalInformationService"
+import { LLM } from "@config/env"
 
 /**
  * Generates a cover letter interacting with the llama3.2:3b LLM based on the provided job description and user data.
@@ -15,7 +16,7 @@ export async function generateCoverLetter(jobDescription: string) {
   const { information, skills, interests } = userData
 
   const { text } = await generateText({
-    model: ollama("llama3.2:3b"),
+    model: ollama(LLM),
     system:
       "You are an AI language model specialized in generating professional cover letters. " +
       "Your task is to create a personalized cover letter based on the user's provided information. " +
@@ -36,4 +37,15 @@ export async function generateCoverLetter(jobDescription: string) {
   })
 
   return text
+}
+
+export async function checkLLMConnection() {
+  try {
+    await generateText({
+      model: ollama(LLM),
+      prompt: "ping",
+    })
+  } catch (error) {
+    throw new Error("Not Available LLM connection")
+  }
 }

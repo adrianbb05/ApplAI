@@ -1,8 +1,8 @@
 "use client"
 
-import React, { ChangeEvent, useState } from "react"
+import React, { ChangeEvent, useEffect, useState } from "react"
 import { Button } from "@components/ui/button"
-import { generateCoverLetter } from "@services/llmService"
+import { checkLLMConnection, generateCoverLetter } from "@services/llmService"
 import { Textarea } from "@components/ui/textarea"
 import { geistMono } from "@styles/fonts"
 import { redirect } from "next/navigation"
@@ -13,6 +13,12 @@ import { LoadingScreen } from "@components/LoadingScreen"
 export default function Generate() {
   const [loading, setLoading] = useState(false)
   const [inputValue, setInputValue] = useState("")
+
+  useEffect(() => {
+    checkLLMConnection()
+      .then(() => toast.info("LLM is available"))
+      .catch(() => toast.error("LLM is not available"))
+  }, [])
 
   const handleInputChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
     setInputValue(event.target.value)
@@ -32,7 +38,7 @@ export default function Generate() {
       toast.error("Error saving the cover letter")
     } else {
       toast.success("Cover letter was saved on the Database")
-      let id = generatedDocument.id
+      const id = generatedDocument.id
       if (id) {
         redirect(`/dashboard/generate/overview?coverLetterId=${id}`)
       }
