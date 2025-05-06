@@ -1,5 +1,5 @@
 import { CopyBlock } from "@components/CopyBlock"
-import { RetryConnectionButton } from "@/app/dashboard/generate/connectionFailed/components/RetryConnectionButton"
+import { RetryConnectionButton } from "@/app/dashboard/generate/component/connectionFailed/RetryConnectionButton"
 import { ExternalLink } from "@components/ExternalLink"
 import { SecondTitle } from "@components/SecondTitle"
 import { StepList } from "@components/StepList"

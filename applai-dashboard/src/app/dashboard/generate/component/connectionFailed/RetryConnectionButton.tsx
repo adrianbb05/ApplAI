@@ -4,7 +4,6 @@ import { Button } from "@components/ui/button"
 import { useState } from "react"
 import { checkLLMConnection } from "@services/llmService"
 import { toast } from "sonner"
-import { redirect } from "next/navigation"
 
 export function RetryConnectionButton() {
   const [loading, setLoading] = useState(false)
@@ -14,7 +13,7 @@ export function RetryConnectionButton() {
     try {
       await checkLLMConnection()
       toast.success("LLM is now available")
-      redirect(`/dashboard/generate`)
+      window.location.reload()
     } catch {
       toast.error("LLM is still not available")
     } finally {
