@@ -4,6 +4,7 @@ import { db } from "@lib/drizzle/client"
 import { generatedDocuments } from "@lib/drizzle/schema"
 import { createClient } from "@lib/supabase/server"
 import { and, eq } from "drizzle-orm"
+import { convertBreaksToNewlines } from "@services/textFormatService";
 
 interface GeneratedCoverLetter {
   coverLetterTitle: string
@@ -58,9 +59,13 @@ export async function updateCoverLetterById(
     return null
   }
 
+  const plainTextCoverLetter = convertBreaksToNewlines(
+    content.replace(/<[^>]+>/g, "")
+  )
+
   const dbCoverLetter = await getCoverLetterById(id)
 
-  if (!dbCoverLetter || dbCoverLetter[0].coverLetter === content) {
+  if (!dbCoverLetter || dbCoverLetter[0].coverLetter === plainTextCoverLetter) {
     return "No changes detected"
   }
 
@@ -77,7 +82,7 @@ export async function updateCoverLetterById(
   return db
     .update(generatedDocuments)
     .set({
-      coverLetter: content,
+      coverLetter: plainTextCoverLetter,
     })
     .where(
       and(

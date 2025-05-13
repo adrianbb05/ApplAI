@@ -19,6 +19,7 @@ export function OverviewCard({
     redirect(`/dashboard/overview/coverLetter?coverLetterId=${id}`)
   }
 
+
   return (
     <div
       onClick={handleClick}
