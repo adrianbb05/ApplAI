@@ -20,10 +20,10 @@ export type CoverLetterResponse = {
 
 /**
  * Saves the generated document to the database.
- * @param text - text to save in the db
+ * @param jsonString - text to save in the db
  * @throws Error if the user is unauthorized or if there is an error saving the document.
  */
-export async function saveGeneratedDocument(text: any) {
+export async function saveGeneratedDocument(jsonString: any) {
   const supabase = await createClient()
   const {
     data: { user: userData },
@@ -35,7 +35,7 @@ export async function saveGeneratedDocument(text: any) {
   }
 
   try {
-    const generatedContentJson: GeneratedCoverLetter = JSON.parse(text)
+    const generatedContentJson: GeneratedCoverLetter = JSON.parse(jsonString)
     const savedCoverLetter = await db
       .insert(generatedDocuments)
       .values({
