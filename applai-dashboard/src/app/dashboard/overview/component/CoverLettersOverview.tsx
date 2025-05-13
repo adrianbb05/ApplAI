@@ -6,7 +6,6 @@ import {
   SimpleCoverLetterResponse,
 } from "@services/coverLetterService"
 import { toast } from "sonner"
-import { Skeleton } from "@components/ui/skeleton"
 import { OverviewCard } from "@/app/dashboard/overview/component/OverviewCard"
 import { OverviewCardSkeleton } from "./OverviewCardSkeleton"
 
