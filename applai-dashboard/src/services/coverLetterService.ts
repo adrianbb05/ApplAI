@@ -1,0 +1,116 @@
+"use server"
+
+import { db } from "@lib/drizzle/client"
+import { generatedDocuments } from "@lib/drizzle/schema"
+import { createClient } from "@lib/supabase/server"
+import { and, eq } from "drizzle-orm"
+
+interface GeneratedCoverLetter {
+  coverLetterTitle: string
+  coverLetterContent: string
+}
+
+export type CoverLetterResponse = {
+  id: string
+  creationDate: Date | null
+  coverLetter: any
+  userId: string | null
+  coverLetterTitle: string | null
+}
+
+/**
+ * Saves the generated document to the database.
+ * @param jsonString - text to save in the db
+ * @throws Error if the user is unauthorized or if there is an error saving the document.
+ */
+export async function saveGeneratedDocument(jsonString: any) {
+  const supabase = await createClient()
+  const {
+    data: { user: userData },
+    error,
+  } = await supabase.auth.getUser()
+
+  if (error || !userData) {
+    throw new Error("Unauthorized")
+  }
+
+  try {
+    const generatedContentJson: GeneratedCoverLetter = JSON.parse(jsonString)
+    const savedCoverLetter = await db
+      .insert(generatedDocuments)
+      .values({
+        userId: userData.id,
+        coverLetter: generatedContentJson.coverLetterContent,
+        coverLetterTitle: generatedContentJson.coverLetterTitle,
+      })
+      .returning({ id: generatedDocuments.id })
+    return savedCoverLetter[0]
+  } catch (SyntaxError) {
+    return "Error saving the cover letter"
+  }
+}
+
+export async function updateCoverLetterById(
+  id: string | undefined,
+  content: string
+): Promise<CoverLetterResponse[] | null | string> {
+  if (!id) {
+    return null
+  }
+
+  let dbCoverLetter = await getCoverLetterById(id)
+
+  if (!dbCoverLetter || dbCoverLetter[0].coverLetter === content) {
+    return "No changes detected"
+  }
+
+  const supabase = await createClient()
+  const {
+    data: { user: userData },
+    error,
+  } = await supabase.auth.getUser()
+
+  if (error || !userData) {
+    return "Unauthorized"
+  }
+
+  return db
+    .update(generatedDocuments)
+    .set({
+      coverLetter: content,
+    })
+    .where(
+      and(
+        eq(generatedDocuments.userId, userData.id),
+        eq(generatedDocuments.id, id)
+      )
+    )
+}
+
+export async function getCoverLetterById(
+  id: string | undefined
+): Promise<CoverLetterResponse[] | null> {
+  if (!id) {
+    return null
+  }
+  const supabase = await createClient()
+  const {
+    data: { user: userData },
+    error,
+  } = await supabase.auth.getUser()
+
+  if (error || !userData) {
+    throw new Error("Unauthorized")
+  }
+
+  return db
+    .select()
+    .from(generatedDocuments)
+    .where(
+      and(
+        eq(generatedDocuments.userId, userData.id),
+        eq(generatedDocuments.id, id)
+      )
+    )
+    .limit(1)
+}

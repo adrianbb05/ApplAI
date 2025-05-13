@@ -1,5 +1,5 @@
 import { geistMono } from "@styles/fonts"
-import { GeneratedCoverLetter } from "@/app/dashboard/generate/overview/component/GeneratedCoverLetter"
+import { Content } from "@/app/dashboard/generate/overview/component/Content"
 
 export default function Page({
   searchParams,
@@ -13,7 +13,7 @@ export default function Page({
       <h1 className={`text-3xl font-bold ${geistMono.className}`}>
         Generated Cover letter
       </h1>
-      <GeneratedCoverLetter coverLetterId={coverLetterId || ""} />
+      <Content coverLetterId={coverLetterId} />
     </div>
   )
 }

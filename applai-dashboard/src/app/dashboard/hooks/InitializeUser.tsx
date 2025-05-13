@@ -10,4 +10,6 @@ export function InitializeUser() {
   useEffect(() => {
     getUserDataFromDB().then((user) => setUser(user))
   }, [setUser])
+
+  return <></>
 }

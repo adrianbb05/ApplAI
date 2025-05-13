@@ -1,33 +1,66 @@
 "use client"
 
-import { useState } from "react"
+import React, { ChangeEvent, useEffect, useState } from "react"
 import { Button } from "@components/ui/button"
-import { generateCoverLetter } from "@services/llmService"
+import { checkLLMConnection, generateCoverLetter } from "@services/llmService"
 import { Textarea } from "@components/ui/textarea"
 import { geistMono } from "@styles/fonts"
 import { redirect } from "next/navigation"
-import { saveGeneratedDocument } from "@services/documentGenerationService"
+import { saveGeneratedDocument } from "@services/coverLetterService"
 import { toast } from "sonner"
 import { LoadingScreen } from "@components/LoadingScreen"
+import DevConnectionGuide from "@/app/dashboard/generate/component/connectionFailed/DevConnectionGuide"
 
 export default function Generate() {
+  const [isLLMAvailable, setIsLLMAvailable] = useState<boolean | undefined>(
+    undefined
+  )
   const [loading, setLoading] = useState(false)
   const [inputValue, setInputValue] = useState("")
 
-  const handleInputChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
+  useEffect(() => {
+    checkLLMConnection()
+      .then(() => {
+        setIsLLMAvailable(true)
+        toast.info("LLM is available")
+      })
+      .catch(() => {
+        setIsLLMAvailable(false)
+        toast.error("LLM is not available")
+      })
+  }, [])
+
+  if (isLLMAvailable === undefined) {
+    return (
+      <LoadingScreen textToDisplay="Checking LLM Availability"></LoadingScreen>
+    )
+  } else if (!isLLMAvailable) {
+    return <DevConnectionGuide />
+  }
+
+  const handleInputChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
     setInputValue(event.target.value)
   }
 
-  async function handleClick() {
+  async function coverLetterLoading() {
     setLoading(true)
-    const generatedCoverLetter = await generateCoverLetter(inputValue)
+    const generatedCoverLetter: any = await generateCoverLetter(inputValue)
     setLoading(false)
-    const generatedDocumentId =
-      await saveGeneratedDocument(generatedCoverLetter)
-    toast.success("Cover letter was saved on the Database")
-    redirect(
-      `/dashboard/generate/overview?coverLetterId=${generatedDocumentId}`
-    )
+    return generatedCoverLetter
+  }
+
+  async function handleClick() {
+    const generatedCoverLetter = await coverLetterLoading()
+    const generatedDocument = await saveGeneratedDocument(generatedCoverLetter)
+    if (!generatedDocument || typeof generatedDocument === "string") {
+      toast.error("Error saving the cover letter")
+    } else {
+      toast.success("Cover letter was saved on the Database")
+      const id = generatedDocument.id
+      if (id) {
+        redirect(`/dashboard/generate/overview?coverLetterId=${id}`)
+      }
+    }
   }
 
   return (
