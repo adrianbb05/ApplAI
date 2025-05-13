@@ -32,13 +32,14 @@ export function CoverLettersOverview() {
     fetchCoverLetters()
   }, [])
 
+  const loadingSkeletons = Array.from({ length: 8 }).map((_, index) => (
+    <OverviewCardSkeleton key={`skeleton-${index}`} />
+  ))
+
   if (loading) {
     return (
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <OverviewCardSkeleton />
-        <OverviewCardSkeleton />
-        <OverviewCardSkeleton />
-        <OverviewCardSkeleton />
+        {loadingSkeletons}
       </div>
     )
   }
