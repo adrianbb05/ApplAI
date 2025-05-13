@@ -2,7 +2,7 @@
 
 import { Button } from "@components/ui/button"
 import { useEffect, useState } from "react"
-import { TextEditor } from "@/app/dashboard/generate/overview/component/TextEditor"
+import { TextEditor } from "@/app/dashboard/overview/coverLetter/component/TextEditor"
 import {
   CoverLetterResponse,
   getCoverLetterById,

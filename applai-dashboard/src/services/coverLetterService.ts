@@ -114,3 +114,35 @@ export async function getCoverLetterById(
     )
     .limit(1)
 }
+
+export interface CoverLetter {
+  id: string
+  userId: string
+  coverLetter: string | null
+  coverLetterTitle: string | null
+  creationDate: Date | null
+}
+
+export type SimpleCoverLetterResponse = Omit<CoverLetterResponse, "userId">
+
+export async function getAllCoverLetters(): Promise<SimpleCoverLetterResponse[]> {
+  const supabase = await createClient()
+  const {
+    data: { user: userData },
+    error,
+  } = await supabase.auth.getUser()
+
+  if (error || !userData) {
+    throw new Error("Unauthorized")
+  }
+
+  return db
+      .select({
+        id: generatedDocuments.id,
+        coverLetter: generatedDocuments.coverLetter,
+        coverLetterTitle: generatedDocuments.coverLetterTitle,
+        creationDate: generatedDocuments.creationDate,
+      })
+      .from(generatedDocuments)
+      .where(eq(generatedDocuments.userId, userData.id));
+}

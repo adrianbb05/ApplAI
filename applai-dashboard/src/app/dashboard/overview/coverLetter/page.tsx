@@ -1,5 +1,5 @@
 import { geistMono } from "@styles/fonts"
-import { Content } from "@/app/dashboard/generate/overview/component/Content"
+import { Content } from "@/app/dashboard/overview/coverLetter/component/Content"
 
 export default function Page({
   searchParams,
