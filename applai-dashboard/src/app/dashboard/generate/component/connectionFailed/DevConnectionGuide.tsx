@@ -7,7 +7,7 @@ import {
 import { LocalLLMConnectionGuide } from "@/app/dashboard/generate/component/connectionFailed/LocalLLMConnectionGuide"
 import { DockerLLMConnectionGuide } from "@/app/dashboard/generate/component/connectionFailed/DockerOllamaAvailabilityFix"
 
-export default function ConnectionGuide() {
+export default function DevConnectionGuide() {
   return (
     <div className="flex items-center justify-center">
       <div className="w-full max-w-3xl p-4">

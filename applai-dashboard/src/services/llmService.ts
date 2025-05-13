@@ -12,13 +12,14 @@ import { LLM } from "@lib/ai/model"
  * @remarks
  * The LLM model used is llama3.2:1b
  * @param jobDescription - The job description for which the cover letter is to be generated.
+ * @returns the generated cover letter with it title as a json string {@link COVER_LETTER_JSON}
  */
 export async function generateCoverLetter(jobDescription: string) {
   const userData = await getUserDataFromDB()
 
   const { information, skills, interests } = userData
 
-  const { text } = await generateText({
+  const { text: coverLetterResponse } = await generateText({
     model: ollama(LLM),
     system: SYSTEM,
     prompt: getCoverLetterPrompt(
@@ -29,7 +30,7 @@ export async function generateCoverLetter(jobDescription: string) {
     ),
   })
 
-  return text
+  return coverLetterResponse
 }
 
 /**

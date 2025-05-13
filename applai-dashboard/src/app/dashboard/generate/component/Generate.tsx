@@ -9,7 +9,7 @@ import { redirect } from "next/navigation"
 import { saveGeneratedDocument } from "@services/coverLetterService"
 import { toast } from "sonner"
 import { LoadingScreen } from "@components/LoadingScreen"
-import ConnectionGuide from "@/app/dashboard/generate/component/connectionFailed/ConnectionGuide"
+import DevConnectionGuide from "@/app/dashboard/generate/component/connectionFailed/DevConnectionGuide"
 
 export default function Generate() {
   const [isLLMAvailable, setIsLLMAvailable] = useState<boolean | undefined>(
@@ -35,7 +35,7 @@ export default function Generate() {
       <LoadingScreen textToDisplay="Checking LLM Availability"></LoadingScreen>
     )
   } else if (!isLLMAvailable) {
-    return <ConnectionGuide />
+    return <DevConnectionGuide />
   }
 
   const handleInputChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
