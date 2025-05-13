@@ -58,7 +58,7 @@ export async function updateCoverLetterById(
     return null
   }
 
-  let dbCoverLetter = await getCoverLetterById(id)
+  const dbCoverLetter = await getCoverLetterById(id)
 
   if (!dbCoverLetter || dbCoverLetter[0].coverLetter === content) {
     return "No changes detected"
@@ -113,14 +113,6 @@ export async function getCoverLetterById(
       )
     )
     .limit(1)
-}
-
-export interface CoverLetter {
-  id: string
-  userId: string
-  coverLetter: string | null
-  coverLetterTitle: string | null
-  creationDate: Date | null
 }
 
 export type SimpleCoverLetterResponse = Omit<CoverLetterResponse, "userId">
