@@ -1,10 +1,10 @@
 "use client"
 
-import { Button } from "@components/ui/button"
 import { useEffect, useState } from "react"
 import { TextEditor } from "@/app/dashboard/overview/coverLetter/component/TextEditor"
 import {
   CoverLetterResponse,
+  deleteCoverLetterById,
   getCoverLetterById,
   SimpleCoverLetterResponse,
   updateCoverLetterById,
@@ -12,7 +12,10 @@ import {
 import { LoadingScreen } from "@components/LoadingScreen"
 import { toast } from "sonner"
 import { SecondTitle } from "@components/SecondTitle"
-import { convertNewlinesToBreaks } from "@services/textFormatService";
+import { convertNewlinesToBreaks } from "@services/textFormatService"
+import { SaveButton } from "@components/SaveButton"
+import { DeleteButton } from "@components/DeleteButton"
+import { redirect } from "next/navigation"
 
 type Prop = {
   coverLetterId: string | undefined
@@ -43,10 +46,7 @@ export function Content({ coverLetterId }: Prop) {
 
   const saveEditedCoverLetter = async () => {
     const formattedContent = convertNewlinesToBreaks(content?.coverLetter) // Convert \n to <br> for saving
-    const update = await updateCoverLetterById(
-      coverLetterId,
-      formattedContent
-    )
+    const update = await updateCoverLetterById(coverLetterId, formattedContent)
     if (typeof update === "string") {
       toast.info(update)
     } else {
@@ -54,10 +54,22 @@ export function Content({ coverLetterId }: Prop) {
     }
   }
 
-  const onClick = () => {
+  const onClickSave = () => {
     saveEditedCoverLetter().catch(() => {
       toast.error("Error saving the cover letter")
     })
+  }
+
+  const deleteCoverLetter = async () => {
+    if (!coverLetterId) return
+    const result = await deleteCoverLetterById(coverLetterId)
+    if (result === "Cover letter deleted successfully") {
+      toast.success(result)
+      // Redirect or update UI after deletion
+      redirect("/dashboard/overview")
+    } else {
+      toast.error(result)
+    }
   }
 
   if (loading) {
@@ -70,10 +82,9 @@ export function Content({ coverLetterId }: Prop) {
       <>
         <SecondTitle>{content.coverLetterTitle}</SecondTitle>
         <TextEditor content={content} setContentAction={setContent} />
-        <div className="flex justify-end">
-          <Button onClick={onClick} variant={"secondary"}>
-            Save
-          </Button>
+        <div className="flex justify-end gap-5">
+          <DeleteButton onClickDelete={deleteCoverLetter} />
+          <SaveButton onClickSave={onClickSave} />
         </div>
       </>
     )

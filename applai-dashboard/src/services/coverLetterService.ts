@@ -4,7 +4,7 @@ import { db } from "@lib/drizzle/client"
 import { generatedDocuments } from "@lib/drizzle/schema"
 import { createClient } from "@lib/supabase/server"
 import { and, eq } from "drizzle-orm"
-import { convertBreaksToNewlines } from "@services/textFormatService";
+import { convertBreaksToNewlines } from "@services/textFormatService"
 
 interface GeneratedCoverLetter {
   coverLetterTitle: string
@@ -122,7 +122,9 @@ export async function getCoverLetterById(
 
 export type SimpleCoverLetterResponse = Omit<CoverLetterResponse, "userId">
 
-export async function getAllCoverLetters(): Promise<SimpleCoverLetterResponse[]> {
+export async function getAllCoverLetters(): Promise<
+  SimpleCoverLetterResponse[]
+> {
   const supabase = await createClient()
   const {
     data: { user: userData },
@@ -134,12 +136,47 @@ export async function getAllCoverLetters(): Promise<SimpleCoverLetterResponse[]>
   }
 
   return db
-      .select({
-        id: generatedDocuments.id,
-        coverLetter: generatedDocuments.coverLetter,
-        coverLetterTitle: generatedDocuments.coverLetterTitle,
-        creationDate: generatedDocuments.creationDate,
-      })
-      .from(generatedDocuments)
-      .where(eq(generatedDocuments.userId, userData.id));
+    .select({
+      id: generatedDocuments.id,
+      coverLetter: generatedDocuments.coverLetter,
+      coverLetterTitle: generatedDocuments.coverLetterTitle,
+      creationDate: generatedDocuments.creationDate,
+    })
+    .from(generatedDocuments)
+    .where(eq(generatedDocuments.userId, userData.id))
+}
+
+/**
+ * Deletes a cover letter by its ID.
+ * @param id - The ID of the cover letter to delete.
+ * @returns A success message or an error message.
+ */
+export async function deleteCoverLetterById(id: string): Promise<string> {
+  if (!id) {
+    return "Invalid cover letter ID"
+  }
+
+  const supabase = await createClient()
+  const {
+    data: { user: userData },
+    error,
+  } = await supabase.auth.getUser()
+
+  if (error || !userData) {
+    return "Unauthorized"
+  }
+
+  try {
+    await db
+      .delete(generatedDocuments)
+      .where(
+        and(
+          eq(generatedDocuments.userId, userData.id),
+          eq(generatedDocuments.id, id)
+        )
+      )
+    return "Cover letter deleted successfully"
+  } catch (err) {
+    return "Error deleting the cover letter"
+  }
 }

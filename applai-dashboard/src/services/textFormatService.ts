@@ -4,7 +4,7 @@
  * @returns The string with \\n replaced by &lt;br&gt;.
  */
 export function convertNewlinesToBreaks(text: string): string {
-  return text.replace(/\n/g, "<br>");
+  return text.replace(/\n/g, "<br>")
 }
 
 /**
@@ -13,5 +13,5 @@ export function convertNewlinesToBreaks(text: string): string {
  * @returns The string with &lt;br&gt; replaced by \\n.
  */
 export function convertBreaksToNewlines(text: string): string {
-  return text.replace(/<br>/g, "\n");
+  return text.replace(/<br>/g, "\n")
 }

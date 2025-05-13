@@ -7,7 +7,10 @@ import Text from "@tiptap/extension-text"
 import HardBreak from "@tiptap/extension-hard-break"
 import React from "react"
 import { SimpleCoverLetterResponse } from "@services/coverLetterService"
-import { convertBreaksToNewlines, convertNewlinesToBreaks } from "@services/textFormatService";
+import {
+  convertBreaksToNewlines,
+  convertNewlinesToBreaks,
+} from "@services/textFormatService"
 
 type Prop = {
   content: SimpleCoverLetterResponse
