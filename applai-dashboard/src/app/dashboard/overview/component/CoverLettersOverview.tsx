@@ -1,20 +1,23 @@
 "use client"
 
-import React, { useEffect, useState } from "react"
+import React, { useEffect, useState, useMemo } from "react"
 import {
   getAllCoverLetters,
   SimpleCoverLetterResponse,
 } from "@services/coverLetterService"
 import { toast } from "sonner"
-import { OverviewCard } from "@/app/dashboard/overview/component/OverviewCard"
-import { OverviewCardSkeleton } from "./OverviewCardSkeleton"
-import { NoCoverLettersFound } from "@/app/dashboard/overview/component/NoCoverLettersFound"
+import { SearchSortBar, SortOrder } from "./SeachSortBar"
+import { EmptyState } from "@/app/dashboard/overview/component/EmptyState"
+import { CoverLettersGrid } from "@/app/dashboard/overview/component/CoverLettersGrid"
+import { LoadingSkeletonGrid } from "@/app/dashboard/overview/component/LoadingSkeletonGrid"
 
 export function CoverLettersOverview() {
   const [loading, setLoading] = useState(true)
   const [coverLetters, setCoverLetters] = useState<SimpleCoverLetterResponse[]>(
     []
   )
+  const [searchTerm, setSearchTerm] = useState("")
+  const [sortOrder, setSortOrder] = useState<SortOrder>("date-desc")
 
   useEffect(() => {
     async function fetchCoverLetters() {
@@ -24,7 +27,6 @@ export function CoverLettersOverview() {
       } catch (error) {
         toast.error("Error fetching cover letters")
       } finally {
-        console.log(coverLetters)
         setLoading(false)
       }
     }
@@ -32,32 +34,75 @@ export function CoverLettersOverview() {
     fetchCoverLetters()
   }, [])
 
-  const loadingSkeletons = Array.from({ length: 8 }).map((_, index) => (
-    <OverviewCardSkeleton key={`skeleton-${index}`} />
-  ))
+  const filteredAndSorted = useMemo(() => {
+    let filtered = coverLetters.filter(
+      (cl) =>
+        (cl.coverLetterTitle?.toLowerCase() ?? "").includes(
+          searchTerm.toLowerCase()
+        ) ||
+        (cl.coverLetter?.toLowerCase() ?? "").includes(searchTerm.toLowerCase())
+    )
+    switch (sortOrder) {
+      case "date-asc":
+        filtered = filtered.sort(
+          (a, b) =>
+            (a.creationDate?.valueOf() ?? 0) - (b.creationDate?.valueOf() ?? 0)
+        )
+        break
+      case "date-desc":
+        filtered = filtered.sort(
+          (a, b) =>
+            (b.creationDate?.valueOf() ?? 0) - (a.creationDate?.valueOf() ?? 0)
+        )
+        break
+      case "title-asc":
+        filtered = filtered.sort((a, b) =>
+          (a.coverLetterTitle ?? "").localeCompare(b.coverLetterTitle ?? "")
+        )
+        break
+      case "title-desc":
+        filtered = filtered.sort((a, b) =>
+          (b.coverLetterTitle ?? "").localeCompare(a.coverLetterTitle ?? "")
+        )
+        break
+    }
+    return filtered
+  }, [coverLetters, searchTerm, sortOrder])
 
   if (loading) {
     return (
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {loadingSkeletons}
-      </div>
+      <>
+        <SearchSortBar
+          searchTerm={searchTerm}
+          setSearchTerm={setSearchTerm}
+          sortOrder={sortOrder}
+          setSortOrder={setSortOrder}
+        />
+        <LoadingSkeletonGrid />
+      </>
     )
   }
-  if (coverLetters.length === 0) {
-    return <NoCoverLettersFound />
+
+  if (filteredAndSorted.length === 0) {
+    return (
+      <EmptyState
+        searchTerm={searchTerm}
+        setSearchTerm={setSearchTerm}
+        sortOrder={sortOrder}
+        setSortOrder={setSortOrder}
+      />
+    )
   }
 
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {coverLetters.map((coverLetter: SimpleCoverLetterResponse, index) => (
-        <OverviewCard
-          key={"OverviewCard" + index}
-          id={coverLetter.id}
-          coverLetter={coverLetter.coverLetter}
-          title={coverLetter.coverLetterTitle}
-          creationDate={coverLetter.creationDate}
-        />
-      ))}
-    </div>
+    <>
+      <SearchSortBar
+        searchTerm={searchTerm}
+        setSearchTerm={setSearchTerm}
+        sortOrder={sortOrder}
+        setSortOrder={setSortOrder}
+      />
+      <CoverLettersGrid coverLetters={filteredAndSorted} />
+    </>
   )
 }
