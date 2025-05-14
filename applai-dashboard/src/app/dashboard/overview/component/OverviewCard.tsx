@@ -1,7 +1,7 @@
 "use client"
 
 import { redirect } from "next/navigation"
-import { removeHtmlTags } from "@services/textFormatService";
+import { removeHtmlTags } from "@services/textFormatService"
 
 interface OverviewCardProps {
   id: string
@@ -33,7 +33,9 @@ export function OverviewCard({
           </p>
         )}
       </div>
-      <p className="mt-3 line-clamp-4 text-sm text-gray-700">{removeHtmlTags(coverLetter)}</p>
+      <p className="mt-3 line-clamp-4 text-sm text-gray-700">
+        {removeHtmlTags(coverLetter)}
+      </p>
     </div>
   )
 }

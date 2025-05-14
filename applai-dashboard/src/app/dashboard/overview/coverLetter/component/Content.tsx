@@ -4,17 +4,15 @@ import { useEffect, useState } from "react"
 import { TextEditor } from "@/app/dashboard/overview/coverLetter/component/TextEditor"
 import {
   CoverLetterResponse,
-  deleteCoverLetterById,
   getCoverLetterById,
   SimpleCoverLetterResponse,
   updateCoverLetterById,
 } from "@services/coverLetterService"
 import { LoadingScreen } from "@components/LoadingScreen"
 import { toast } from "sonner"
-import { SecondTitle } from "@components/SecondTitle"
 import { SaveButton } from "@components/SaveButton"
-import { DeleteButton } from "@components/DeleteButton"
-import { redirect } from "next/navigation"
+import DeleteCoverLetter from "@/app/dashboard/overview/coverLetter/component/DeleteCoverLetter"
+import { EditableTitle } from "./EditableTitle"
 
 type Prop = {
   coverLetterId: string | undefined
@@ -44,7 +42,11 @@ export function Content({ coverLetterId }: Prop) {
   }, [coverLetterId])
 
   const saveEditedCoverLetter = async () => {
-    const update = await updateCoverLetterById(coverLetterId, content?.coverLetter)
+    const update = await updateCoverLetterById(
+      coverLetterId,
+      content?.coverLetter,
+      content?.coverLetterTitle
+    )
     if (typeof update === "string") {
       toast.info(update)
     } else {
@@ -58,18 +60,6 @@ export function Content({ coverLetterId }: Prop) {
     })
   }
 
-  const deleteCoverLetter = async () => {
-    if (!coverLetterId) return
-    const result = await deleteCoverLetterById(coverLetterId)
-    if (result === "Cover letter deleted successfully") {
-      toast.success(result)
-      // Redirect or update UI after deletion
-      redirect("/dashboard/overview")
-    } else {
-      toast.error(result)
-    }
-  }
-
   if (loading) {
     return <LoadingScreen textToDisplay="Loading Cover Letter" />
   }
@@ -78,10 +68,15 @@ export function Content({ coverLetterId }: Prop) {
   if (content) {
     return (
       <>
-        <SecondTitle>{content.coverLetterTitle}</SecondTitle>
+        <EditableTitle
+          value={content?.coverLetterTitle}
+          onChange={(newTitle) =>
+            setContent({ ...content, coverLetterTitle: newTitle })
+          }
+        />
         <TextEditor content={content} setContentAction={setContent} />
         <div className="flex justify-end gap-5">
-          <DeleteButton onClickDelete={deleteCoverLetter} />
+          <DeleteCoverLetter coverLetterId={coverLetterId} />
           <SaveButton onClickSave={onClickSave} />
         </div>
       </>

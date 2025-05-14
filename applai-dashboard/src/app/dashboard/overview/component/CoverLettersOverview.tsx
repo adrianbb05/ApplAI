@@ -8,6 +8,7 @@ import {
 import { toast } from "sonner"
 import { OverviewCard } from "@/app/dashboard/overview/component/OverviewCard"
 import { OverviewCardSkeleton } from "./OverviewCardSkeleton"
+import { NoCoverLettersFound } from "@/app/dashboard/overview/component/NoCoverLettersFound"
 
 export function CoverLettersOverview() {
   const [loading, setLoading] = useState(true)
@@ -42,6 +43,10 @@ export function CoverLettersOverview() {
       </div>
     )
   }
+  if (coverLetters.length === 0) {
+    return <NoCoverLettersFound />
+  }
+
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {coverLetters.map((coverLetter: SimpleCoverLetterResponse, index) => (

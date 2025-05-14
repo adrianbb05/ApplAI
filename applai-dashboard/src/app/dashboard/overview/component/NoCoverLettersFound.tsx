@@ -13,11 +13,10 @@ export function NoCoverLettersFound() {
   return (
     <div className="flex flex-col items-center justify-center p-4">
       <SecondTitle>No cover letters found</SecondTitle>
-      <p className="text-gray-500 mb-4">Create a new cover letter to get started.</p>
-      <Button
-        onClick={handleRedirect}
-        variant="secondary"
-      >
+      <p className="mb-4 text-gray-500">
+        Create a new cover letter to get started.
+      </p>
+      <Button onClick={handleRedirect} variant="secondary">
         Create Cover Letter
       </Button>
     </div>

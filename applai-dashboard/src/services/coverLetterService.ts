@@ -4,7 +4,7 @@ import { db } from "@lib/drizzle/client"
 import { generatedDocuments } from "@lib/drizzle/schema"
 import { createClient } from "@lib/supabase/server"
 import { and, eq } from "drizzle-orm"
-import { convertNewlinesToBreaks } from "@services/textFormatService";
+import { convertNewlinesToBreaks } from "@services/textFormatService"
 
 interface GeneratedCoverLetter {
   coverLetterTitle: string
@@ -41,7 +41,9 @@ export async function saveGeneratedDocument(jsonString: any) {
       .insert(generatedDocuments)
       .values({
         userId: userData.id,
-        coverLetter: convertNewlinesToBreaks(generatedContentJson.coverLetterContent),
+        coverLetter: convertNewlinesToBreaks(
+          generatedContentJson.coverLetterContent
+        ),
         coverLetterTitle: generatedContentJson.coverLetterTitle,
       })
       .returning({ id: generatedDocuments.id })
@@ -53,7 +55,8 @@ export async function saveGeneratedDocument(jsonString: any) {
 
 export async function updateCoverLetterById(
   id: string | undefined,
-  coverLetter: string
+  coverLetter: string,
+  coverLetterTitle: string | null | undefined
 ): Promise<CoverLetterResponse[] | null | string> {
   if (!id) {
     return null
@@ -61,7 +64,11 @@ export async function updateCoverLetterById(
 
   const dbCoverLetter = await getCoverLetterById(id)
 
-  if (!dbCoverLetter || dbCoverLetter[0].coverLetter === coverLetter) {
+  if (
+    !dbCoverLetter ||
+    (dbCoverLetter[0].coverLetter === coverLetter &&
+      dbCoverLetter[0].coverLetterTitle === coverLetterTitle)
+  ) {
     return "No changes detected"
   }
 
@@ -79,6 +86,7 @@ export async function updateCoverLetterById(
     .update(generatedDocuments)
     .set({
       coverLetter: coverLetter,
+      coverLetterTitle: coverLetterTitle,
     })
     .where(
       and(

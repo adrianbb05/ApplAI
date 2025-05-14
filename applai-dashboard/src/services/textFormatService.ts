@@ -13,5 +13,5 @@ export function convertNewlinesToBreaks(text: string): string {
  * @returns The string with all HTML tags removed.
  */
 export function removeHtmlTags(html: string): string {
-  return html.replace(/<\/?[^>]+(>|$)/g, "");
+  return html.replace(/<\/?[^>]+(>|$)/g, "")
 }
