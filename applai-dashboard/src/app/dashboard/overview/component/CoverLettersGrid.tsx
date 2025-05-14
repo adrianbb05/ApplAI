@@ -43,17 +43,17 @@ function OverviewCard({
   return (
     <div
       onClick={handleClick}
-      className="flex h-64 w-64 cursor-pointer flex-col justify-between rounded-md border border-gray-200 bg-white p-4 shadow-sm transition-transform hover:scale-105 hover:shadow-md"
+      className="flex h-64 w-64 cursor-pointer flex-col justify-between rounded-md border border-neutral-800 bg-neutral-900 p-4 shadow-sm transition-transform hover:scale-105 hover:shadow-lg"
     >
       <div>
-        <h2 className="text-base font-medium text-gray-900">{title}</h2>
+        <h2 className="text-base font-medium text-gray-100">{title}</h2>
         {creationDate && (
-          <p className="mt-1 text-xs text-gray-500">
+          <p className="mt-1 text-xs text-gray-400">
             {new Date(creationDate).toLocaleDateString()}
           </p>
         )}
       </div>
-      <p className="mt-3 line-clamp-4 text-sm text-gray-700">
+      <p className="mt-3 line-clamp-4 text-sm text-gray-300">
         {removeHtmlTags(coverLetter)}
       </p>
     </div>
