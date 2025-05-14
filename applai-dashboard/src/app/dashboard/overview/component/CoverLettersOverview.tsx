@@ -8,7 +8,7 @@ import {
 import { toast } from "sonner"
 import { ForwardedSearchSortBar, SortOrder } from "./SeachSortBar"
 import { CoverLettersGrid } from "@/app/dashboard/overview/component/CoverLettersGrid"
-import { LoadingSkeletonGrid } from "@/app/dashboard/overview/component/LoadingSkeletonGrid"
+import { OverviewSkeletonGrid } from "@/app/dashboard/overview/component/OverviewSkeletonGrid"
 import { NoCoverLettersFound } from "@/app/dashboard/overview/component/NoCoverLettersFound"
 import { filterCoverLetters } from "@services/filterService"
 import { sortCoverLetters } from "@services/sortService"
@@ -55,12 +55,11 @@ export function CoverLettersOverview() {
 
   const filteredAndSorted = useMemo(() => {
     let filteredCoverLetters = filterCoverLetters(coverLetters, searchTerm)
-    sortCoverLetters(sortOrder, filteredCoverLetters)
-    return filteredCoverLetters
+    return sortCoverLetters(sortOrder, filteredCoverLetters)
   }, [coverLetters, searchTerm, sortOrder])
 
   const content = loading ? (
-    <LoadingSkeletonGrid />
+    <OverviewSkeletonGrid />
   ) : filteredAndSorted.length === 0 ? (
     <NoCoverLettersFound />
   ) : (

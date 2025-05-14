@@ -1,4 +1,12 @@
 import React, { forwardRef } from "react"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@components/ui/select"
+import { Input } from "@/components/ui/input"
 
 export type SortOrder = "date-desc" | "date-asc" | "title-asc" | "title-desc"
 
@@ -28,25 +36,29 @@ function SearchSortBar(
 ) {
   return (
     <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-      <input
+      <Input
         ref={ref}
         type="text"
         placeholder="Search cover letters..."
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
         autoFocus
-        className="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none sm:w-64"
+        className="ounded border px-3 py-2 focus:border-blue-500 focus:outline-none "
       />
-      <select
+      <Select
         value={sortOrder}
-        onChange={(e) => setSortOrder(e.target.value as SortOrder)}
-        className="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none sm:w-48"
+        onValueChange={(e) => setSortOrder(e as SortOrder)}
       >
-        <option value="date-desc">Newest first</option>
-        <option value="date-asc">Oldest first</option>
-        <option value="title-asc">Title A-Z</option>
-        <option value="title-desc">Title Z-A</option>
-      </select>
+        <SelectTrigger className="w-[180px]">
+          <SelectValue placeholder="Theme" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="date-desc">Newest first</SelectItem>
+          <SelectItem value="date-asc">Oldest first</SelectItem>
+          <SelectItem value="title-asc">Title A-Z</SelectItem>
+          <SelectItem value="title-desc">Title Z-A</SelectItem>
+        </SelectContent>
+      </Select>
     </div>
   )
 }
