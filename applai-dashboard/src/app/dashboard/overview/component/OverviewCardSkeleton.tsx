@@ -6,7 +6,8 @@ export function OverviewCardSkeleton() {
       <div>
         <Skeleton className="mb-2 h-4 w-3/4 bg-gray-300 opacity-90" />{" "}
         {/* Title */}
-        <Skeleton className="h-3 w-1/2 bg-gray-300 opacity-80" /> {/* Date */}
+        <Skeleton className="h-3 w-1/2 bg-gray-300 opacity-80" />
+        {/* Date */}
       </div>
       <div className="mt-3 space-y-2">
         <Skeleton className="h-3 w-full bg-gray-300 opacity-70" />{" "}
