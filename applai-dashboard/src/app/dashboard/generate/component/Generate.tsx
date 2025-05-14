@@ -58,7 +58,7 @@ export default function Generate() {
       toast.success("Cover letter was saved on the Database")
       const id = generatedDocument.id
       if (id) {
-        redirect(`/dashboard/generate/overview?coverLetterId=${id}`)
+        redirect(`/dashboard/overview/coverLetter?coverLetterId=${id}`)
       }
     }
   }

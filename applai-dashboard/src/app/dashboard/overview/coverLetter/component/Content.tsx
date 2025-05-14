@@ -1,22 +1,25 @@
 "use client"
 
-import { Button } from "@components/ui/button"
 import { useEffect, useState } from "react"
-import { TextEditor } from "@/app/dashboard/generate/overview/component/TextEditor"
+import { TextEditor } from "@/app/dashboard/overview/coverLetter/component/TextEditor"
 import {
   CoverLetterResponse,
   getCoverLetterById,
+  SimpleCoverLetterResponse,
   updateCoverLetterById,
 } from "@services/coverLetterService"
 import { LoadingScreen } from "@components/LoadingScreen"
 import { toast } from "sonner"
+import { SaveButton } from "@components/SaveButton"
+import DeleteCoverLetter from "@/app/dashboard/overview/coverLetter/component/DeleteCoverLetter"
+import { EditableTitle } from "./EditableTitle"
 
 type Prop = {
   coverLetterId: string | undefined
 }
 
 export function Content({ coverLetterId }: Prop) {
-  const [content, setContent] = useState("")
+  const [content, setContent] = useState<SimpleCoverLetterResponse>()
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -24,8 +27,13 @@ export function Content({ coverLetterId }: Prop) {
       const generatedCoverLetter: CoverLetterResponse[] | null =
         await getCoverLetterById(coverLetterId)
       if (generatedCoverLetter) {
-        const coverLetter = generatedCoverLetter[0].coverLetter
-        setContent(coverLetter)
+        const coverLetter = generatedCoverLetter[0]
+        setContent({
+          coverLetter: coverLetter.coverLetter,
+          coverLetterTitle: coverLetter.coverLetterTitle,
+          id: coverLetter.id,
+          creationDate: coverLetter.creationDate,
+        })
       }
       setLoading(false) // Set loading to false only after data is fetched
     }
@@ -34,7 +42,11 @@ export function Content({ coverLetterId }: Prop) {
   }, [coverLetterId])
 
   const saveEditedCoverLetter = async () => {
-    const update = await updateCoverLetterById(coverLetterId, content)
+    const update = await updateCoverLetterById(
+      coverLetterId,
+      content?.coverLetter,
+      content?.coverLetterTitle
+    )
     if (typeof update === "string") {
       toast.info(update)
     } else {
@@ -42,7 +54,7 @@ export function Content({ coverLetterId }: Prop) {
     }
   }
 
-  const onClick = () => {
+  const onClickSave = () => {
     saveEditedCoverLetter().catch(() => {
       toast.error("Error saving the cover letter")
     })
@@ -52,14 +64,20 @@ export function Content({ coverLetterId }: Prop) {
     return <LoadingScreen textToDisplay="Loading Cover Letter" />
   }
 
+  // TODO: Make second title editable
   if (content) {
     return (
       <>
+        <EditableTitle
+          value={content?.coverLetterTitle}
+          onChange={(newTitle) =>
+            setContent({ ...content, coverLetterTitle: newTitle })
+          }
+        />
         <TextEditor content={content} setContentAction={setContent} />
-        <div className="flex justify-end">
-          <Button onClick={onClick} variant={"secondary"}>
-            Save
-          </Button>
+        <div className="flex justify-end gap-5">
+          <DeleteCoverLetter coverLetterId={coverLetterId} />
+          <SaveButton onClickSave={onClickSave} />
         </div>
       </>
     )

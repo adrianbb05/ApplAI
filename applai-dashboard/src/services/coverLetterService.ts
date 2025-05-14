@@ -4,6 +4,7 @@ import { db } from "@lib/drizzle/client"
 import { generatedDocuments } from "@lib/drizzle/schema"
 import { createClient } from "@lib/supabase/server"
 import { and, eq } from "drizzle-orm"
+import { convertNewlinesToBreaks } from "@services/textFormatService"
 
 interface GeneratedCoverLetter {
   coverLetterTitle: string
@@ -40,7 +41,9 @@ export async function saveGeneratedDocument(jsonString: any) {
       .insert(generatedDocuments)
       .values({
         userId: userData.id,
-        coverLetter: generatedContentJson.coverLetterContent,
+        coverLetter: convertNewlinesToBreaks(
+          generatedContentJson.coverLetterContent
+        ),
         coverLetterTitle: generatedContentJson.coverLetterTitle,
       })
       .returning({ id: generatedDocuments.id })
@@ -52,15 +55,20 @@ export async function saveGeneratedDocument(jsonString: any) {
 
 export async function updateCoverLetterById(
   id: string | undefined,
-  content: string
+  coverLetter: string,
+  coverLetterTitle: string | null | undefined
 ): Promise<CoverLetterResponse[] | null | string> {
   if (!id) {
     return null
   }
 
-  let dbCoverLetter = await getCoverLetterById(id)
+  const dbCoverLetter = await getCoverLetterById(id)
 
-  if (!dbCoverLetter || dbCoverLetter[0].coverLetter === content) {
+  if (
+    !dbCoverLetter ||
+    (dbCoverLetter[0].coverLetter === coverLetter &&
+      dbCoverLetter[0].coverLetterTitle === coverLetterTitle)
+  ) {
     return "No changes detected"
   }
 
@@ -77,7 +85,8 @@ export async function updateCoverLetterById(
   return db
     .update(generatedDocuments)
     .set({
-      coverLetter: content,
+      coverLetter: coverLetter,
+      coverLetterTitle: coverLetterTitle,
     })
     .where(
       and(
@@ -113,4 +122,65 @@ export async function getCoverLetterById(
       )
     )
     .limit(1)
+}
+
+export type SimpleCoverLetterResponse = Omit<CoverLetterResponse, "userId">
+
+export async function getAllCoverLetters(): Promise<
+  SimpleCoverLetterResponse[]
+> {
+  const supabase = await createClient()
+  const {
+    data: { user: userData },
+    error,
+  } = await supabase.auth.getUser()
+
+  if (error || !userData) {
+    throw new Error("Unauthorized")
+  }
+
+  return db
+    .select({
+      id: generatedDocuments.id,
+      coverLetter: generatedDocuments.coverLetter,
+      coverLetterTitle: generatedDocuments.coverLetterTitle,
+      creationDate: generatedDocuments.creationDate,
+    })
+    .from(generatedDocuments)
+    .where(eq(generatedDocuments.userId, userData.id))
+}
+
+/**
+ * Deletes a cover letter by its ID.
+ * @param id - The ID of the cover letter to delete.
+ * @returns A success message or an error message.
+ */
+export async function deleteCoverLetterById(id: string): Promise<string> {
+  if (!id) {
+    return "Invalid cover letter ID"
+  }
+
+  const supabase = await createClient()
+  const {
+    data: { user: userData },
+    error,
+  } = await supabase.auth.getUser()
+
+  if (error || !userData) {
+    return "Unauthorized"
+  }
+
+  try {
+    await db
+      .delete(generatedDocuments)
+      .where(
+        and(
+          eq(generatedDocuments.userId, userData.id),
+          eq(generatedDocuments.id, id)
+        )
+      )
+    return "Cover letter deleted successfully"
+  } catch (err) {
+    return "Error deleting the cover letter"
+  }
 }
