@@ -10,6 +10,8 @@ import { ForwardedSearchSortBar, SortOrder } from "./SeachSortBar"
 import { CoverLettersGrid } from "@/app/dashboard/overview/component/CoverLettersGrid"
 import { LoadingSkeletonGrid } from "@/app/dashboard/overview/component/LoadingSkeletonGrid"
 import { NoCoverLettersFound } from "@/app/dashboard/overview/component/NoCoverLettersFound"
+import { filterCoverLetters } from "@services/filterService"
+import { sortCoverLetters } from "@services/sortService"
 
 /**
  * CoverLettersOverview component displays a list of cover letters with search and sort functionality.
@@ -52,38 +54,9 @@ export function CoverLettersOverview() {
   }, [])
 
   const filteredAndSorted = useMemo(() => {
-    let filtered = coverLetters.filter(
-      (cl) =>
-        (cl.coverLetterTitle?.toLowerCase() ?? "").includes(
-          searchTerm.toLowerCase()
-        ) ||
-        (cl.coverLetter?.toLowerCase() ?? "").includes(searchTerm.toLowerCase())
-    )
-    switch (sortOrder) {
-      case "date-asc":
-        filtered = filtered.sort(
-          (a, b) =>
-            (a.creationDate?.valueOf() ?? 0) - (b.creationDate?.valueOf() ?? 0)
-        )
-        break
-      case "date-desc":
-        filtered = filtered.sort(
-          (a, b) =>
-            (b.creationDate?.valueOf() ?? 0) - (a.creationDate?.valueOf() ?? 0)
-        )
-        break
-      case "title-asc":
-        filtered = filtered.sort((a, b) =>
-          (a.coverLetterTitle ?? "").localeCompare(b.coverLetterTitle ?? "")
-        )
-        break
-      case "title-desc":
-        filtered = filtered.sort((a, b) =>
-          (b.coverLetterTitle ?? "").localeCompare(a.coverLetterTitle ?? "")
-        )
-        break
-    }
-    return filtered
+    let filteredCoverLetters = filterCoverLetters(coverLetters, searchTerm)
+    sortCoverLetters(sortOrder, filteredCoverLetters)
+    return filteredCoverLetters
   }, [coverLetters, searchTerm, sortOrder])
 
   let content
