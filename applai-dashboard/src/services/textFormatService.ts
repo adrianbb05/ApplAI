@@ -8,10 +8,10 @@ export function convertNewlinesToBreaks(text: string): string {
 }
 
 /**
- * Converts HTML line breaks (&lt;br&gt;) to newline characters (\\n).
- * @param text - The input string with &lt;br&gt; tags.
- * @returns The string with &lt;br&gt; replaced by \\n.
+ * Removes all HTML tags from the given string.
+ * @param html - The string containing HTML content.
+ * @returns The string with all HTML tags removed.
  */
-export function convertBreaksToNewlines(text: string): string {
-  return text.replace(/<br>/g, "\n")
+export function removeHtmlTags(html: string): string {
+  return html.replace(/<\/?[^>]+(>|$)/g, "");
 }

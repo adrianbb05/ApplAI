@@ -12,7 +12,6 @@ import {
 import { LoadingScreen } from "@components/LoadingScreen"
 import { toast } from "sonner"
 import { SecondTitle } from "@components/SecondTitle"
-import { convertNewlinesToBreaks } from "@services/textFormatService"
 import { SaveButton } from "@components/SaveButton"
 import { DeleteButton } from "@components/DeleteButton"
 import { redirect } from "next/navigation"
@@ -45,8 +44,7 @@ export function Content({ coverLetterId }: Prop) {
   }, [coverLetterId])
 
   const saveEditedCoverLetter = async () => {
-    const formattedContent = convertNewlinesToBreaks(content?.coverLetter) // Convert \n to <br> for saving
-    const update = await updateCoverLetterById(coverLetterId, formattedContent)
+    const update = await updateCoverLetterById(coverLetterId, content?.coverLetter)
     if (typeof update === "string") {
       toast.info(update)
     } else {

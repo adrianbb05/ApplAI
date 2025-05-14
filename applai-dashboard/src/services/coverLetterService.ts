@@ -4,7 +4,7 @@ import { db } from "@lib/drizzle/client"
 import { generatedDocuments } from "@lib/drizzle/schema"
 import { createClient } from "@lib/supabase/server"
 import { and, eq } from "drizzle-orm"
-import { convertBreaksToNewlines } from "@services/textFormatService"
+import { convertNewlinesToBreaks } from "@services/textFormatService";
 
 interface GeneratedCoverLetter {
   coverLetterTitle: string
@@ -41,7 +41,7 @@ export async function saveGeneratedDocument(jsonString: any) {
       .insert(generatedDocuments)
       .values({
         userId: userData.id,
-        coverLetter: generatedContentJson.coverLetterContent,
+        coverLetter: convertNewlinesToBreaks(generatedContentJson.coverLetterContent),
         coverLetterTitle: generatedContentJson.coverLetterTitle,
       })
       .returning({ id: generatedDocuments.id })
@@ -53,19 +53,15 @@ export async function saveGeneratedDocument(jsonString: any) {
 
 export async function updateCoverLetterById(
   id: string | undefined,
-  content: string
+  coverLetter: string
 ): Promise<CoverLetterResponse[] | null | string> {
   if (!id) {
     return null
   }
 
-  const plainTextCoverLetter = convertBreaksToNewlines(
-    content.replace(/<[^>]+>/g, "")
-  )
-
   const dbCoverLetter = await getCoverLetterById(id)
 
-  if (!dbCoverLetter || dbCoverLetter[0].coverLetter === plainTextCoverLetter) {
+  if (!dbCoverLetter || dbCoverLetter[0].coverLetter === coverLetter) {
     return "No changes detected"
   }
 
@@ -82,7 +78,7 @@ export async function updateCoverLetterById(
   return db
     .update(generatedDocuments)
     .set({
-      coverLetter: plainTextCoverLetter,
+      coverLetter: coverLetter,
     })
     .where(
       and(

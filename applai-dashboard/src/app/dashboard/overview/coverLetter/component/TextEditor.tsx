@@ -7,10 +7,6 @@ import Text from "@tiptap/extension-text"
 import HardBreak from "@tiptap/extension-hard-break"
 import React from "react"
 import { SimpleCoverLetterResponse } from "@services/coverLetterService"
-import {
-  convertBreaksToNewlines,
-  convertNewlinesToBreaks,
-} from "@services/textFormatService"
 
 type Prop = {
   content: SimpleCoverLetterResponse
@@ -31,11 +27,10 @@ export function TextEditor({ content, setContentAction }: Prop) {
         },
       }),
     ],
-    content: convertNewlinesToBreaks(content.coverLetter), // Convert line breaks to <br>
+    content: content.coverLetter,
     onUpdate: ({ editor }) => {
-      const updatedContent = convertBreaksToNewlines(editor.getHTML()) // Convert <br> back to \n
       setContentAction((prev) =>
-        prev ? { ...prev, coverLetter: updatedContent } : prev
+        prev ? { ...prev, coverLetter: editor.getHTML() } : prev
       )
     },
   })
