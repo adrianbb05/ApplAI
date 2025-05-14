@@ -22,7 +22,7 @@ interface SearchSortBarProps {
  *
  * The `autoFocus` prop ensures the input is focused on an initial mount.
  */
-export function SearchSortBar(
+function SearchSortBar(
   { searchTerm, setSearchTerm, sortOrder, setSortOrder }: SearchSortBarProps,
   ref: React.Ref<HTMLInputElement>
 ) {

@@ -59,14 +59,13 @@ export function CoverLettersOverview() {
     return filteredCoverLetters
   }, [coverLetters, searchTerm, sortOrder])
 
-  let content
-  if (loading) {
-    content = <LoadingSkeletonGrid />
-  } else if (filteredAndSorted.length === 0) {
-    content = <NoCoverLettersFound />
-  } else {
-    content = <CoverLettersGrid coverLetters={filteredAndSorted} />
-  }
+  const content = loading ? (
+    <LoadingSkeletonGrid />
+  ) : filteredAndSorted.length === 0 ? (
+    <NoCoverLettersFound />
+  ) : (
+    <CoverLettersGrid coverLetters={filteredAndSorted} />
+  )
 
   return (
     <>

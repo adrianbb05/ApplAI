@@ -2,7 +2,7 @@ import { SimpleCoverLetterResponse } from "@services/coverLetterService"
 
 export function sortCoverLetters(
   sortOrder: string,
-  filteredCoverLetters: SimpleCoverLetterResponse[],
+  filteredCoverLetters: SimpleCoverLetterResponse[]
 ) {
   switch (sortOrder) {
     case "date-asc":
