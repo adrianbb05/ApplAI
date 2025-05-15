@@ -66,7 +66,6 @@ export function Content({ coverLetterId }: Prop) {
     return <LoadingScreen textToDisplay="Loading Cover Letter" />
   }
 
-  console.log(content?.coverLetter)
   if (content) {
     return (
       <>

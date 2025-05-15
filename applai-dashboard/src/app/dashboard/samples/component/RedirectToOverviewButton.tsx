@@ -8,7 +8,7 @@ export function RedirectToOverviewButton() {
     redirect("/dashboard/settings/samples")
   }
   return (
-    <Button variant="secondary" className=" mt-6" onClick={handleClick}>
+    <Button variant="secondary" className="mt-6" onClick={handleClick}>
       Go to samples overview
     </Button>
   )

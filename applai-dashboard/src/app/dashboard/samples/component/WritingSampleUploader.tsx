@@ -2,7 +2,7 @@
 
 import { Textarea } from "@/components/ui/textarea"
 import { Button } from "@/components/ui/button"
-import React, { useState } from "react"
+import React, { ChangeEvent, FormEvent, useState } from "react"
 import { saveSample } from "@services/sampleService"
 import { toast } from "sonner"
 import { Input } from "@/components/ui/input"
@@ -11,15 +11,15 @@ export default function WritingSampleUploader() {
   const [title, setTitle] = useState("")
   const [text, setText] = useState("")
 
-  const handleTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleTitleChange = (e: ChangeEvent<HTMLInputElement>) => {
     setTitle(e.target.value)
   }
 
-  const handleTextChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+  const handleTextChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
     setText(e.target.value)
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
     saveSample(text, title)
       .then((response) => {

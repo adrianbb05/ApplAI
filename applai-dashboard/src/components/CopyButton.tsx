@@ -16,7 +16,7 @@ export function CopyButton({ textToCopy, className }: CopyButtonProps) {
   }
 
   return (
-    <div className={`relative`}>
+    <div className="relative">
       <Button
         onClick={copyToClipboard}
         className={`flex items-center gap-2 px-3 py-1 ${className}`}

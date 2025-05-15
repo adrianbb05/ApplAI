@@ -8,21 +8,21 @@ export function sortCoverLetterList(
   switch (sortOrder) {
     case "date-asc":
       return [...listToSort].sort(
-        (a, b) =>
-          (a.creationDate?.valueOf() ?? 0) - (b.creationDate?.valueOf() ?? 0)
+        (coverLetterA, coverLetterB) =>
+          (coverLetterA.creationDate?.valueOf() ?? 0) - (coverLetterB.creationDate?.valueOf() ?? 0)
       )
     case "date-desc":
       return [...listToSort].sort(
-        (a, b) =>
-          (b.creationDate?.valueOf() ?? 0) - (a.creationDate?.valueOf() ?? 0)
+        (coverLetterA, coverLetterB) =>
+          (coverLetterB.creationDate?.valueOf() ?? 0) - (coverLetterA.creationDate?.valueOf() ?? 0)
       )
     case "title-asc":
-      return [...listToSort].sort((a, b) =>
-        (a.coverLetterTitle ?? "").localeCompare(b.coverLetterTitle ?? "")
+      return [...listToSort].sort((coverLetterA, coverLetterB) =>
+        (coverLetterA.coverLetterTitle ?? "").localeCompare(coverLetterB.coverLetterTitle ?? "")
       )
     case "title-desc":
-      return [...listToSort].sort((a, b) =>
-        (b.coverLetterTitle ?? "").localeCompare(a.coverLetterTitle ?? "")
+      return [...listToSort].sort((coverLetterA, coverLetterB) =>
+        (coverLetterB.coverLetterTitle ?? "").localeCompare(coverLetterA.coverLetterTitle ?? "")
       )
     default:
       return listToSort
