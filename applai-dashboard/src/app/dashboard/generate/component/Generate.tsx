@@ -7,7 +7,7 @@ import { saveGeneratedDocument } from "@services/coverLetterService"
 import { toast } from "sonner"
 import { LoadingScreen } from "@components/LoadingScreen"
 import DevConnectionGuide from "@/app/dashboard/generate/component/connectionFailed/DevConnectionGuide"
-import { useLLMAvailability } from "@hooks/useLLMAvailability"
+import { useLLMAvailability } from "@/app/dashboard/hooks/useLLMAvailability"
 import { CoverLetterForm } from "@/app/dashboard/generate/component/CoverLetterForm"
 
 export default function Generate() {
