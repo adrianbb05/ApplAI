@@ -14,7 +14,7 @@ export default function Interests() {
   function handleSubmit() {
     updateInterests(user!)
       .then(() => toast.success("Updated Profile"))
-      .catch((err) => toast.error("Error updating Profile:", err))
+      .catch(() => toast.error("Error updating Profile:"))
   }
   return (
     <div className="flex flex-col gap-4">
