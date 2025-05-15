@@ -7,7 +7,7 @@ import {
   SortOrder,
 } from "@components/SeachSortBar"
 import React, { useEffect, useMemo, useRef, useState } from "react"
-import { getSamples } from "@services/sampleService"
+import { deleteSampleById, getSamples } from "@services/sampleService"
 import { NoElementsFound } from "@components/NoElementsFound"
 import { filterSampleList } from "@services/filterService"
 import { sortSampleList } from "@services/sortService"
@@ -15,6 +15,7 @@ import {
   SampleResponse,
   SamplesGrid,
 } from "@/app/dashboard/settings/samples/components/SamplesGrid"
+import { toast } from "sonner"
 
 const sortOptions: SelectItemOption[] = [
   { value: "title-asc", label: "Title A-Z" },
@@ -29,14 +30,33 @@ export function SampleOverview() {
   const inputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
-    async function fetchSamples() {
-      const data = await getSamples()
-      setSamples(data)
-      setLoading(false)
-    }
-
     fetchSamples()
   }, [])
+
+  const fetchSamples = async () => {
+    setLoading(true)
+    const data = await getSamples()
+    setSamples(data)
+    setLoading(false)
+  }
+
+  const deleteSample = (sampleId: number) => {
+    if (!sampleId) {
+      return
+    }
+    deleteSampleById(sampleId)
+      .then((res) => {
+        if (res.success) {
+          toast.success(res.message)
+        } else {
+          toast.error(res.message)
+        }
+      })
+      .catch(() => toast.error("Error deleting sample"))
+      .finally(() => {
+        fetchSamples()
+      })
+  }
 
   const filteredAndSorted = useMemo(() => {
     let filteredSamples = filterSampleList(samples, searchTerm)
@@ -51,7 +71,7 @@ export function SampleOverview() {
       redirectUrl="/dashboard/samples"
     />
   ) : (
-    <SamplesGrid samples={filteredAndSorted} />
+    <SamplesGrid samples={filteredAndSorted} deleteSample={deleteSample} />
   )
 
   return (

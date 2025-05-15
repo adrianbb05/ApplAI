@@ -13,29 +13,16 @@ import {
 } from "@/components/ui/alert-dialog"
 import { Button } from "@components/ui/button"
 import { Trash2 } from "lucide-react"
-import { toast } from "sonner"
-import { deleteSampleById } from "@/services/sampleService"
 
 interface DeleteSampleProps {
-  sampleId: number | undefined
+  sampleId: number
+  deleteSample: (sampleId: number) => void
 }
 
-export default function DeleteSample({ sampleId }: DeleteSampleProps) {
-  const deleteSample = () => {
-    if (!sampleId) {
-      return
-    }
-    deleteSampleById(sampleId)
-      .then((res) => {
-        if (res.success) {
-          toast.success(res.message)
-        } else {
-          toast.error(res.message)
-        }
-      })
-      .catch(() => toast.error("Error deleting sample"))
-  }
-
+export default function DeleteSample({
+  sampleId,
+  deleteSample,
+}: DeleteSampleProps) {
   return (
     <AlertDialog>
       <AlertDialogTrigger className="w-fit" asChild>
@@ -58,7 +45,7 @@ export default function DeleteSample({ sampleId }: DeleteSampleProps) {
             <Button
               className="bg-destructive shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20 w-fit text-white"
               variant="destructive"
-              onClick={deleteSample}
+              onClick={() => deleteSample(sampleId)}
             >
               Delete
             </Button>
