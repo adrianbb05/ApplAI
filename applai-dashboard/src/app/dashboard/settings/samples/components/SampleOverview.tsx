@@ -1,0 +1,71 @@
+"use client"
+
+import { CoverLetterSkeletonGrid } from "@/app/dashboard/overview/component/CoverLetterSkeletonGrid"
+import {
+  ForwardedSearchSortBar,
+  SelectItemOption,
+  SortOrder,
+} from "@components/SeachSortBar"
+import React, { useEffect, useMemo, useRef, useState } from "react"
+import { getSamples } from "@services/sampleService"
+import { NoElementsFound } from "@components/NoElementsFound"
+import { filterSampleList } from "@services/filterService"
+import { sortSampleList } from "@services/sortService"
+import {
+  SampleResponse,
+  SamplesGrid,
+} from "@/app/dashboard/settings/samples/components/SamplesGrid"
+
+const sortOptions: SelectItemOption[] = [
+  { value: "title-asc", label: "Title A-Z" },
+  { value: "title-desc", label: "Title Z-A" },
+]
+
+export function SampleOverview() {
+  const [loading, setLoading] = useState(true)
+  const [samples, setSamples] = useState<SampleResponse[]>([])
+  const [searchTerm, setSearchTerm] = useState("")
+  const [sortOrder, setSortOrder] = useState<SortOrder>("title-asc")
+  const inputRef = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    async function fetchSamples() {
+      const data = await getSamples()
+      setSamples(data)
+      setLoading(false)
+    }
+
+    fetchSamples()
+  }, [])
+
+  const filteredAndSorted = useMemo(() => {
+    let filteredSamples = filterSampleList(samples, searchTerm)
+    return sortSampleList(sortOrder, filteredSamples)
+  }, [samples, searchTerm, sortOrder])
+
+  const content = loading ? (
+    <CoverLetterSkeletonGrid />
+  ) : filteredAndSorted.length === 0 ? (
+    <NoElementsFound
+      notFoundElement="sample"
+      redirectUrl="/dashboard/samples"
+    />
+  ) : (
+    <SamplesGrid samples={filteredAndSorted} />
+  )
+
+  return (
+    <>
+      <ForwardedSearchSortBar
+        ref={inputRef}
+        searchTerm={searchTerm}
+        setSearchTerm={setSearchTerm}
+        selectValue={sortOrder}
+        setSelectValue={setSortOrder}
+        selectItems={sortOptions}
+        selectPlaceholder="Sort by"
+      />
+      {content}
+    </>
+  )
+}

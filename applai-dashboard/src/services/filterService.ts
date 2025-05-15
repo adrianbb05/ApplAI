@@ -1,12 +1,22 @@
 import { SimpleCoverLetterResponse } from "@services/coverLetterService"
+import { SampleResponse } from "@/app/dashboard/settings/samples/components/SamplesGrid"
 
-export function filterCoverLetters(
-  coverLetters: SimpleCoverLetterResponse[],
+export function filterCoverLetterList(
+  toFilter: SimpleCoverLetterResponse[],
   searchTerm: string
 ) {
-  return coverLetters.filter((coverLetter) =>
+  return toFilter.filter((coverLetter) =>
     (coverLetter.coverLetterTitle?.toLowerCase() ?? "").includes(
       searchTerm.toLowerCase()
     )
+  )
+}
+
+export function filterSampleList(
+  toFilter: SampleResponse[],
+  searchTerm: string
+) {
+  return toFilter.filter((sample) =>
+    (sample.sampleTitle?.toLowerCase() ?? "").includes(searchTerm.toLowerCase())
   )
 }

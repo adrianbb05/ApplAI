@@ -1,4 +1,4 @@
-import Header from "../components/Header"
+import Header from "@components/profile/Header"
 import SkillsNavigation from "./components/Skills-Navigation"
 import SkillSelection from "@components/profile/selection/SkillSelection"
 

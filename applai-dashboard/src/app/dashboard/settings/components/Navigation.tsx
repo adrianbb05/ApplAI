@@ -18,6 +18,10 @@ const links = [
     title: "Interests",
     url: "/dashboard/settings/interests",
   },
+  {
+    title: "Samples",
+    url: "/dashboard/settings/samples",
+  },
 ]
 
 export default function Navigation() {

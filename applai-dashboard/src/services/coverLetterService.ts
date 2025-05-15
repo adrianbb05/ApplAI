@@ -14,7 +14,7 @@ interface GeneratedCoverLetter {
 export type CoverLetterResponse = {
   id: string
   creationDate: Date | null
-  coverLetter: any
+  coverLetter: string
   userId: string | null
   coverLetterTitle: string | null
 }

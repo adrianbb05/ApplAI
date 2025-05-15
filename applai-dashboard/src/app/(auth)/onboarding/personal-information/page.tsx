@@ -1,4 +1,4 @@
-import Header from "../components/Header"
+import Header from "@components/profile/Header"
 import UserForm from "./components/User-Form"
 
 export default function Page() {
