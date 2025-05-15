@@ -1,6 +1,8 @@
+import { ReactNode } from "react"
+
 type ExternalLinkProps = {
   href: string
-  children: React.ReactNode
+  children: ReactNode
 }
 
 export function ExternalLink({ href, children }: ExternalLinkProps) {
