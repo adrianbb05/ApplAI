@@ -1,3 +1,6 @@
+import { PersonalInfo } from "@lib/store"
+import { SampleResponse } from "@/app/dashboard/settings/samples/components/SamplesGrid"
+
 export const getCoverLetterPrompt = (
   interests: string[],
   skills: string[],

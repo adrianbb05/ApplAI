@@ -32,7 +32,6 @@ export async function generateCoverLetter(jobDescription: string) {
       samples
     ),
   })
-  console.log(coverLetterResponse)
   return coverLetterResponse
 }
 
