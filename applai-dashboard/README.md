@@ -1,24 +1,15 @@
-## Running Project
+# ApplAI Dashboard Developer Guide
+## Running Ollama with Docker
 
-In order to install all required dependencies run the following command:
+You can run Ollama easily using Docker. Make sure Docker is installed on your system.
+
+### Step 1: Start Ollama Container
+
+Run the following command to start the Ollama server:
 
 ```bash
-pnpm install
+  docker run -d --name ollama -p 11434:11434 ollama/ollama
 ```
-
-To run the development server:
-
-```bash
-pnpm dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser.
-
-## Links
-
-- [GitHub](https://github.com/SZUT-ApplAI/ApplAI)
-- [Jira](https://szut-applai.atlassian.net/jira/software/projects/AAI/boards/1)
-- [Database](https://supabase.com/dashboard/project/wduxtwtsjnnlmdvkfbff)
 
 ## Installing Ollama and an Ollama Model
 
@@ -34,19 +25,51 @@ If Docker does not work for you, follow these steps to install Ollama and an Oll
 1. Open a terminal or command prompt.
 2. Use the following command to install the llama3.2 model:
 
-   ```bash
-   ollama pull llama3.2:1b
-   ```
+```bash
+ ollama pull llama3.2:1b 
+```
 
 ### Step 3: Verify Installation
 
 1. To verify that Ollama and the model are installed correctly, run:
 
-   ```bash
-   ollama list
-   ```
+```bash
+  ollama list 
+```
 
    This command should display the list of installed models.
+
+## Environment Variables
+
+Before running the project, copy the example environment file into a .env.local file:
+
+```bash
+  cp .env.example .env.local
+```
+
+
+## Running Project
+
+In order to install all required dependencies run the following command:
+
+```bash
+  pnpm install
+```
+
+To run the development server:
+
+
+```bash
+  pnpm dev 
+```
+
+Open [http://localhost:3000](http://localhost:3000) with your browser.
+
+## Links
+
+- [GitHub](https://github.com/SZUT-ApplAI/ApplAI)
+- [Jira](https://szut-applai.atlassian.net/jira/software/projects/AAI/boards/1)
+- [Database](https://supabase.com/dashboard/project/wduxtwtsjnnlmdvkfbff)
 
 ### Additional Resources
 
