@@ -1,46 +1,19 @@
 "use client"
 
-import React, { ChangeEvent, useEffect, useState } from "react"
-import { Button } from "@components/ui/button"
-import { checkLLMConnection, generateCoverLetter } from "@services/llmService"
-import { Textarea } from "@components/ui/textarea"
-import { geistMono } from "@styles/fonts"
+import React, { ChangeEvent, useState } from "react"
+import { generateCoverLetter } from "@services/llmService"
 import { redirect } from "next/navigation"
 import { saveGeneratedDocument } from "@services/coverLetterService"
 import { toast } from "sonner"
 import { LoadingScreen } from "@components/LoadingScreen"
 import DevConnectionGuide from "@/app/dashboard/generate/component/connectionFailed/DevConnectionGuide"
+import { useLLMAvailability } from "@hooks/useLLMAvailability"
+import { CoverLetterForm } from "@/app/dashboard/generate/component/CoverLetterForm"
 
 export default function Generate() {
-  const [isLLMAvailable, setIsLLMAvailable] = useState<boolean | undefined>(
-    undefined
-  )
   const [loading, setLoading] = useState(false)
   const [inputValue, setInputValue] = useState("")
-
-  useEffect(() => {
-    checkLLMConnection()
-      .then(() => {
-        setIsLLMAvailable(true)
-        toast.info("LLM is available")
-      })
-      .catch(() => {
-        setIsLLMAvailable(false)
-        toast.error("LLM is not available")
-      })
-  }, [])
-
-  if (isLLMAvailable === undefined) {
-    return (
-      <LoadingScreen textToDisplay="Checking LLM Availability"></LoadingScreen>
-    )
-  } else if (!isLLMAvailable) {
-    return <DevConnectionGuide />
-  }
-
-  const handleInputChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
-    setInputValue(event.target.value)
-  }
+  const isLLMAvailable = useLLMAvailability()
 
   async function coverLetterLoading() {
     setLoading(true)
@@ -63,32 +36,25 @@ export default function Generate() {
     }
   }
 
+  if (isLLMAvailable === undefined) {
+    return <LoadingScreen textToDisplay="Checking LLM Availability" />
+  } else if (!isLLMAvailable) {
+    return <DevConnectionGuide />
+  }
+
+  const handleInputChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
+    setInputValue(event.target.value)
+  }
+
   return (
     <>
       {loading && <LoadingScreen textToDisplay="Generating cover letter" />}
-      <div className="m-20 flex flex-col gap-4 ">
-        <div>
-          <h1 className={`text-3xl font-bold ${geistMono.className}`}>
-            Generate your Cover Letter
-          </h1>
-          <p>Enter Job description</p>
-        </div>
-        <div className="flex flex-col gap-40">
-          <Textarea onChange={handleInputChange} />
-          <div className="flex justify-end">
-            <Button
-              onClick={handleClick}
-              variant="primary"
-              disabled={!inputValue}
-              className="w-fit"
-            >
-              {!inputValue
-                ? "Job description missing"
-                : "Generate Cover Letter"}
-            </Button>
-          </div>
-        </div>
-      </div>
+      <CoverLetterForm
+        inputValue={inputValue}
+        onInputChange={handleInputChange}
+        onSubmit={handleClick}
+        loading={loading}
+      />
     </>
   )
 }

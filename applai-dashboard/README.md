@@ -1,4 +1,5 @@
 # ApplAI Dashboard Developer Guide
+
 ## Running Ollama with Docker
 
 You can run Ollama easily using Docker. Make sure Docker is installed on your system.
@@ -26,7 +27,7 @@ If Docker does not work for you, follow these steps to install Ollama and an Oll
 2. Use the following command to install the llama3.2 model:
 
 ```bash
-  ollama pull llama3.2:1b 
+  ollama pull llama3.2:1b
 ```
 
 ### Step 3: Verify Installation
@@ -34,10 +35,10 @@ If Docker does not work for you, follow these steps to install Ollama and an Oll
 1. To verify that Ollama and the model are installed correctly, run:
 
 ```bash
-  ollama list 
+  ollama list
 ```
 
-   This command should display the list of installed models.
+This command should display the list of installed models.
 
 ## Environment Variables
 
@@ -46,7 +47,6 @@ Before running the project, copy the example environment file into a .env.local 
 ```bash
   cp .env.example .env.local
 ```
-
 
 ## Running Project
 
@@ -58,9 +58,8 @@ In order to install all required dependencies run the following command:
 
 To run the development server:
 
-
 ```bash
-  pnpm dev 
+  pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser.
