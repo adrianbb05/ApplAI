@@ -65,10 +65,7 @@ export function CoverLettersOverview() {
   }, [])
 
   const filteredAndSorted = useMemo(() => {
-    const titles = coverLetters
-      .map((coverLetter) => coverLetter.coverLetter)
-      .filter((title: string) => title !== null) as string[]
-    let filteredCoverLetters = filterCoverLetterList(titles, searchTerm)
+    let filteredCoverLetters = filterCoverLetterList(coverLetters, searchTerm)
     return sortCoverLetterList(sortOrder, filteredCoverLetters)
   }, [coverLetters, searchTerm, sortOrder])
 
