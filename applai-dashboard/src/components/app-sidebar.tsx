@@ -1,6 +1,6 @@
 "use client"
 
-import { Frame, Map } from "lucide-react"
+import { Frame, Map, Upload } from "lucide-react"
 import * as React from "react"
 
 import { NavGeneration } from "@/components/nav-projects"
@@ -32,6 +32,11 @@ const data = {
       name: "Overview",
       url: "/dashboard/overview",
       icon: Map,
+    },
+    {
+      name: "Upload Writing Samples",
+      url: "/dashboard/samples",
+      icon: Upload,
     },
   ],
 }

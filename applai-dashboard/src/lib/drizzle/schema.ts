@@ -61,3 +61,15 @@ export const generatedDocuments = pgTable("generated_documents", {
   creationDate: timestamp("creation_date").defaultNow(),
   coverLetterTitle: text("cover_letter_title"),
 })
+
+export const samples = pgTable("samples", {
+  id: integer("id").primaryKey().unique().generatedAlwaysAsIdentity(),
+  sampleTitle: text("sample_title").notNull(),
+  sample: text("sample").notNull(),
+})
+
+export const userSampleIdRelations = pgTable("user_sample_id_relation", {
+  id: integer("id").primaryKey().unique().generatedAlwaysAsIdentity(),
+  userId: uuid("user_id").references(() => profile.id),
+  sampleId: integer("sample_id").references(() => samples.id),
+})

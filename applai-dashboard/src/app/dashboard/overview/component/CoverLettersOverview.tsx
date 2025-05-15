@@ -6,12 +6,23 @@ import {
   SimpleCoverLetterResponse,
 } from "@services/coverLetterService"
 import { toast } from "sonner"
-import { ForwardedSearchSortBar, SortOrder } from "./SeachSortBar"
+import {
+  ForwardedSearchSortBar,
+  SelectItemOption,
+  SortOrder,
+} from "@components/SeachSortBar"
 import { CoverLettersGrid } from "@/app/dashboard/overview/component/CoverLettersGrid"
-import { OverviewSkeletonGrid } from "@/app/dashboard/overview/component/OverviewSkeletonGrid"
-import { NoCoverLettersFound } from "@/app/dashboard/overview/component/NoCoverLettersFound"
-import { filterCoverLetters } from "@services/filterService"
-import { sortCoverLetters } from "@services/sortService"
+import { CoverLetterSkeletonGrid } from "@/app/dashboard/overview/component/CoverLetterSkeletonGrid"
+import { NoElementsFound } from "@components/NoElementsFound"
+import { filterCoverLetterList } from "@services/filterService"
+import { sortCoverLetterList } from "@services/sortService"
+
+const sortOptions: SelectItemOption[] = [
+  { value: "date-desc", label: "Newest first" },
+  { value: "date-asc", label: "Oldest first" },
+  { value: "title-asc", label: "Title A-Z" },
+  { value: "title-desc", label: "Title Z-A" },
+]
 
 /**
  * CoverLettersOverview component displays a list of cover letters with search and sort functionality.
@@ -54,14 +65,17 @@ export function CoverLettersOverview() {
   }, [])
 
   const filteredAndSorted = useMemo(() => {
-    let filteredCoverLetters = filterCoverLetters(coverLetters, searchTerm)
-    return sortCoverLetters(sortOrder, filteredCoverLetters)
+    let filteredCoverLetters = filterCoverLetterList(coverLetters, searchTerm)
+    return sortCoverLetterList(sortOrder, filteredCoverLetters)
   }, [coverLetters, searchTerm, sortOrder])
 
   const content = loading ? (
-    <OverviewSkeletonGrid />
+    <CoverLetterSkeletonGrid />
   ) : filteredAndSorted.length === 0 ? (
-    <NoCoverLettersFound />
+    <NoElementsFound
+      notFoundElement="cover letter"
+      redirectUrl="/dashboard/generate"
+    />
   ) : (
     <CoverLettersGrid coverLetters={filteredAndSorted} />
   )
@@ -72,8 +86,10 @@ export function CoverLettersOverview() {
         ref={inputRef}
         searchTerm={searchTerm}
         setSearchTerm={setSearchTerm}
-        sortOrder={sortOrder}
-        setSortOrder={setSortOrder}
+        selectValue={sortOrder}
+        setSelectValue={setSortOrder}
+        selectItems={sortOptions}
+        selectPlaceholder="Sort by"
       />
       {content}
     </>

@@ -1,6 +1,6 @@
 "use client"
 
-import Header from "@/app/(auth)/onboarding/components/Header"
+import Header from "@components/profile/Header"
 import DefaultItemSelection from "@/components/profile/selection/DefaultItemSelection"
 import { Button } from "@/components/ui/button"
 import { predefinedSkills } from "@/lib/constants/skills"

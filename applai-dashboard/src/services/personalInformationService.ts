@@ -12,6 +12,7 @@ import {
   userSkillIdRelations,
 } from "@lib/drizzle/schema"
 import { eq } from "drizzle-orm"
+import { toast } from "sonner"
 
 export async function updatePersonalInformationField(
   field: keyof PersonalInfo,
@@ -35,7 +36,7 @@ export async function updatePersonalInformationField(
 
     return true
   } catch (error) {
-    console.error("Error updating personal information field:", error)
+    toast.error("Error updating personal information field")
     return false
   }
 }

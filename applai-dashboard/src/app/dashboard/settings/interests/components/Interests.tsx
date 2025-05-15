@@ -1,6 +1,6 @@
 "use client"
 
-import Header from "@/app/(auth)/onboarding/components/Header"
+import Header from "@components/profile/Header"
 import DefaultItemSelection from "@/components/profile/selection/DefaultItemSelection"
 import { Button } from "@/components/ui/button"
 import { predefinedInterests } from "@/lib/constants/interests"
@@ -14,7 +14,7 @@ export default function Interests() {
   function handleSubmit() {
     updateInterests(user!)
       .then(() => toast.success("Updated Profile"))
-      .catch((err) => toast.error("Error updating Profile:", err))
+      .catch(() => toast.error("Error updating Profile:"))
   }
   return (
     <div className="flex flex-col gap-4">

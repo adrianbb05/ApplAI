@@ -13,6 +13,8 @@ import { toast } from "sonner"
 import { SaveButton } from "@components/SaveButton"
 import DeleteCoverLetter from "@/app/dashboard/overview/coverLetter/component/DeleteCoverLetter"
 import { EditableTitle } from "./EditableTitle"
+import { CopyButton } from "@components/CopyButton"
+import { htmlBrToNewline } from "@services/textFormatService"
 
 type Prop = {
   coverLetterId: string | undefined
@@ -64,7 +66,6 @@ export function Content({ coverLetterId }: Prop) {
     return <LoadingScreen textToDisplay="Loading Cover Letter" />
   }
 
-  // TODO: Make second title editable
   if (content) {
     return (
       <>
@@ -76,8 +77,12 @@ export function Content({ coverLetterId }: Prop) {
         />
         <TextEditor content={content} setContentAction={setContent} />
         <div className="flex justify-end gap-5">
-          <DeleteCoverLetter coverLetterId={coverLetterId} />
+          <CopyButton
+            textToCopy={htmlBrToNewline(content.coverLetter)}
+            className="h-14"
+          />
           <SaveButton onClickSave={onClickSave} />
+          <DeleteCoverLetter coverLetterId={coverLetterId} />
         </div>
       </>
     )

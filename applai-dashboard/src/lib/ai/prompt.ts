@@ -1,18 +1,27 @@
 import { PersonalInfo } from "@lib/store"
+import { SampleResponse } from "@/app/dashboard/settings/samples/components/SamplesGrid"
 
 export const getCoverLetterPrompt = (
   interests: string[],
   skills: string[],
   information: PersonalInfo,
-  jobDescription: string
+  jobDescription: string,
+  samples: SampleResponse[]
 ) => {
-  return ` Create a personalized cover letter for the user based on the following information:
-  
-Here is the information provided by the user:
+  const sampleSection =
+    samples && samples.length
+      ? `Below are previous cover letter samples written by the user. Each sample is provided in the "Sample" field. Analyze ONLY the writing style, tone, and structure from these samples:\n${samples
+          .map((s, i) => `---\nSample ${i + 1} (Sample field):\n${s.sample}`)
+          .join("\n")}\n---\n`
+      : ""
+
+  return `
+${sampleSection}
+Create a personalized cover letter based on the following information:
 
 - **Interests**: ${interests.join(", ")}
 - **Skills**: ${skills.join(", ")}
-- **Personal Information**: 
+- **Personal Information**:
   -- Name: ${information.firstName} ${information.lastName}
   -- Email: ${information.email}
   -- Phone: ${information.phone}

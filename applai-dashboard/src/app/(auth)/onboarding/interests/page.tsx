@@ -1,4 +1,4 @@
-import Header from "../components/Header"
+import Header from "@components/profile/Header"
 import InterestsNavigation from "./components/Interests-Navigation"
 import InterestSelection from "@components/profile/selection/InterestSelection"
 
