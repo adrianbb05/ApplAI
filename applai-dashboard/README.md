@@ -26,7 +26,7 @@ If Docker does not work for you, follow these steps to install Ollama and an Oll
 2. Use the following command to install the llama3.2 model:
 
 ```bash
- ollama pull llama3.2:1b 
+  ollama pull llama3.2:1b 
 ```
 
 ### Step 3: Verify Installation
