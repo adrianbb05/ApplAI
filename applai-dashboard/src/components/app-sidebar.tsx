@@ -15,7 +15,6 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
 import { useUserStore } from "@/lib/store"
-import { toast } from "sonner"
 
 const data = {
   user: {
