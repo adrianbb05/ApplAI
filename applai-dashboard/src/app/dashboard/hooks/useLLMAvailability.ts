@@ -11,7 +11,6 @@ export function useLLMAvailability() {
     checkLLMConnection()
       .then(() => {
         setIsLLMAvailable(true)
-        toast.info("LLM is available")
       })
       .catch(() => {
         setIsLLMAvailable(false)

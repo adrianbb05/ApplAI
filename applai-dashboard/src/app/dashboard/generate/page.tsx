@@ -4,7 +4,7 @@ import React from "react"
 
 export default function Page() {
   return (
-    <div className="m-20 flex flex-col gap-4 ">
+    <div className="mx-10 flex flex-col gap-4 ">
       <div>
         <h1 className={`text-3xl font-bold ${geistMono.className}`}>
           Generate your Cover Letter

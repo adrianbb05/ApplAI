@@ -8,7 +8,7 @@ type Props = {
 
 export function LoadingScreen({ textToDisplay }: Props) {
   return (
-    <div className="absolute bottom-20 flex h-full w-full  flex-col items-center justify-center gap-4 bg-black/40 backdrop-blur-md">
+    <div className="absolute bottom-20 flex h-full w-full flex-col items-center justify-center gap-4 bg-black/40 backdrop-blur-md">
       <svg
         className="animate-spin"
         width="48"

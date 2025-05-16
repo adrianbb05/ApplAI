@@ -4,7 +4,7 @@ import { CoverLettersOverview } from "@/app/dashboard/overview/component/CoverLe
 
 export default function Page() {
   return (
-    <div className="m-20">
+    <div className="mx-10">
       <h1 className={`mb-6 text-3xl font-bold ${geistMono.className}`}>
         Cover Letter Overview
       </h1>

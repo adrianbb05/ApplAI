@@ -9,7 +9,7 @@ export default function Page({
   const coverLetterId = searchParams.coverLetterId
 
   return (
-    <div className="m-20 flex flex-col gap-4 ">
+    <div className="mx-10 flex flex-col gap-4 ">
       <h1 className={`text-3xl font-bold ${geistMono.className}`}>
         Generated Cover letter
       </h1>

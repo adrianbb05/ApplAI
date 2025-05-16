@@ -4,7 +4,7 @@ import { RedirectToOverviewButton } from "@/app/dashboard/samples/component/Redi
 
 export default function Page() {
   return (
-    <div className="m-20">
+    <div className="mx-10">
       <h1 className={`mb-6 text-3xl font-bold ${geistMono.className}`}>
         Cover Letter Samples
       </h1>

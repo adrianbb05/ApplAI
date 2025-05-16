@@ -24,14 +24,14 @@ const data = {
   },
   projects: [
     {
-      name: "New Cover Letter",
-      url: "/dashboard/generate",
-      icon: Frame,
-    },
-    {
       name: "Overview",
       url: "/dashboard/overview",
       icon: Map,
+    },
+    {
+      name: "New Cover Letter",
+      url: "/dashboard/generate",
+      icon: Frame,
     },
     {
       name: "Upload Writing Samples",
