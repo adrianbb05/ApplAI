@@ -4,7 +4,7 @@ import { db } from "@lib/drizzle/client"
 import { samples, userSampleIdRelations } from "@lib/drizzle/schema"
 import { createClient } from "@lib/supabase/server"
 import { and, eq, inArray } from "drizzle-orm"
-import { SampleResponse } from "@/app/dashboard/settings/samples/components/SamplesGrid"
+import { SampleResponse } from "@/app/(dashboard)/settings/samples/components/SamplesGrid"
 
 export interface SaveResponse {
   success: boolean

@@ -25,17 +25,17 @@ const data = {
   projects: [
     {
       name: "Overview",
-      url: "/dashboard/overview",
+      url: "/overview",
       icon: Map,
     },
     {
       name: "New Cover Letter",
-      url: "/dashboard/generate",
+      url: "/generate",
       icon: Frame,
     },
     {
       name: "Upload Writing Samples",
-      url: "/dashboard/samples",
+      url: "/samples",
       icon: Upload,
     },
   ],

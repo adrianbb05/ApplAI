@@ -93,7 +93,7 @@ export function NavUser({
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
               <DropdownMenuItem
-                onClick={() => router.push("/dashboard/settings/profile")}
+                onClick={() => router.push("/settings/profile")}
               >
                 <Settings />
                 Settings

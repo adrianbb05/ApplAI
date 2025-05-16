@@ -1,5 +1,5 @@
 import { PersonalInfo } from "@lib/store"
-import { SampleResponse } from "@/app/dashboard/settings/samples/components/SamplesGrid"
+import { SampleResponse } from "@/app/(dashboard)/settings/samples/components/SamplesGrid"
 
 export const getCoverLetterPrompt = (
   interests: string[],
