@@ -40,7 +40,7 @@ export async function generateCoverLetter(jobDescription: string) {
  */
 export async function checkLLMConnection() {
   try {
-    const { text: coverLetterResponse } = await generateText({
+    await generateText({
       model: ollama(LLM),
       system: SYSTEM,
       prompt: "",
