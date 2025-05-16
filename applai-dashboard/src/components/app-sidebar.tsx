@@ -55,7 +55,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
               <a href="#">
-                <img width={20} src="/logo.svg" />
+                <img alt="logo" width={20} src="/logo.svg" />
                 <div className="grid flex-1 text-left text-sm leading-tight">
                   <span className="truncate font-medium">ApplAI</span>
                   <span className="truncate text-xs">SZUT II</span>
