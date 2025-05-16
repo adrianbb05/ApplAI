@@ -44,9 +44,7 @@ const data = {
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const { user } = useUserStore()
 
-  if (!user) {
-    toast.error("Error loading user!")
-  } else {
+  if (user) {
     data.user.email = user.information!.email
     data.user.name = `${user.information!.firstName} ${user.information!.lastName}`
   }
