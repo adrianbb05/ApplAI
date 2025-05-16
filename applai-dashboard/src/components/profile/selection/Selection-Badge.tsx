@@ -1,11 +1,11 @@
 "use client"
 
 import { useUserStore } from "@lib/store"
-import React from "react"
+import React, { ReactNode } from "react"
 import DefaultSelectionBadge from "@components/profile/selection/badge/Default-Selection-Badge"
 
 interface DefaultSelectionBadgeProps {
-  children: React.ReactNode
+  children: ReactNode
   userItemsKey: "skills" | "interests"
 }
 
