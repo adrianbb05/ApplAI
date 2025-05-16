@@ -40,20 +40,11 @@ export async function generateCoverLetter(jobDescription: string) {
  */
 export async function checkLLMConnection() {
   try {
-    const response = await fetch("http://localhost:11434/api/generate", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: LLM,
-        prompt: "",
-      }),
+    const { text: coverLetterResponse } = await generateText({
+      model: ollama(LLM),
+      system: SYSTEM,
+      prompt: "",
     })
-
-    if (!response.ok) {
-      throw new Error("LLM is not running or unavailable")
-    }
   } catch (error) {
     throw new Error("LLM connection check failed")
   }
