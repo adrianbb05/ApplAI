@@ -7,13 +7,9 @@ import {
 import { createClient } from "@lib/supabase/server"
 import { redirect } from "next/navigation"
 import { InitializeUser } from "./hooks/InitializeUser"
-import {ReactNode} from "react";
+import { ReactNode } from "react"
 
-export default async function Layout({
-  children,
-}: {
-  children: ReactNode
-}) {
+export default async function Layout({ children }: { children: ReactNode }) {
   const supabase = await createClient()
 
   const { data, error } = await supabase.auth.getUser()

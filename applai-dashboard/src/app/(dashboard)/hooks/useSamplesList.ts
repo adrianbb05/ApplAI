@@ -1,13 +1,13 @@
 import { Dispatch, SetStateAction, useEffect, useMemo, useState } from "react"
-import {filterSampleList} from "@services/filterService";
-import {sortSampleList} from "@services/sortService";
-import {SampleResponse} from "@/app/(dashboard)/settings/samples/components/SamplesGrid";
+import { filterSampleList } from "@services/filterService"
+import { sortSampleList } from "@services/sortService"
+import { SampleResponse } from "@/app/(dashboard)/settings/samples/components/SamplesGrid"
 import { SortOrder } from "@/components/SeachSortBar"
-import {deleteSampleById, getSamples} from "@services/sampleService";
-import {toast} from "sonner";
+import { deleteSampleById, getSamples } from "@services/sampleService"
+import { toast } from "sonner"
 
 interface SampleListReturn {
-  loading: boolean,
+  loading: boolean
   filteredAndSortedSamples: SampleResponse[]
   searchTerm: string
   setSearchTerm: Dispatch<SetStateAction<string>>

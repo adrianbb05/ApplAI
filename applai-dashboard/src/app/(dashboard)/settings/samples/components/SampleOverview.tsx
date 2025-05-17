@@ -23,19 +23,19 @@ export function SampleOverview() {
     setSearchTerm,
     sortOrder,
     setSortOrder,
-    deleteSample
+    deleteSample,
   } = useSamplesList()
   const inputRef = useRef<HTMLInputElement>(null)
 
   const content = loading ? (
     <CoverLetterSkeletonGrid />
   ) : filteredAndSortedSamples.length === 0 ? (
-    <NoElementsFound
-      notFoundElement="sample"
-      redirectUrl="/samples"
-    />
+    <NoElementsFound notFoundElement="sample" redirectUrl="/samples" />
   ) : (
-    <SamplesGrid samples={filteredAndSortedSamples} deleteSample={deleteSample} />
+    <SamplesGrid
+      samples={filteredAndSortedSamples}
+      deleteSample={deleteSample}
+    />
   )
 
   return (
