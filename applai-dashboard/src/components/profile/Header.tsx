@@ -1,8 +1,8 @@
-import React from "react"
+import React, { ReactNode } from "react"
 
 interface HeaderProps {
   title: string
-  children: React.ReactNode
+  children: ReactNode
 }
 
 export default function Header({ title, children }: HeaderProps) {

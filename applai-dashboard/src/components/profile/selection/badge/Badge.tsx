@@ -1,9 +1,9 @@
 import { cn } from "@lib/utils"
-import React from "react"
+import React, { ReactNode } from "react"
 
 interface BadgeProps {
   className?: string
-  children: React.ReactNode
+  children: ReactNode
 }
 
 export default function Badge({ className, children }: BadgeProps) {

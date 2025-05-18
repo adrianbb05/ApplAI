@@ -1,5 +1,5 @@
 import { SimpleCoverLetterResponse } from "@services/coverLetterService"
-import { SampleResponse } from "@/app/dashboard/settings/samples/components/SamplesGrid"
+import { SampleResponse } from "@/app/(dashboard)/settings/samples/components/SamplesGrid"
 
 export function sortCoverLetterList(
   sortOrder: string,

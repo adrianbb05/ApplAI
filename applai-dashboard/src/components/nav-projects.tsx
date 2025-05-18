@@ -22,7 +22,6 @@ export function NavGeneration({
 }) {
   return (
     <SidebarGroup className="group-data-[collapsible=icon]:hidden">
-      <SidebarGroupLabel>Generation</SidebarGroupLabel>
       <SidebarMenu>
         {tabs.map((item) => (
           <SidebarMenuItem key={item.name}>

@@ -1,11 +1,8 @@
 import { geistMono } from "@/styles/fonts"
 import VerticalStepper from "./components/Vertical-Stepper"
+import { ReactNode } from "react"
 
-export default function DashboardLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function DashboardLayout({ children }: { children: ReactNode }) {
   return (
     <main className="flex h-screen w-screen flex-row justify-center gap-12 px-52 py-28">
       <div className="flex w-[1000px] flex-row gap-12">

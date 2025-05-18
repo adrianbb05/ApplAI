@@ -1,5 +1,7 @@
+import { ReactNode } from "react"
+
 type SecondTitleProps = {
-  children: React.ReactNode
+  children: ReactNode
 }
 
 export function SecondTitle({ children }: SecondTitleProps) {

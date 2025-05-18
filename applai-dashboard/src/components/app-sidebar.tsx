@@ -15,7 +15,6 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
 import { useUserStore } from "@/lib/store"
-import { toast } from "sonner"
 
 const data = {
   user: {
@@ -24,18 +23,18 @@ const data = {
   },
   projects: [
     {
-      name: "New Cover Letter",
-      url: "/dashboard/generate",
-      icon: Frame,
-    },
-    {
       name: "Overview",
-      url: "/dashboard/overview",
+      url: "/overview",
       icon: Map,
     },
     {
+      name: "New Cover Letter",
+      url: "/generate",
+      icon: Frame,
+    },
+    {
       name: "Upload Writing Samples",
-      url: "/dashboard/samples",
+      url: "/samples",
       icon: Upload,
     },
   ],
@@ -44,9 +43,7 @@ const data = {
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const { user } = useUserStore()
 
-  if (!user) {
-    toast.error("Error loading user!")
-  } else {
+  if (user) {
     data.user.email = user.information!.email
     data.user.name = `${user.information!.firstName} ${user.information!.lastName}`
   }
@@ -58,7 +55,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
               <a href="#">
-                <img width={20} src="/logo.svg" />
+                <img alt="logo" width={20} src="/logo.svg" />
                 <div className="grid flex-1 text-left text-sm leading-tight">
                   <span className="truncate font-medium">ApplAI</span>
                   <span className="truncate text-xs">SZUT II</span>
