@@ -5,7 +5,7 @@ import DefaultItemSelection from "@/components/profile/selection/DefaultItemSele
 import { Button } from "@/components/ui/button"
 import { predefinedSkills } from "@/lib/constants/skills"
 import { useUserStore } from "@/lib/store"
-import { updateSkills } from "@/services/skillsService"
+import { updateSkills } from "@services/db/skillsService"
 import { toast } from "sonner"
 
 export default function Skills() {

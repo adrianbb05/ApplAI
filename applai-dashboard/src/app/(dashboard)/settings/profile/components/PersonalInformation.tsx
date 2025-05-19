@@ -18,7 +18,7 @@ import { Button } from "@components/ui/button"
 import {
   getUserDataFromDB,
   updatePersonalInformation,
-} from "@/services/personalInformationService"
+} from "@services/db/personalInformationService"
 import { toast } from "sonner"
 import { useEffect } from "react"
 

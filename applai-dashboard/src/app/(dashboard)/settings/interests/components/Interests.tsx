@@ -5,7 +5,7 @@ import DefaultItemSelection from "@/components/profile/selection/DefaultItemSele
 import { Button } from "@/components/ui/button"
 import { predefinedInterests } from "@/lib/constants/interests"
 import { useUserStore } from "@/lib/store"
-import { updateInterests } from "@/services/interestsService"
+import { updateInterests } from "@services/db/interestsService"
 import { toast } from "sonner"
 
 export default function Interests() {

@@ -3,10 +3,10 @@
 import { ollama } from "ollama-ai-provider"
 import { generateText } from "ai"
 import { getCoverLetterPrompt } from "@lib/ai/prompt"
-import { getUserDataFromDB } from "@services/personalInformationService"
+import { getUserDataFromDB } from "@services/db/personalInformationService"
 import { SYSTEM } from "@lib/ai/system"
 import { LLM } from "@lib/ai/model"
-import { getSamples } from "@services/sampleService"
+import { getSamples } from "@services/db/sampleService"
 
 /**
  * Generates a cover letter interacting with the {@link LLM} based on the provided job description and user data.

@@ -3,7 +3,7 @@
 import React, { ChangeEvent, useState } from "react"
 import { generateCoverLetter } from "@services/llmService"
 import { redirect } from "next/navigation"
-import { saveGeneratedDocument } from "@services/coverLetterService"
+import { saveGeneratedDocument } from "@services/db/coverLetterService"
 import { toast } from "sonner"
 import { LoadingScreen } from "@components/LoadingScreen"
 import DevConnectionGuide from "@/app/(dashboard)/generate/component/connectionFailed/DevConnectionGuide"

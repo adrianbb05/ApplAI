@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button"
 import { useUserStore } from "@/lib/store"
-import { finishUserOnboarding } from "@/services/onboardingService"
+import { finishUserOnboarding } from "@services/db/onboardingService"
 import { useRouter } from "next/navigation"
 import { useState, useEffect } from "react"
 import { toast } from "sonner"

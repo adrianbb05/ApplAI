@@ -1,5 +1,5 @@
 import { useState, ChangeEvent, FormEvent } from "react"
-import { saveSample } from "@services/sampleService"
+import { saveSample } from "@services/db/sampleService"
 import { toast } from "sonner"
 
 export function useWritingSampleForm() {

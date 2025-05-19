@@ -1,4 +1,4 @@
-import { SimpleCoverLetterResponse } from "@services/coverLetterService"
+import { SimpleCoverLetterResponse } from "@services/db/coverLetterService"
 import { SampleResponse } from "@/app/(dashboard)/settings/samples/components/SamplesGrid"
 
 export function filterCoverLetterList(

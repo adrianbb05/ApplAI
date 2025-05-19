@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react"
 import {
   getAllCoverLetters,
   SimpleCoverLetterResponse,
-} from "@services/coverLetterService"
+} from "@services/db/coverLetterService"
 import { toast } from "sonner"
 import { filterCoverLetterList } from "@services/filterService"
 import { sortCoverLetterList } from "@services/sortService"

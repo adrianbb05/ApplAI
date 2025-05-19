@@ -3,7 +3,7 @@ import { filterSampleList } from "@services/filterService"
 import { sortSampleList } from "@services/sortService"
 import { SampleResponse } from "@/app/(dashboard)/settings/samples/components/SamplesGrid"
 import { SortOrder } from "@/components/SeachSortBar"
-import { deleteSampleById, getSamples } from "@services/sampleService"
+import { deleteSampleById, getSamples } from "@services/db/sampleService"
 import { toast } from "sonner"
 
 interface SampleListReturn {

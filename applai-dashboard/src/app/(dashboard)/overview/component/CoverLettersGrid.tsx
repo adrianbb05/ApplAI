@@ -1,4 +1,4 @@
-import { SimpleCoverLetterResponse } from "@services/coverLetterService"
+import { SimpleCoverLetterResponse } from "@services/db/coverLetterService"
 import React from "react"
 import { redirect } from "next/navigation"
 import { removeHtmlTags } from "@services/textFormatService"

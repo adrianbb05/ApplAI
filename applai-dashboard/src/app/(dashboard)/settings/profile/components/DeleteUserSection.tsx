@@ -12,7 +12,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 import { Button } from "@components/ui/button"
-import { deleteUserService } from "@services/deleteUserService"
+import { deleteUserService } from "@services/db/deleteUserService"
 import { TriangleAlertIcon } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { toast } from "sonner"

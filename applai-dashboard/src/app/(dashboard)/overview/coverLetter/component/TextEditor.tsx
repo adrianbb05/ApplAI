@@ -6,7 +6,7 @@ import Paragraph from "@tiptap/extension-paragraph"
 import Text from "@tiptap/extension-text"
 import HardBreak from "@tiptap/extension-hard-break"
 import React from "react"
-import { SimpleCoverLetterResponse } from "@services/coverLetterService"
+import { SimpleCoverLetterResponse } from "@services/db/coverLetterService"
 
 type Prop = {
   content: SimpleCoverLetterResponse

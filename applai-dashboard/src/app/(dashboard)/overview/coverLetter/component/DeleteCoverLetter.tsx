@@ -15,7 +15,7 @@ import { Button } from "@components/ui/button"
 import { Trash2 } from "lucide-react"
 import { redirect } from "next/navigation"
 import { toast } from "sonner"
-import { deleteCoverLetterById } from "@services/coverLetterService"
+import { deleteCoverLetterById } from "@services/db/coverLetterService"
 
 interface DeleteCoverLetterProps {
   coverLetterId: string | undefined

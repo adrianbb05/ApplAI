@@ -5,7 +5,7 @@ import DeleteCoverLetter from "@/app/(dashboard)/overview/coverLetter/component/
 import {
   SimpleCoverLetterResponse,
   updateCoverLetterById,
-} from "@services/coverLetterService"
+} from "@services/db/coverLetterService"
 import { toast } from "sonner"
 
 interface ActionButtonsGroupProps {

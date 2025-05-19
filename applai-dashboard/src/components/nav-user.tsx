@@ -18,7 +18,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar"
-import { logoutUser } from "@/services/userService"
+import { logoutUser } from "@services/db/userService"
 import { useRouter } from "next/navigation"
 import { toast } from "sonner"
 

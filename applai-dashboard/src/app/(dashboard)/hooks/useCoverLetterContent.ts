@@ -3,7 +3,7 @@ import {
   CoverLetterResponse,
   getCoverLetterById,
   SimpleCoverLetterResponse,
-} from "@services/coverLetterService"
+} from "@services/db/coverLetterService"
 
 /**
  React hook to fetch and manage the content of a single cover letter by its ID.

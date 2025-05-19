@@ -1,7 +1,7 @@
 "use server"
 
-import { UserProfile } from "@/lib/store"
-import { createClient } from "@/lib/supabase/server"
+import { UserProfile } from "@lib/store"
+import { createClient } from "@lib/supabase/server"
 import { db } from "@lib/drizzle/client"
 import {
   address,
