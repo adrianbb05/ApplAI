@@ -24,7 +24,8 @@ If Docker does not work for you, follow these steps to install Ollama and an Oll
 ### Step 2: Install an Ollama Model
 
 1. Open a terminal or command prompt.
-2. Use the following command to install the llama3.2 model:
+2. Navigate to the Ollama installation directory.
+3. Use the following command to install the llama3.2 model:
 
 ```bash
   ollama pull llama3.2:1b
@@ -43,6 +44,10 @@ This command should display the list of installed models.
 ## Environment Variables
 
 Before running the project, copy the example environment file into a .env.local file:
+
+```bash
+  cd applai-dashboard
+```
 
 ```bash
   cp .env.example .env.local
