@@ -1,5 +1,18 @@
 # ApplAI Dashboard Developer Guide
 
+## Index
+
+- [Running Ollama with Docker](#running-ollama-with-docker)
+    - [Step 1: Start Ollama Container](#step-1-start-ollama-container)
+- [Installing Ollama and an Ollama Model](#installing-ollama-and-an-ollama-model)
+    - [Step 1: Download and Install Ollama](#step-1-download-and-install-ollama)
+    - [Step 2: Install an Ollama Model](#step-2-install-an-ollama-model)
+    - [Step 3: Verify Installation](#step-3-verify-installation)
+- [Environment Variables](#environment-variables)
+- [Running Project](#running-project)
+- [Links](#links)
+    - [Additional Resources](#additional-resources)
+  
 ## Running Ollama with Docker
 
 You can run Ollama easily using Docker. Make sure Docker is installed on your system.
