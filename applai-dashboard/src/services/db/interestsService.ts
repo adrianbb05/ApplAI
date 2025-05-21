@@ -6,6 +6,13 @@ import { db } from "@lib/drizzle/client"
 import { interests, userInterestIdRelations } from "@lib/drizzle/schema"
 import { and, eq, inArray } from "drizzle-orm"
 
+/**
+ * Updates the user's interests in the database.
+ *
+ * @param user - The `UserProfile` object containing the user's updated interests.
+ * @throws Error if the user is unauthorized or if the interests data is invalid.
+ * @returns A boolean indicating whether the update was successful.
+ */
 export async function updateInterests(user: UserProfile) {
   try {
     const supabase = await createClient()

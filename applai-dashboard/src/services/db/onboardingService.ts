@@ -13,6 +13,13 @@ import {
 } from "@lib/drizzle/schema"
 import { eq, inArray } from "drizzle-orm"
 
+/**
+ * Completes the onboarding process for a user by saving their profile, address, skills, and interests to the database.
+ *
+ * @param user - The `UserProfile` object containing the user's information, skills, and interests.
+ * @throws Error if the user is unauthorized or if required data (skills, interests, or information) is missing.
+ * @returns A promise that resolves when the onboarding process is successfully completed.
+ */
 export async function finishUserOnboarding(user: UserProfile) {
   const supabase = await createClient()
   const {

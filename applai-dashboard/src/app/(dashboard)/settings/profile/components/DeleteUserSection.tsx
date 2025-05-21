@@ -12,17 +12,17 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 import { Button } from "@components/ui/button"
-import { deleteUserService } from "@services/db/deleteUserService"
 import { TriangleAlertIcon } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { toast } from "sonner"
+import { deleteUser } from "@services/db/userService"
 
 export default function DeleteUserSection() {
   const router = useRouter()
 
   async function handleDelete() {
     try {
-      await deleteUserService().then(() => {
+      await deleteUser().then(() => {
         toast.success("User was successfully deleted.")
         router.push("/deleted")
       })

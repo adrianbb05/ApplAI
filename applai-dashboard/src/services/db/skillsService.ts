@@ -6,6 +6,13 @@ import { db } from "@lib/drizzle/client"
 import { skills, userSkillIdRelations } from "@lib/drizzle/schema"
 import { and, eq, inArray } from "drizzle-orm"
 
+/**
+ * Updates the user's skills in the database by adding new skills and removing outdated ones.
+ *
+ * @param user - The `UserProfile` object containing the user's updated skills.
+ * @throws Error if the user is unauthorized or if the skills data is invalid.
+ * @returns A boolean indicating whether the update was successful.
+ */
 export async function updateSkills(user: UserProfile) {
   try {
     const supabase = await createClient()

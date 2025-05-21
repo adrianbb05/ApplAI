@@ -11,6 +11,14 @@ export interface SaveResponse {
   message: string
 }
 
+/**
+ * Saves a sample to the database with the provided text and title.
+ *
+ * @param text - The content of the sample to save.
+ * @param title - The title of the sample.
+ * @returns A `SaveResponse` object containing the success status and a message.
+ * @throws Error if the user is unauthorized or if the save operation fails.
+ */
 export async function saveSample(
   text: string,
   title: string
@@ -56,6 +64,12 @@ export async function saveSample(
   }
 }
 
+/**
+ * Retrieves all samples associated with the currently authenticated user.
+ *
+ * @returns An array of `SampleResponse` objects representing the user's samples.
+ * @throws Error if the user is unauthorized or if the retrieval operation fails.
+ */
 export async function getSamples(): Promise<SampleResponse[]> {
   try {
     const supabase = await createClient()
@@ -91,6 +105,13 @@ export async function getSamples(): Promise<SampleResponse[]> {
   }
 }
 
+/**
+ * Deletes a sample by its ID for the currently authenticated user.
+ *
+ * @param sampleId - The ID of the sample to delete.
+ * @returns An object containing the success status and a message.
+ * @throws Error if the user is unauthorized or if the delete operation fails.
+ */
 export async function deleteSampleById(
   sampleId: number
 ): Promise<{ success: boolean; message: string }> {
