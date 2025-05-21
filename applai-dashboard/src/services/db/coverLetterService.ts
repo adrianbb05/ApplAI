@@ -53,6 +53,13 @@ export async function saveGeneratedDocument(jsonString: any) {
   }
 }
 
+/**
+ * Updates an existing cover letter in the database by its ID.
+ * @param id - The ID of the cover letter to update.
+ * @param coverLetter - The updated cover letter content.
+ * @param coverLetterTitle - The updated title of the cover letter.
+ * @returns The updated cover letter, a message if no changes are detected, or null if the ID is invalid.
+ */
 export async function updateCoverLetterById(
   id: string | undefined,
   coverLetter: string,
@@ -96,6 +103,12 @@ export async function updateCoverLetterById(
     )
 }
 
+/**
+ * Retrieves a cover letter from the database by its ID.
+ * @param id - The ID of the cover letter to retrieve.
+ * @throws Error if the user is unauthorized.
+ * @returns The cover letter data or null if the ID is invalid.
+ */
 export async function getCoverLetterById(
   id: string | undefined
 ): Promise<CoverLetterResponse[] | null> {
@@ -126,6 +139,11 @@ export async function getCoverLetterById(
 
 export type SimpleCoverLetterResponse = Omit<CoverLetterResponse, "userId">
 
+/**
+ * Retrieves all cover letters for the authenticated user.
+ * @throws Error if the user is unauthorized.
+ * @returns A list of all cover letters belonging to the user.
+ */
 export async function getAllCoverLetters(): Promise<
   SimpleCoverLetterResponse[]
 > {

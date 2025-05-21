@@ -14,6 +14,14 @@ import {
 import { eq } from "drizzle-orm"
 import { toast } from "sonner"
 
+/**
+ * Updates a specific field in the user's personal information in the database.
+ *
+ * @param field - The key of the `PersonalInfo` object representing the field to update.
+ * @param value - The new value to set for the specified field.
+ * @throws Error if the user is unauthorized or if the update fails.
+ * @returns A boolean indicating whether the update was successful.
+ */
 export async function updatePersonalInformationField(
   field: keyof PersonalInfo,
   value: string
@@ -41,6 +49,13 @@ export async function updatePersonalInformationField(
   }
 }
 
+/**
+ * Updates the user's personal information, including address and profile details, in the database.
+ *
+ * @param user - The `PersonalInfo` object containing the updated personal information.
+ * @throws Error if the user is unauthorized, if the profile address is not found, or if the user information is missing.
+ * @returns A boolean indicating whether the update was successful.
+ */
 export async function updatePersonalInformation(user: PersonalInfo) {
   try {
     const supabase = await createClient()
@@ -97,6 +112,12 @@ export async function updatePersonalInformation(user: PersonalInfo) {
   }
 }
 
+/**
+ * Retrieves the user's personal information, skills, and interests from the database.
+ *
+ * @throws Error if the user is unauthorized, if the user profile is not found, or if the address ID is null.
+ * @returns An object containing the user's personal information, skills, and interests.
+ */
 export async function getUserDataFromDB() {
   const supabase = await createClient()
   const {
