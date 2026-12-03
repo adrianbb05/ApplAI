@@ -1,0 +1,26 @@
+# pack-refs with: peeled fully-peeled sorted 
+0cac9359ba78eef20111faf1a3ee704cf0af204c refs/heads/AAI-23-user-context
+9ce7cabfda9a1adff4b34dacf4d6e984639cf1ee refs/heads/AAI-42-implementierung-der-erstellung-des-cover-letters-mit-llm
+05e91c44ca16a85a142c6f49b8923b5cef5265f5 refs/heads/AAI-43-beabeitung-des-generiertes-text
+57681f3199ef881f2f19125422c4b423f4c8cfc4 refs/heads/AAI-45-Implementierung-des-Designs
+853467ffa3d396a67940c5bcd8e23e6b71fea67e refs/heads/AAI-48-settings-page-ui
+4f4af75ed50669206e61a9fbda941e7099a8bd12 refs/heads/AAI-50-implementierung-der-ubersicht-von-cover-lettern
+922fc4acd2669522f64c86ed07084b8ba0629b98 refs/heads/clean-code-refactoring
+4c28579ad73b44df1acbc33c65e430a6edef8134 refs/heads/main
+bcd2c4179d140b2c1b2d15e54955f02e0b1b6912 refs/pull/1/head
+45ed730fb7abb86052206c4e41a0b1bcc542cfd2 refs/pull/10/head
+853467ffa3d396a67940c5bcd8e23e6b71fea67e refs/pull/11/head
+dd95fdf5079c458c82f10ab7b8b3cc2fa3887872 refs/pull/12/head
+05e91c44ca16a85a142c6f49b8923b5cef5265f5 refs/pull/13/head
+4f4af75ed50669206e61a9fbda941e7099a8bd12 refs/pull/14/head
+0cac9359ba78eef20111faf1a3ee704cf0af204c refs/pull/15/head
+922fc4acd2669522f64c86ed07084b8ba0629b98 refs/pull/16/head
+8f83db3d60cf12e6a391ec8bedd8cd9abd8c1b9d refs/pull/17/head
+03a56487063b7ce562b05ff03ec222f235a91393 refs/pull/2/head
+a81dbc8ad544e58cdeb2a5f8c6bdad51d9401d75 refs/pull/3/head
+ac8b3e813b82ee097ca3de21f5edcd6da3313f17 refs/pull/4/head
+990872390220616bfb75f46d71e1dca07adb04a8 refs/pull/5/head
+491dce86fe37c2bc853e91c1005979c6588a090a refs/pull/6/head
+2a1482b2f6057c9edd5013ce164cf0b4088360a0 refs/pull/7/head
+00d5f5eed8ffe1dc326790000860d410ea9c3ea4 refs/pull/8/head
+764b6ae824916e7304d66aa5b8f3b82e953f6b4b refs/pull/9/head
